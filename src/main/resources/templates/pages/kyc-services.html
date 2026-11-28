@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('KYC Services', 'Bank re-KYC, CKYC, mutual fund KYC, demat KYC, video KYC, insurance and wallet KYC assistance.')}"></head>
+<body class="custom-cursor">
+<th:block th:replace="~{fragments/layout :: preloader}"></th:block>
+<div class="page-wrapper">
+    <header th:replace="~{fragments/layout :: header('services')}"></header>
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(/assets/images/aio/page-header-bg.png);"></div>
+            <div class="container">
+                <div class="page-header__content">
+                    <h2 class="page-header__title">KYC Services</h2>
+                    <ul class="insuba-breadcrumb list-unstyled">
+                        <li><a href="/">Home</a></li><li><span>Services</span></li><li><span>KYC Services</span></li>
+                    </ul>
+                </div>
+            </div>
+            <img src="/assets/images/aio/page-header-art.png" alt="" class="page-header__image">
+            <img src="/assets/images/shapes/page-header-shape-1-1.png" alt="" class="page-header__shape-one">
+            <div class="page-header__shape-two"></div>
+            <div class="page-header__shape-three"></div>
+            <div class="page-header__shape-four"></div>
+        </section>
+
+        <section class="aio-service section-space">
+            <div class="container">
+                <div class="row gutter-y-40">
+                    <div class="col-xl-4 col-lg-5 order-2 order-lg-1 wow fadeInUp" data-wow-duration="1500ms">
+                        <div th:replace="~{fragments/layout :: sidebar('kyc')}"></div>
+                    </div>
+                    <div class="col-xl-8 col-lg-7 order-1 order-lg-2">
+                        <div class="aio-hero-panel wow fadeInUp" data-wow-duration="1500ms" style="--c:#d6336c">
+                            <span class="aio-hero-panel__icon"><i class="fas fa-user-check"></i></span>
+                            <div class="aio-hero-panel__content">
+                                <h3 class="aio-hero-panel__title">KYC Made Quick &amp; Hassle-free</h3>
+                                <p class="aio-hero-panel__text">Re-KYC for your bank, CKYC, mutual fund and demat KYC, insurance or wallet KYC - complete it at our centre, at your doorstep or over video call.</p>
+                                <div class="aio-hero-panel__chips"><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Paperless e-KYC</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Video KYC</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Doorstep Option</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Same-day Service</span></div>
+                            </div>
+                        </div>
+                        <div class="aio-action-card wow fadeInUp" data-wow-duration="1500ms" id="kyc-card">
+                            <h3 class="aio-action-card__title">Complete Your KYC</h3>
+                            <p class="aio-action-card__text">Choose the KYC you need and how you want to complete it. Our expert will guide you end to end.</p><form class="aio-form " id="kyc" data-success="Your KYC request is booked. Our KYC expert will contact you shortly with the next steps." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">KYC Type</span><select class="aio-input aio-select" name="service" required><option value="">Select</option><option value="Bank KYC / Re-KYC">Bank KYC / Re-KYC</option><option value="CKYC Registration">CKYC Registration</option><option value="Mutual Fund KYC (KRA)">Mutual Fund KYC (KRA)</option><option value="Demat &amp; Trading KYC">Demat &amp; Trading KYC</option><option value="Video KYC Assistance">Video KYC Assistance</option><option value="Insurance KYC">Insurance KYC</option><option value="Wallet / Payment App KYC">Wallet / Payment App KYC</option><option value="Business KYC (GST / Udyam)">Business KYC (GST / Udyam)</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Full Name</span><input class="aio-input" name="name" type="text" placeholder="Your full name" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">City / PIN Code</span><input class="aio-input" name="city" type="text" placeholder="City or 6-digit PIN" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Preferred Mode</span><select class="aio-input aio-select" name="mode" required><option value="">Select</option><option value="Visit our Centre">Visit our Centre</option><option value="Doorstep Visit">Doorstep Visit</option><option value="Video Call Assistance">Video Call Assistance</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Preferred Date</span><input class="aio-input" name="date" type="date" data-min-today required></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Book KYC</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-subs section-space-bottom">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">What We Offer</h6>
+                    </div>
+                    <h3 class="sec-title__title">KYC For Every <br> Financial Need</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="bank-kyc-re-kyc" style="--c:#d6336c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-university"></i></span>
+                            <h4 class="aio-sub-card__title">Bank KYC / Re-KYC</h4>
+                            <p class="aio-sub-card__text">Update KYC for savings and current accounts to avoid freezes.</p>
+                            <a href="#kyc" class="aio-sub-card__link" data-aio-pick="kyc" data-field="service" data-value="Bank KYC / Re-KYC">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="ckyc-registration" style="--c:#d6336c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-database"></i></span>
+                            <h4 class="aio-sub-card__title">CKYC Registration</h4>
+                            <p class="aio-sub-card__text">Get your 14-digit Central KYC (CKYC) identifier.</p>
+                            <a href="#kyc" class="aio-sub-card__link" data-aio-pick="kyc" data-field="service" data-value="CKYC Registration">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="mutual-fund-kyc-kra" style="--c:#d6336c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-chart-line"></i></span>
+                            <h4 class="aio-sub-card__title">Mutual Fund KYC (KRA)</h4>
+                            <p class="aio-sub-card__text">One-time KYC to start investing in mutual funds.</p>
+                            <a href="#kyc" class="aio-sub-card__link" data-aio-pick="kyc" data-field="service" data-value="Mutual Fund KYC (KRA)">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="demat-trading-kyc" style="--c:#d6336c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-chart-bar"></i></span>
+                            <h4 class="aio-sub-card__title">Demat & Trading KYC</h4>
+                            <p class="aio-sub-card__text">Complete KYC to open demat and trading accounts.</p>
+                            <a href="#kyc" class="aio-sub-card__link" data-aio-pick="kyc" data-field="service" data-value="Demat &amp; Trading KYC">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="video-kyc-assistance" style="--c:#d6336c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-video"></i></span>
+                            <h4 class="aio-sub-card__title">Video KYC Assistance</h4>
+                            <p class="aio-sub-card__text">Help with live video KYC for banks and fintech apps.</p>
+                            <a href="#kyc" class="aio-sub-card__link" data-aio-pick="kyc" data-field="service" data-value="Video KYC Assistance">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="insurance-kyc" style="--c:#d6336c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-shield-alt"></i></span>
+                            <h4 class="aio-sub-card__title">Insurance KYC</h4>
+                            <p class="aio-sub-card__text">KYC required for buying or claiming insurance.</p>
+                            <a href="#kyc" class="aio-sub-card__link" data-aio-pick="kyc" data-field="service" data-value="Insurance KYC">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="wallet-payment-app-kyc" style="--c:#d6336c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-wallet"></i></span>
+                            <h4 class="aio-sub-card__title">Wallet / Payment App KYC</h4>
+                            <p class="aio-sub-card__text">Upgrade to full-KYC wallet for higher limits.</p>
+                            <a href="#kyc" class="aio-sub-card__link" data-aio-pick="kyc" data-field="service" data-value="Wallet / Payment App KYC">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="business-kyc-gst-udyam" style="--c:#d6336c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-briefcase"></i></span>
+                            <h4 class="aio-sub-card__title">Business KYC (GST / Udyam)</h4>
+                            <p class="aio-sub-card__text">KYC for current accounts, GST and Udyam registrations.</p>
+                            <a href="#kyc" class="aio-sub-card__link" data-aio-pick="kyc" data-field="service" data-value="Business KYC (GST / Udyam)">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section class="aio-steps section-space aio-steps--light">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">How It Works</h6>
+                    </div>
+                    <h3 class="sec-title__title">Simple, Fast &amp; Secure Process</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">01</span>
+                            <span class="aio-step__icon"><i class="fas fa-calendar-alt"></i></span>
+                            <h4 class="aio-step__title">Book KYC</h4>
+                            <p class="aio-step__text">Pick the KYC type and mode.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">02</span>
+                            <span class="aio-step__icon"><i class="fas fa-folder-open"></i></span>
+                            <h4 class="aio-step__title">Share Documents</h4>
+                            <p class="aio-step__text">PAN, Aadhaar and photo.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">03</span>
+                            <span class="aio-step__icon"><i class="fas fa-user-shield"></i></span>
+                            <h4 class="aio-step__title">Verification</h4>
+                            <p class="aio-step__text">e-KYC, biometric or video verification.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">04</span>
+                            <span class="aio-step__icon"><i class="fas fa-certificate"></i></span>
+                            <h4 class="aio-step__title">KYC Completed</h4>
+                            <p class="aio-step__text">Get confirmation and reference ID.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-docs-wrap section-space">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Documents Required</h6>
+                    </div>
+                    <h3 class="sec-title__title">Keep These Documents Ready</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-docs">
+                            <h4 class="aio-docs__title"><i class="fas fa-user"></i> Individuals</h4>
+                            <ul class="list-unstyled aio-docs__list">
+                                <li><i class="far fa-check-circle"></i> PAN Card</li>
+                                <li><i class="far fa-check-circle"></i> Aadhaar (masked copy accepted)</li>
+                                <li><i class="far fa-check-circle"></i> Recent passport size photo</li>
+                                <li><i class="far fa-check-circle"></i> Mobile number & email</li>
+                            </ul>
+                        </div>
+                    </div>
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-docs">
+                            <h4 class="aio-docs__title"><i class="fas fa-map-marker-alt"></i> Address Proof</h4>
+                            <ul class="list-unstyled aio-docs__list">
+                                <li><i class="far fa-check-circle"></i> Aadhaar / Passport</li>
+                                <li><i class="far fa-check-circle"></i> Voter ID / Driving Licence</li>
+                                <li><i class="far fa-check-circle"></i> Utility bill (recent)</li>
+                                <li><i class="far fa-check-circle"></i> Bank statement</li>
+                            </ul>
+                        </div>
+                    </div>
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-docs">
+                            <h4 class="aio-docs__title"><i class="fas fa-building"></i> Business</h4>
+                            <ul class="list-unstyled aio-docs__list">
+                                <li><i class="far fa-check-circle"></i> Business PAN</li>
+                                <li><i class="far fa-check-circle"></i> GST / Udyam certificate</li>
+                                <li><i class="far fa-check-circle"></i> Partnership deed / MOA</li>
+                                <li><i class="far fa-check-circle"></i> KYC of partners / directors</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p class="aio-note"><i class="fas fa-info-circle"></i> Document list is indicative. The final list depends on the latest rules of the issuing authority.</p>
+            </div>
+        </section>
+<section class="faq-page section-space-top section-space-bottom2" id="faq">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">FAQ</h6>
+                    </div>
+                    <h3 class="sec-title__title">Common Questions <br> Answered</h3>
+                </div>
+                <div class="faq-page__accordion">
+                    <div class="faq-accordion insuba-accordion" data-grp-name="aio-faq">
+                        <div class="row gutter-y-30">
+<div class="col-lg-6">
+                                <div class="accordion active wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>What is re-KYC and why is it needed?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Banks periodically ask customers to update KYC details. If re-KYC is pending, your account may face restrictions until it is updated.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>What is CKYC?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Central KYC is a central repository of KYC records. Once registered, you get a CKYC number that many financial institutions can use.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Can KYC be completed online?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes, many KYCs can be done through Aadhaar e-KYC or video KYC. We assist you through the process on call or at our centre.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How long does KYC take?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Most KYCs are completed the same day. Verification by the institution may take 1-3 working days.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Do you store my documents?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>No. Documents are used only for your KYC request and are not kept after completion.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Is doorstep KYC available?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Doorstep visits are available in select areas. Choose "Doorstep Visit" in the form and we will confirm availability.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<section class="aio-cta">
+            <div class="container">
+                <div class="aio-cta__inner wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="aio-cta__content">
+                        <h3 class="aio-cta__title">Need help choosing the right service?</h3>
+                        <p class="aio-cta__text">Talk to our experts - we will guide you step by step.</p>
+                    </div>
+                    <div class="aio-cta__btns">
+                        <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="aio-cta__call"><i class="fas fa-phone-alt"></i> [[${@site.phone}]]</a>
+                        <a href="https://wa.me/919876543210" th:href="|https://wa.me/${@site.whatsapp}|" class="aio-cta__wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div th:replace="~{fragments/layout :: newsletter}"></div>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+<th:block th:replace="~{fragments/layout :: overlays}"></th:block>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

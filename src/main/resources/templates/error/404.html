@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Page Not Found', 'Page not found.')}"></head>
+<body class="custom-cursor">
+<th:block th:replace="~{fragments/layout :: preloader}"></th:block>
+<div class="page-wrapper">
+    <header th:replace="~{fragments/layout :: header('')}"></header>
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(/assets/images/aio/page-header-bg.png);"></div>
+            <div class="container">
+                <div class="page-header__content">
+                    <h2 class="page-header__title">Page Not Found</h2>
+                    <ul class="insuba-breadcrumb list-unstyled">
+                        <li><a href="/">Home</a></li><li><span>404</span></li>
+                    </ul>
+                </div>
+            </div>
+            <img src="/assets/images/aio/page-header-art.png" alt="" class="page-header__image">
+            <img src="/assets/images/shapes/page-header-shape-1-1.png" alt="" class="page-header__shape-one">
+            <div class="page-header__shape-two"></div>
+            <div class="page-header__shape-three"></div>
+            <div class="page-header__shape-four"></div>
+        </section>
+
+        <section class="error-404 section-space-top section-space-bottom2">
+            <div class="container">
+                <div class="error-404__content">
+                    <img src="/assets/images/shapes/error-404.png" alt="error 404" class="error-404__image">
+                    <h3 class="error-404__title wow fadeInUp" data-wow-duration="1500ms">Page not found!</h3>
+                    <p class="error-404__text wow fadeInUp" data-wow-duration="1500ms">Sorry, we can't find that page. Search for a service below or go back home.</p>
+                    <form action="#" class="error-404__search aio-search wow fadeInUp" data-wow-duration="1500ms">
+                        <input type="text" id="error-search" placeholder="Search a service e.g. recharge, PAN..." />
+                        <button type="submit" aria-label="search submit" class="error-404__search__btn"><i class="icon-search"></i></button>
+                    </form>
+                    <div class="error-404__btns wow fadeInUp" data-wow-duration="1500ms"><a href="/" class="error-404__btn insuba-btn insuba-btn--base"><span>Go To Home</span></a></div>
+                </div>
+            </div>
+        </section>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+<th:block th:replace="~{fragments/layout :: overlays}"></th:block>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

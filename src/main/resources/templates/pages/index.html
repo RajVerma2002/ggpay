@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home', 'GGPAY - Digital Banking &amp; All-in-One Services: mobile recharge, bill payment, Aadhaar &amp; PAN services, KYC, insurance, flight &amp; train booking, food order and banking services in one place.')}"></head>
+<body class="custom-cursor">
+<th:block th:replace="~{fragments/layout :: preloader}"></th:block>
+<div class="page-wrapper">
+    <header th:replace="~{fragments/layout :: header('home')}"></header>
+        <section class="main-slider-three" id="home">
+            <div class="main-slider-three__carousel insuba-owl__carousel insuba-owl__carousel--with-shadow insuba-owl__carousel--basic-nav owl-carousel owl-theme" data-owl-options='{"items": 1, "margin": 0, "animateIn": "fadeIn", "animateOut": "fadeOut", "loop": true, "smartSpeed": 700, "nav": false, "dots": true, "autoplay": true}'>
+                <div class="main-slider-three__item">
+                    <div class="main-slider-three__bg-1"></div>
+                    <div class="main-slider-three__bg-2">
+                        <img src="/assets/images/aio/hero-bg.png" alt="" class="main-slider-three__bg-2__image slider-image">
+                    </div>
+                    <div class="main-slider-three__bg-3"></div>
+                    <div class="container">
+                        <div class="main-slider-three__row row gutter-y-60">
+                            <div class="col-xl-5">
+                                <div class="main-slider-three__image">
+                                    <img src="/assets/images/aio/hero-1.png" alt="GGPAY services" class="main-slider-three__image__one slider-image">
+                                    <img src="/assets/images/shapes/main-slider-shape-3-2.png" alt="" class="main-slider-three__image__shape slider-image">
+                                    <div class="main-slider-three__client">
+                                        <div class="main-slider-three__client__inner">
+                                            <div class="main-slider-three__client__images">
+                                                <img src="/assets/images/aio/person-1-xs.png" alt="customer">
+                                                <img src="/assets/images/aio/person-2-xs.png" alt="customer">
+                                                <img src="/assets/images/aio/person-3-xs.png" alt="customer">
+                                            </div>
+                                            <div class="main-slider-three__client__content">
+                                                <div class="main-slider-three__client__ratings">
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                </div>
+                                                <p class="main-slider-three__client__text">2 Lakh+ Happy Customers</p>
+                                            </div>
+                                            <a href="#testimonials" class="main-slider-three__client__btn">
+                                                <span class="main-slider-three__client__btn__icon"><i class="fas fa-plus"></i></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-7">
+                                <div class="main-slider-three__content">
+                                    <div class="main-slider-three__top">
+                                        <div class="main-slider-three__top__inner">
+                                            <div class="main-slider-three__top__box">
+                                                <div class="main-slider-three__top__box__inner"></div>
+                                            </div>
+                                            <h6 class="main-slider-three__tagline">Digital Banking & All-in-One Services</h6>
+                                        </div>
+                                    </div>
+                                    <h2 class="main-slider-three__title">
+                                        <span class="main-slider-three__title__inner">Banking, Bills &amp; <br>All <span class="main-slider-three__title__text">Services</span>.</span>
+                                    </h2>
+                                    <div class="main-slider-three__description">
+                                        <p class="main-slider-three__text">AEPS &amp; UPI cash withdrawal, money transfer, recharge &amp; bill payments, train &amp; flight tickets, insurance, PAN, Aadhaar and KYC - all from one trusted [[${@site.brand}]] outlet.</p>
+                                    </div>
+                                    <div class="main-slider-three__button">
+                                        <div class="main-slider-three__button__inner">
+                                            <a href="/services" class="main-slider-three__btn-1 insuba-btn">
+                                                <span>Explore Services</span>
+                                                <span class="insuba-btn__icon-box">
+                                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                                </span>
+                                            </a>
+                                        </div>
+                                        <div class="main-slider-three__button__inner">
+                                            <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="aio-hero-call"><span><i class="fas fa-phone-alt"></i></span> [[${@site.phone}]]</a>
+                                        </div>
+                                    </div>
+                                    <div class="main-slider-three__content__shape-box"></div>
+                                    <img src="/assets/images/shapes/main-slider-shape-3-3.png" alt="" class="main-slider-three__content__shape-one slider-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-slider-three__circle main-slider-three__circle--1"></div>
+                    <div class="main-slider-three__circle main-slider-three__circle--2"></div>
+                    <div class="main-slider-three__circle main-slider-three__circle--3"></div>
+                    <img src="/assets/images/shapes/main-slider-shape-3-1.png" alt="" class="main-slider-three__shape-one slider-image">
+                    <img src="/assets/images/shapes/main-slider-shape-3-4.png" alt="" class="main-slider-three__shape-two slider-image">
+                </div>
+                <div class="main-slider-three__item">
+                    <div class="main-slider-three__bg-1"></div>
+                    <div class="main-slider-three__bg-2">
+                        <img src="/assets/images/aio/hero-bg.png" alt="" class="main-slider-three__bg-2__image slider-image">
+                    </div>
+                    <div class="main-slider-three__bg-3"></div>
+                    <div class="container">
+                        <div class="main-slider-three__row row gutter-y-60">
+                            <div class="col-xl-5">
+                                <div class="main-slider-three__image">
+                                    <img src="/assets/images/aio/hero-2.png" alt="GGPAY services" class="main-slider-three__image__one slider-image">
+                                    <img src="/assets/images/shapes/main-slider-shape-3-2.png" alt="" class="main-slider-three__image__shape slider-image">
+                                    <div class="main-slider-three__client">
+                                        <div class="main-slider-three__client__inner">
+                                            <div class="main-slider-three__client__images">
+                                                <img src="/assets/images/aio/person-1-xs.png" alt="customer">
+                                                <img src="/assets/images/aio/person-2-xs.png" alt="customer">
+                                                <img src="/assets/images/aio/person-3-xs.png" alt="customer">
+                                            </div>
+                                            <div class="main-slider-three__client__content">
+                                                <div class="main-slider-three__client__ratings">
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                </div>
+                                                <p class="main-slider-three__client__text">2 Lakh+ Happy Customers</p>
+                                            </div>
+                                            <a href="#testimonials" class="main-slider-three__client__btn">
+                                                <span class="main-slider-three__client__btn__icon"><i class="fas fa-plus"></i></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-7">
+                                <div class="main-slider-three__content">
+                                    <div class="main-slider-three__top">
+                                        <div class="main-slider-three__top__inner">
+                                            <div class="main-slider-three__top__box">
+                                                <div class="main-slider-three__top__box__inner"></div>
+                                            </div>
+                                            <h6 class="main-slider-three__tagline">Govt. Documentation Made Easy</h6>
+                                        </div>
+                                    </div>
+                                    <h2 class="main-slider-three__title">
+                                        <span class="main-slider-three__title__inner">Aadhaar, <span class="main-slider-three__title__text">PAN</span> <br>&amp; KYC Simplified.</span>
+                                    </h2>
+                                    <div class="main-slider-three__description">
+                                        <p class="main-slider-three__text">Updates, corrections, new applications and KYC completed by trained experts through the official process - with clear charges and status tracking.</p>
+                                    </div>
+                                    <div class="main-slider-three__button">
+                                        <div class="main-slider-three__button__inner">
+                                            <a href="/services" class="main-slider-three__btn-1 insuba-btn">
+                                                <span>Explore Services</span>
+                                                <span class="insuba-btn__icon-box">
+                                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                                </span>
+                                            </a>
+                                        </div>
+                                        <div class="main-slider-three__button__inner">
+                                            <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="aio-hero-call"><span><i class="fas fa-phone-alt"></i></span> [[${@site.phone}]]</a>
+                                        </div>
+                                    </div>
+                                    <div class="main-slider-three__content__shape-box"></div>
+                                    <img src="/assets/images/shapes/main-slider-shape-3-3.png" alt="" class="main-slider-three__content__shape-one slider-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-slider-three__circle main-slider-three__circle--1"></div>
+                    <div class="main-slider-three__circle main-slider-three__circle--2"></div>
+                    <div class="main-slider-three__circle main-slider-three__circle--3"></div>
+                    <img src="/assets/images/shapes/main-slider-shape-3-1.png" alt="" class="main-slider-three__shape-one slider-image">
+                    <img src="/assets/images/shapes/main-slider-shape-3-4.png" alt="" class="main-slider-three__shape-two slider-image">
+                </div>
+                <div class="main-slider-three__item">
+                    <div class="main-slider-three__bg-1"></div>
+                    <div class="main-slider-three__bg-2">
+                        <img src="/assets/images/aio/hero-bg.png" alt="" class="main-slider-three__bg-2__image slider-image">
+                    </div>
+                    <div class="main-slider-three__bg-3"></div>
+                    <div class="container">
+                        <div class="main-slider-three__row row gutter-y-60">
+                            <div class="col-xl-5">
+                                <div class="main-slider-three__image">
+                                    <img src="/assets/images/aio/hero-3.png" alt="GGPAY services" class="main-slider-three__image__one slider-image">
+                                    <img src="/assets/images/shapes/main-slider-shape-3-2.png" alt="" class="main-slider-three__image__shape slider-image">
+                                    <div class="main-slider-three__client">
+                                        <div class="main-slider-three__client__inner">
+                                            <div class="main-slider-three__client__images">
+                                                <img src="/assets/images/aio/person-1-xs.png" alt="customer">
+                                                <img src="/assets/images/aio/person-2-xs.png" alt="customer">
+                                                <img src="/assets/images/aio/person-3-xs.png" alt="customer">
+                                            </div>
+                                            <div class="main-slider-three__client__content">
+                                                <div class="main-slider-three__client__ratings">
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                    <span class="main-slider-three__client__ratings__icon"><i class="fas fa-star"></i></span>
+                                                </div>
+                                                <p class="main-slider-three__client__text">2 Lakh+ Happy Customers</p>
+                                            </div>
+                                            <a href="#testimonials" class="main-slider-three__client__btn">
+                                                <span class="main-slider-three__client__btn__icon"><i class="fas fa-plus"></i></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-7">
+                                <div class="main-slider-three__content">
+                                    <div class="main-slider-three__top">
+                                        <div class="main-slider-three__top__inner">
+                                            <div class="main-slider-three__top__box">
+                                                <div class="main-slider-three__top__box__inner"></div>
+                                            </div>
+                                            <h6 class="main-slider-three__tagline">Retailer • Distributor • API</h6>
+                                        </div>
+                                    </div>
+                                    <h2 class="main-slider-three__title">
+                                        <span class="main-slider-three__title__inner">Partner With <br><span class="main-slider-three__title__text">[[${@site.brand}]]</span> &amp; Earn.</span>
+                                    </h2>
+                                    <div class="main-slider-three__description">
+                                        <p class="main-slider-three__text">Turn your shop into a digital service point. Offer 40+ services from one wallet and earn a commission on every transaction.</p>
+                                    </div>
+                                    <div class="main-slider-three__button">
+                                        <div class="main-slider-three__button__inner">
+                                            <a href="/services" class="main-slider-three__btn-1 insuba-btn">
+                                                <span>Explore Services</span>
+                                                <span class="insuba-btn__icon-box">
+                                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                                </span>
+                                            </a>
+                                        </div>
+                                        <div class="main-slider-three__button__inner">
+                                            <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="aio-hero-call"><span><i class="fas fa-phone-alt"></i></span> [[${@site.phone}]]</a>
+                                        </div>
+                                    </div>
+                                    <div class="main-slider-three__content__shape-box"></div>
+                                    <img src="/assets/images/shapes/main-slider-shape-3-3.png" alt="" class="main-slider-three__content__shape-one slider-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-slider-three__circle main-slider-three__circle--1"></div>
+                    <div class="main-slider-three__circle main-slider-three__circle--2"></div>
+                    <div class="main-slider-three__circle main-slider-three__circle--3"></div>
+                    <img src="/assets/images/shapes/main-slider-shape-3-1.png" alt="" class="main-slider-three__shape-one slider-image">
+                    <img src="/assets/images/shapes/main-slider-shape-3-4.png" alt="" class="main-slider-three__shape-two slider-image">
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-quick ">
+            <div class="container">
+                <div class="aio-quick__inner">
+                    <div class="aio-quick__head">
+                        <h3 class="aio-quick__title">What would you like to do today?</h3>
+                        <a href="/services" class="aio-quick__all">View all services <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="aio-quick__grid">
+                    <a href="/banking-services#aeps-cash-withdrawal" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="0ms" style="--c:#2f9e44">
+                        <span class="aio-tile__icon"><i class="fas fa-fingerprint"></i></span>
+                        <span class="aio-tile__label">AEPS Cash</span>
+                    </a>
+                    <a href="/banking-services#upi-cash-withdrawal" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="50ms" style="--c:#1098ad">
+                        <span class="aio-tile__icon"><i class="fas fa-qrcode"></i></span>
+                        <span class="aio-tile__label">UPI Cash Withdrawal</span>
+                    </a>
+                    <a href="/banking-services#micro-atm-withdrawal" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="100ms" style="--c:#0365d3">
+                        <span class="aio-tile__icon"><i class="far fa-credit-card"></i></span>
+                        <span class="aio-tile__label">Micro ATM</span>
+                    </a>
+                    <a href="/banking-services#domestic-money-transfer" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="150ms" style="--c:#1c7ed6">
+                        <span class="aio-tile__icon"><i class="fas fa-exchange-alt"></i></span>
+                        <span class="aio-tile__label">Money Transfer</span>
+                    </a>
+                    <a href="/banking-services#savings-account-opening" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="200ms" style="--c:#d6336c">
+                        <span class="aio-tile__icon"><i class="fas fa-piggy-bank"></i></span>
+                        <span class="aio-tile__label">Account Opening</span>
+                    </a>
+                    <a href="/banking-services#emi" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="250ms" style="--c:#f76707">
+                        <span class="aio-tile__icon"><i class="fas fa-hand-holding-usd"></i></span>
+                        <span class="aio-tile__label">Loans</span>
+                    </a>
+                    <a href="/banking-services#credit-card-application" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="300ms" style="--c:#7048e8">
+                        <span class="aio-tile__icon"><i class="fas fa-credit-card"></i></span>
+                        <span class="aio-tile__label">Credit Card</span>
+                    </a>
+                    <a href="/mobile-recharge#emi" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="350ms" style="--c:#495057">
+                        <span class="aio-tile__icon"><i class="fas fa-cash-register"></i></span>
+                        <span class="aio-tile__label">EMI Collection</span>
+                    </a>
+                    <a href="/mobile-recharge#mobile" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="0ms" style="--c:#0365d3">
+                        <span class="aio-tile__icon"><i class="fas fa-mobile-alt"></i></span>
+                        <span class="aio-tile__label">Mobile Recharge</span>
+                    </a>
+                    <a href="/mobile-recharge#dth" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="50ms" style="--c:#5c7cfa">
+                        <span class="aio-tile__icon"><i class="fas fa-satellite-dish"></i></span>
+                        <span class="aio-tile__label">DTH Recharge</span>
+                    </a>
+                    <a href="/mobile-recharge#electricity" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="100ms" style="--c:#f59f00">
+                        <span class="aio-tile__icon"><i class="fas fa-bolt"></i></span>
+                        <span class="aio-tile__label">Electricity Bill</span>
+                    </a>
+                    <a href="/mobile-recharge#fastag" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="150ms" style="--c:#20c997">
+                        <span class="aio-tile__icon"><i class="fas fa-car"></i></span>
+                        <span class="aio-tile__label">FASTag</span>
+                    </a>
+                    <a href="/travel-booking#train" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="200ms" style="--c:#495057">
+                        <span class="aio-tile__icon"><i class="fas fa-train"></i></span>
+                        <span class="aio-tile__label">Train Tickets</span>
+                    </a>
+                    <a href="/travel-booking#flight" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="250ms" style="--c:#1c7ed6">
+                        <span class="aio-tile__icon"><i class="fas fa-plane"></i></span>
+                        <span class="aio-tile__label">Flight Booking</span>
+                    </a>
+                    <a href="/travel-booking#bus" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="300ms" style="--c:#e64980">
+                        <span class="aio-tile__icon"><i class="fas fa-bus"></i></span>
+                        <span class="aio-tile__label">Bus Tickets</span>
+                    </a>
+                    <a href="/travel-booking#courier" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="350ms" style="--c:#ae3ec9">
+                        <span class="aio-tile__icon"><i class="fas fa-shipping-fast"></i></span>
+                        <span class="aio-tile__label">Courier</span>
+                    </a>
+                    <a href="/insurance" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="0ms" style="--c:#0ca678">
+                        <span class="aio-tile__icon"><i class="fas fa-shield-alt"></i></span>
+                        <span class="aio-tile__label">Insurance</span>
+                    </a>
+                    <a href="/pan-card-services" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="50ms" style="--c:#7048e8">
+                        <span class="aio-tile__icon"><i class="far fa-id-card"></i></span>
+                        <span class="aio-tile__label">PAN Card</span>
+                    </a>
+                    <a href="/aadhaar-services" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="100ms" style="--c:#e8590c">
+                        <span class="aio-tile__icon"><i class="fas fa-fingerprint"></i></span>
+                        <span class="aio-tile__label">Aadhaar Update</span>
+                    </a>
+                    <a href="/kyc-services" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="150ms" style="--c:#d6336c">
+                        <span class="aio-tile__icon"><i class="fas fa-user-check"></i></span>
+                        <span class="aio-tile__label">e-KYC</span>
+                    </a>
+                    <a href="/other-services#digital-gold" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="200ms" style="--c:#f59f00">
+                        <span class="aio-tile__icon"><i class="fas fa-coins"></i></span>
+                        <span class="aio-tile__label">Digital Gold</span>
+                    </a>
+                    <a href="/other-services#gift-cards" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="250ms" style="--c:#e03131">
+                        <span class="aio-tile__icon"><i class="fas fa-gift"></i></span>
+                        <span class="aio-tile__label">Gift Cards</span>
+                    </a>
+                    <a href="/other-services#solar-panel-installation" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="300ms" style="--c:#1098ad">
+                        <span class="aio-tile__icon"><i class="fas fa-solar-panel"></i></span>
+                        <span class="aio-tile__label">Solar Panels</span>
+                    </a>
+                    <a href="/food-order" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="350ms" style="--c:#f03e3e">
+                        <span class="aio-tile__icon"><i class="fas fa-hamburger"></i></span>
+                        <span class="aio-tile__label">Food Order</span>
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-widget section-space">
+            <div class="container">
+                <div class="row gutter-y-40 align-items-center">
+                    <div class="col-lg-5">
+                        <div class="sec-title   wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Instant Services</h6>
+                    </div>
+                    <h3 class="sec-title__title">Recharge, Book &amp; <br> Pay In Seconds</h3>
+                </div>
+                        <p class="aio-widget__text wow fadeInUp" data-wow-duration="1500ms">Do your most frequent tasks right here - no login needed. Our team confirms every request instantly on SMS and WhatsApp.</p>
+                        <ul class="list-unstyled aio-check-list aio-check-list--compact wow fadeInUp" data-wow-duration="1500ms">
+                            <li><i class="far fa-check-circle"></i><div><h5>All operators &amp; billers</h5></div></li>
+                            <li><i class="far fa-check-circle"></i><div><h5>Best fares on flights &amp; trains</h5></div></li>
+                            <li><i class="far fa-check-circle"></i><div><h5>100% secure payments</h5></div></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-7 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-action-card aio-action-card--home">
+                            <div class="aio-tabs" id="home-tabs">
+                            <div class="aio-tabs__nav"><button type="button" class="aio-tabs__btn active" data-aio-tab="h-recharge"><i class="fas fa-mobile-alt"></i> Recharge</button><button type="button" class="aio-tabs__btn " data-aio-tab="h-flight"><i class="fas fa-plane"></i> Flight</button><button type="button" class="aio-tabs__btn " data-aio-tab="h-train"><i class="fas fa-train"></i> Train</button><button type="button" class="aio-tabs__btn " data-aio-tab="h-bill"><i class="fas fa-file-invoice"></i> Bill Pay</button></div>
+                            <div class="aio-tabs__pane active" data-pane="h-recharge"><form class="aio-form " id="home-recharge" data-success="Your recharge request has been received. You will get a payment link and confirmation SMS shortly." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-12"><div class="aio-radio-group"><label><input type="radio" name="type" value="Prepaid" checked> Prepaid</label><label><input type="radio" name="type" value="Postpaid"> Postpaid</label></div></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Operator</span><select class="aio-input aio-select" name="operator" required><option value="">Select</option><option value="Jio">Jio</option><option value="Airtel">Airtel</option><option value="Vi (Vodafone Idea)">Vi (Vodafone Idea)</option><option value="BSNL">BSNL</option><option value="MTNL">MTNL</option></select></label></div>
+                                <div class="col-md-12"><label class="aio-field"><span class="aio-field__label">Amount (&#8377;)</span><input class="aio-input" name="amount" type="number" min="10" placeholder="Enter amount" required></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Recharge Now</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form></div>
+<div class="aio-tabs__pane " data-pane="h-flight"><form class="aio-form " id="home-flight" data-success="Search request received! Our travel desk will share the best available fares on your mobile shortly." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">From</span><input class="aio-input" name="from" type="text" placeholder="City or airport" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">To</span><input class="aio-input" name="to" type="text" placeholder="City or airport" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Departure</span><input class="aio-input" name="depart" type="date" data-min-today required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Search Flights</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form></div>
+<div class="aio-tabs__pane " data-pane="h-train"><form class="aio-form " id="home-train" data-success="Train booking request received! Our executive will confirm availability and fare on your mobile." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">From Station</span><input class="aio-input" name="from" type="text" placeholder="From" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">To Station</span><input class="aio-input" name="to" type="text" placeholder="To" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Journey Date</span><input class="aio-input" name="date" type="date" data-min-today required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Check Trains</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form></div>
+<div class="aio-tabs__pane " data-pane="h-bill"><form class="aio-form " id="home-bill" data-success="We have received your bill request. The bill amount and payment link will be shared on your mobile." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Bill Type</span><select class="aio-input aio-select" name="billtype" required><option value="">Select</option><option value="Electricity">Electricity</option><option value="DTH">DTH</option><option value="Piped Gas">Piped Gas</option><option value="LPG Booking">LPG Booking</option><option value="Water">Water</option><option value="Broadband">Broadband</option><option value="FASTag">FASTag</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Consumer / Customer ID</span><input class="aio-input" name="consumer" type="text" placeholder="As on your bill" required></label></div>
+                                <div class="col-md-12"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Fetch Bill</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form></div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-two section-space">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Our Main Services</h6>
+                    </div>
+                    <h3 class="sec-title__title">Everything You Need, <br> In One Place</h3>
+                </div>
+                <div class="features-two__carousel insuba-owl__carousel insuba-owl__carousel--with-shadow insuba-owl__carousel--basic-nav owl-carousel owl-theme" data-owl-options='{
+            "items": 1, "margin": 10, "loop": true, "smartSpeed": 700, "nav": false, "dots": true, "autoplay": true,
+            "navText": ["<i class=\"fas fa-chevron-left\"></i>","<i class=\"fas fa-chevron-right\"></i>"],
+            "responsive": {"0": {"items": 1, "nav": true, "dots": false, "margin": 10}, "768": {"items": 2, "margin": 30}, "992": {"items": 3, "margin": 30}, "1200": {"items": 4, "margin": 30}}
+        }'>
+<div class="item">
+                        <div class="features-two__card aio-feature-card" style="--c:#1098ad">
+                            <div class="features-two__card__bg">
+                                <div class="features-two__card__bg__inner" style="background-image: url(/assets/images/aio/svc-banking.png);"></div>
+                            </div>
+                            <div class="features-two__card__content">
+                                <div class="features-two__card__icon-box"><span class="features-two__card__icon"><i class="fas fa-university"></i></span></div>
+                                <h3 class="features-two__card__title"><a href="/banking-services">Banking Services</a></h3>
+                                <p class="features-two__card__text">AEPS & UPI cash withdrawal, micro ATM, money transfer, account opening, loans & credit cards.</p>
+                            </div>
+                            <a href="/banking-services" class="features-two__card__btn"><span class="features-two__card__btn__icon"><i class="icon-back-3"></i></span></a>
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="features-two__card aio-feature-card" style="--c:#0365d3">
+                            <div class="features-two__card__bg">
+                                <div class="features-two__card__bg__inner" style="background-image: url(/assets/images/aio/svc-recharge.png);"></div>
+                            </div>
+                            <div class="features-two__card__content">
+                                <div class="features-two__card__icon-box"><span class="features-two__card__icon"><i class="fas fa-mobile-alt"></i></span></div>
+                                <h3 class="features-two__card__title"><a href="/mobile-recharge">Recharge & Bill Payment</a></h3>
+                                <p class="features-two__card__text">Mobile, DTH, electricity, gas, water, FASTag, broadband and loan EMI collection.</p>
+                            </div>
+                            <a href="/mobile-recharge" class="features-two__card__btn"><span class="features-two__card__btn__icon"><i class="icon-back-3"></i></span></a>
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="features-two__card aio-feature-card" style="--c:#1c7ed6">
+                            <div class="features-two__card__bg">
+                                <div class="features-two__card__bg__inner" style="background-image: url(/assets/images/aio/svc-travel.png);"></div>
+                            </div>
+                            <div class="features-two__card__content">
+                                <div class="features-two__card__icon-box"><span class="features-two__card__icon"><i class="fas fa-plane-departure"></i></span></div>
+                                <h3 class="features-two__card__title"><a href="/travel-booking">Travel & Courier</a></h3>
+                                <p class="features-two__card__text">Train (incl. Tatkal), flight, bus & hotel bookings and courier / parcel service.</p>
+                            </div>
+                            <a href="/travel-booking" class="features-two__card__btn"><span class="features-two__card__btn__icon"><i class="icon-back-3"></i></span></a>
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="features-two__card aio-feature-card" style="--c:#0ca678">
+                            <div class="features-two__card__bg">
+                                <div class="features-two__card__bg__inner" style="background-image: url(/assets/images/aio/svc-insurance.png);"></div>
+                            </div>
+                            <div class="features-two__card__content">
+                                <div class="features-two__card__icon-box"><span class="features-two__card__icon"><i class="fas fa-shield-alt"></i></span></div>
+                                <h3 class="features-two__card__title"><a href="/insurance">Insurance</a></h3>
+                                <p class="features-two__card__text">Health, hospicash, life, term, car, bike, commercial vehicle, travel & business insurance.</p>
+                            </div>
+                            <a href="/insurance" class="features-two__card__btn"><span class="features-two__card__btn__icon"><i class="icon-back-3"></i></span></a>
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="features-two__card aio-feature-card" style="--c:#7048e8">
+                            <div class="features-two__card__bg">
+                                <div class="features-two__card__bg__inner" style="background-image: url(/assets/images/aio/svc-pan.png);"></div>
+                            </div>
+                            <div class="features-two__card__content">
+                                <div class="features-two__card__icon-box"><span class="features-two__card__icon"><i class="far fa-id-card"></i></span></div>
+                                <h3 class="features-two__card__title"><a href="/pan-card-services">PAN Card Services</a></h3>
+                                <p class="features-two__card__text">New PAN, correction, reprint, instant e-PAN and PAN-Aadhaar linking.</p>
+                            </div>
+                            <a href="/pan-card-services" class="features-two__card__btn"><span class="features-two__card__btn__icon"><i class="icon-back-3"></i></span></a>
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="features-two__card aio-feature-card" style="--c:#e8590c">
+                            <div class="features-two__card__bg">
+                                <div class="features-two__card__bg__inner" style="background-image: url(/assets/images/aio/svc-aadhaar.png);"></div>
+                            </div>
+                            <div class="features-two__card__content">
+                                <div class="features-two__card__icon-box"><span class="features-two__card__icon"><i class="fas fa-fingerprint"></i></span></div>
+                                <h3 class="features-two__card__title"><a href="/aadhaar-services">Aadhaar Services</a></h3>
+                                <p class="features-two__card__text">Address, mobile, name & DOB update, PVC card, e-Aadhaar and enrolment help.</p>
+                            </div>
+                            <a href="/aadhaar-services" class="features-two__card__btn"><span class="features-two__card__btn__icon"><i class="icon-back-3"></i></span></a>
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="features-two__card aio-feature-card" style="--c:#d6336c">
+                            <div class="features-two__card__bg">
+                                <div class="features-two__card__bg__inner" style="background-image: url(/assets/images/aio/svc-kyc.png);"></div>
+                            </div>
+                            <div class="features-two__card__content">
+                                <div class="features-two__card__icon-box"><span class="features-two__card__icon"><i class="fas fa-user-check"></i></span></div>
+                                <h3 class="features-two__card__title"><a href="/kyc-services">KYC Services</a></h3>
+                                <p class="features-two__card__text">Bank re-KYC, CKYC, mutual fund, demat, wallet and video KYC assistance.</p>
+                            </div>
+                            <a href="/kyc-services" class="features-two__card__btn"><span class="features-two__card__btn__icon"><i class="icon-back-3"></i></span></a>
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="features-two__card aio-feature-card" style="--c:#f59f00">
+                            <div class="features-two__card__bg">
+                                <div class="features-two__card__bg__inner" style="background-image: url(/assets/images/aio/svc-more.png);"></div>
+                            </div>
+                            <div class="features-two__card__content">
+                                <div class="features-two__card__icon-box"><span class="features-two__card__icon"><i class="fas fa-coins"></i></span></div>
+                                <h3 class="features-two__card__title"><a href="/other-services">Gold, Gift Cards & More</a></h3>
+                                <p class="features-two__card__text">Digital gold, gift cards, solar installation, OTT, DTH & broadband connections.</p>
+                            </div>
+                            <a href="/other-services" class="features-two__card__btn"><span class="features-two__card__btn__icon"><i class="icon-back-3"></i></span></a>
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="features-two__card aio-feature-card" style="--c:#f03e3e">
+                            <div class="features-two__card__bg">
+                                <div class="features-two__card__bg__inner" style="background-image: url(/assets/images/aio/svc-food.png);"></div>
+                            </div>
+                            <div class="features-two__card__content">
+                                <div class="features-two__card__icon-box"><span class="features-two__card__icon"><i class="fas fa-utensils"></i></span></div>
+                                <h3 class="features-two__card__title"><a href="/food-order">Food Order</a></h3>
+                                <p class="features-two__card__text">Order fresh meals, snacks & beverages from local partner kitchens.</p>
+                            </div>
+                            <a href="/food-order" class="features-two__card__btn"><span class="features-two__card__btn__icon"><i class="icon-back-3"></i></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-three section-space-bottom" id="about">
+            <div class="container">
+                <div class="row gutter-y-50 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="about-three__content">
+                            <div class="sec-title   wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">About Us</h6>
+                    </div>
+                    <h3 class="sec-title__title">One Trusted Centre For <br> All Your <span class="sec-title__title__highlight">Daily Needs</span></h3>
+                </div>
+                            <div class="about-three__description wow fadeInUp" data-wow-duration="1500ms">
+                                <p class="about-three__text">[[${@site.brand}]] brings government documentation, financial, travel and everyday digital services together under one roof. No more visiting five different offices - recharge your phone, update Aadhaar, apply for PAN, buy insurance, book tickets and withdraw cash, all with one trusted team.</p>
+                            </div>
+                            <div class="about-three__inner wow fadeInUp" data-wow-duration="1500ms">
+                                <div class="about-three__experience">
+                                    <div class="about-three__experience__content">
+                                        <h3 class="about-three__experience__year">10+</h3>
+                                        <p class="about-three__experience__text">Years</p>
+                                    </div>
+                                    <div class="about-three__experience__shape">
+                                        <img src="/assets/images/shapes/about-shape-3-1.png" alt="" class="about-three__experience__shape__one">
+                                        <img src="/assets/images/shapes/about-shape-3-2.png" alt="" class="about-three__experience__shape__two">
+                                    </div>
+                                </div>
+                                <div class="about-three__list-box">
+                                    <div class="about-three__list"><span class="about-three__list__icon"><i class="fas fa-chevron-right"></i></span><a href="/services" class="about-three__list__link">50+ services at one place</a></div>
+                                    <div class="about-three__list"><span class="about-three__list__icon"><i class="fas fa-chevron-right"></i></span><a href="/contact" class="about-three__list__link">Trained &amp; verified operators</a></div>
+                                </div>
+                            </div>
+                            <ul class="about-three__list-two list-unstyled wow fadeInUp" data-wow-duration="1500ms">
+                                <li><span class="about-three__list-two__icon"><i class="icon-tick"></i></span>Transparent pricing - official fees + clear service charge.</li>
+                                <li><span class="about-three__list-two__icon"><i class="icon-tick"></i></span>Your documents and data handled with full privacy.</li>
+                                <li><span class="about-three__list-two__icon"><i class="icon-tick"></i></span>Help in Hindi, English and local languages.</li>
+                            </ul>
+                            <div class="wow fadeInUp" data-wow-duration="1500ms"><a href="/about" class="insuba-btn insuba-btn--base">
+                                <span>Learn More About Us</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </a></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="about-three__image">
+                            <div class="about-three__image__inner">
+                                <img src="/assets/images/aio/about-centre.png" alt="Our service centre" class="about-three__image__one">
+                                <div class="about-three__image__two wow fadeInLeft" data-wow-duration="1500ms">
+                                    <div class="about-three__image__two__inner"><img src="/assets/images/aio/about-support.png" alt="Customer support"></div>
+                                </div>
+                                <div class="about-three__image__three wow fadeInRight" data-wow-duration="1500ms">
+                                    <div class="about-three__image__three__inner"><img src="/assets/images/aio/about-customer.png" alt="Happy customer"></div>
+                                </div>
+                                <div class="about-three__image__shape-box"><img src="/assets/images/shapes/about-shape-3-3.png" alt="" class="about-three__image__shape-one"></div>
+                                <img src="/assets/images/shapes/about-shape-3-4.png" alt="" class="about-three__image__shape-two">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="funfact funfact--home-3">
+            <div class="container">
+                <div class="funfact__inner">
+                    <div class="funfact__row row gutter-y-40">
+<div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                            <div class="funfact__item funfact__item--1">
+                                <div class="funfact__icon-box"><span class="funfact__icon"><i class="icon-insurance-1"></i></span></div>
+                                <div class="funfact__content">
+                                    <h3 class="funfact__count count-box">
+                                        <span class="count-text" data-stop="40" data-speed="1500">0</span><span></span><span>+</span>
+                                    </h3>
+                                    <p class="funfact__text">Services Offered</p>
+                                </div>
+                                <img src="/assets/images/shapes/funfact-shape-1.png" alt="" class="funfact__item__shape">
+                            </div>
+                        </div>
+<div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                            <div class="funfact__item funfact__item--2">
+                                <div class="funfact__icon-box"><span class="funfact__icon"><i class="icon-family"></i></span></div>
+                                <div class="funfact__content">
+                                    <h3 class="funfact__count count-box">
+                                        <span class="count-text" data-stop="2" data-speed="1500">0</span><span>&nbsp;Lakh</span><span>+</span>
+                                    </h3>
+                                    <p class="funfact__text">Happy Customers</p>
+                                </div>
+                                <img src="/assets/images/shapes/funfact-shape-1.png" alt="" class="funfact__item__shape">
+                            </div>
+                        </div>
+<div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="400ms">
+                            <div class="funfact__item funfact__item--3">
+                                <div class="funfact__icon-box"><span class="funfact__icon"><i class="icon-protection"></i></span></div>
+                                <div class="funfact__content">
+                                    <h3 class="funfact__count count-box">
+                                        <span class="count-text" data-stop="500" data-speed="1500">0</span><span></span><span>+</span>
+                                    </h3>
+                                    <p class="funfact__text">Partner Outlets</p>
+                                </div>
+                                <img src="/assets/images/shapes/funfact-shape-1.png" alt="" class="funfact__item__shape">
+                            </div>
+                        </div>
+<div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="600ms">
+                            <div class="funfact__item funfact__item--4">
+                                <div class="funfact__icon-box"><span class="funfact__icon"><i class="icon-trophy1"></i></span></div>
+                                <div class="funfact__content">
+                                    <h3 class="funfact__count count-box">
+                                        <span class="count-text" data-stop="24" data-speed="1500">0</span><span></span><span>x7</span>
+                                    </h3>
+                                    <p class="funfact__text">Customer Support</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <img src="/assets/images/shapes/funfact-shape-3-1.png" alt="" class="funfact__shape-one">
+            <img src="/assets/images/shapes/funfact-shape-3-2.png" alt="" class="funfact__shape-two">
+        </section>
+
+        <section class="services-three section-space" id="insurance">
+            <img src="/assets/images/shapes/services-shape-3-1.png" alt="" class="services-three__shape-one">
+            <img src="/assets/images/shapes/services-shape-3-2.png" alt="" class="services-three__shape-two">
+            <div class="container">
+                <div class="services-three__top">
+                    <div class="row gutter-y-30 align-items-center">
+                        <div class="col-lg-6"><div class="sec-title   wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">All Types Of Insurance</h6>
+                    </div>
+                    <h3 class="sec-title__title">Protect What Matters <br> Most To You</h3>
+                </div></div>
+                        <div class="col-lg-6">
+                            <div class="services-three__description wow fadeInUp" data-wow-duration="1500ms">
+                                <p class="services-three__text">Compare health, life, term, motor, travel, home and business insurance from leading insurers. Get free expert advice, instant policies and full support when you claim.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="services-three__carousel insuba-owl__carousel insuba-owl__carousel--basic-nav insuba-owl__carousel--with-shadow owl-carousel owl-theme" data-owl-options='{
+            "items": 1, "margin": 10, "loop": true, "smartSpeed": 700, "nav": false, "dots": true, "autoplay": true,
+            "navText": ["<i class=\"fas fa-chevron-left\"></i>","<i class=\"fas fa-chevron-right\"></i>"],
+            "responsive": {"0": {"items": 1, "nav": true, "dots": false, "margin": 10}, "768": {"items": 2, "margin": 30}, "992": {"items": 3, "margin": 30}}
+        }'>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-health.png" alt="Health Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-protection-1"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#health-insurance">Health Insurance</a></h3>
+                                <p class="service-card-three__text">Cashless hospitalisation, family floater and senior citizen plans.</p>
+                                <a href="/insurance#health-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-hospicash.png" alt="Hospicash Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="fas fa-procedures"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#hospicash-insurance">Hospicash Insurance</a></h3>
+                                <p class="service-card-three__text">Fixed daily cash for every day you are in hospital - low premium.</p>
+                                <a href="/insurance#hospicash-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-life.png" alt="Life Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-life-insurance"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#life-insurance">Life Insurance</a></h3>
+                                <p class="service-card-three__text">Savings and protection plans to secure your family's future.</p>
+                                <a href="/insurance#life-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-term.png" alt="Term Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-umbrella"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#term-insurance">Term Insurance</a></h3>
+                                <p class="service-card-three__text">High cover at low premium for complete financial protection.</p>
+                                <a href="/insurance#term-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-accident.png" alt="Personal Accident Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="fas fa-user-injured"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#personal-accident-insurance">Personal Accident Insurance</a></h3>
+                                <p class="service-card-three__text">Cover for accidental death, disability and hospital bills.</p>
+                                <a href="/insurance#personal-accident-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-car.png" alt="Car Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-car-insurance"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#car-insurance">Car Insurance</a></h3>
+                                <p class="service-card-three__text">Comprehensive and third-party cover with quick claim support.</p>
+                                <a href="/insurance#car-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-bike.png" alt="Two-Wheeler Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="fas fa-motorcycle"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#two-wheeler-insurance">Two-Wheeler Insurance</a></h3>
+                                <p class="service-card-three__text">Instant bike & scooter policy renewal in minutes.</p>
+                                <a href="/insurance#two-wheeler-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-commercial.png" alt="Commercial Vehicle Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="fas fa-truck-moving"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#commercial-vehicle-insurance">Commercial Vehicle Insurance</a></h3>
+                                <p class="service-card-three__text">Cover for trucks, taxis, auto-rickshaws and goods carriers.</p>
+                                <a href="/insurance#commercial-vehicle-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-travel.png" alt="Travel Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-travel-insurance"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#travel-insurance">Travel Insurance</a></h3>
+                                <p class="service-card-three__text">Medical, baggage and trip cancellation cover for domestic & international trips.</p>
+                                <a href="/insurance#travel-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-home.png" alt="Home Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-home"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#home-insurance">Home Insurance</a></h3>
+                                <p class="service-card-three__text">Protect your house and belongings against fire, theft & disasters.</p>
+                                <a href="/insurance#home-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-business.png" alt="Shop & Business Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-insurance-agent"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#shop-business-insurance">Shop & Business Insurance</a></h3>
+                                <p class="service-card-three__text">Shop, office, stock, liability and fire insurance for businesses.</p>
+                                <a href="/insurance#shop-business-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="item">
+                        <div class="service-card-three">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-gadget.png" alt="Mobile & Gadget Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="fas fa-mobile-alt"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="/insurance#mobile-gadget-insurance">Mobile & Gadget Insurance</a></h3>
+                                <p class="service-card-three__text">Protect phones and gadgets against damage and theft.</p>
+                                <a href="/insurance#mobile-gadget-insurance" class="service-card-three__link">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="work-planning-two">
+            <div class="work-planning-two__overlay"></div>
+            <div class="work-planning-two__bg">
+                <div class="work-planning-two__bg__inner" style="background-image: url(/assets/images/shapes/work-planning-bg-shape-2-1.png);"></div>
+            </div>
+            <div class="container">
+                <div class="work-planning-two__inner">
+                    <div class="work-planning-two__top"><div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">How It Works</h6>
+                    </div>
+                    <h3 class="sec-title__title">Three Simple Steps To Get <br> Any Work Done</h3>
+                </div></div>
+                    <div class="row gutter-y-30">
+<div class="col-lg-4 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                            <div class="work-planning-two__card work-planning-two__card--1">
+                                <div class="work-planning-two__card__show">
+                                    <div class="work-planning-two__card__top">
+                                        <h3 class="work-planning-two__card__serial-number">01</h3>
+                                        <div class="work-planning-two__card__icon-box"><span class="work-planning-two__card__icon"><i class="icon-protection"></i></span></div>
+                                    </div>
+                                    <div class="work-planning-two__card__content">
+                                        <h3 class="work-planning-two__card__title"><a href="/services">Choose a Service</a></h3>
+                                        <p class="work-planning-two__card__text">Pick from 50+ services online, on call or at our centre.</p>
+                                    </div>
+                                </div>
+                                <div class="work-planning-two__card__hover">
+                                    <div class="work-planning-two__card__top">
+                                        <h3 class="work-planning-two__card__serial-number">01</h3>
+                                        <div class="work-planning-two__card__icon-box"><span class="work-planning-two__card__icon"><i class="icon-protection"></i></span></div>
+                                    </div>
+                                    <div class="work-planning-two__card__image" style="background-image: url(/assets/images/aio/step-choose.png);"></div>
+                                    <div class="work-planning-two__card__content">
+                                        <h3 class="work-planning-two__card__title"><a href="/services">Choose a Service</a></h3>
+                                        <p class="work-planning-two__card__text">Pick from 50+ services online, on call or at our centre.</p>
+                                        <a href="/services" class="work-planning-two__card__link">Explore <span class="work-planning-two__card__link__icon"><i class="fas fa-plus"></i></span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+<div class="col-lg-4 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                            <div class="work-planning-two__card work-planning-two__card--2">
+                                <div class="work-planning-two__card__show">
+                                    <div class="work-planning-two__card__top">
+                                        <h3 class="work-planning-two__card__serial-number">02</h3>
+                                        <div class="work-planning-two__card__icon-box"><span class="work-planning-two__card__icon"><i class="icon-insurance-1"></i></span></div>
+                                    </div>
+                                    <div class="work-planning-two__card__content">
+                                        <h3 class="work-planning-two__card__title"><a href="/services">Share Details</a></h3>
+                                        <p class="work-planning-two__card__text">Submit basic details and documents - our expert checks everything.</p>
+                                    </div>
+                                </div>
+                                <div class="work-planning-two__card__hover">
+                                    <div class="work-planning-two__card__top">
+                                        <h3 class="work-planning-two__card__serial-number">02</h3>
+                                        <div class="work-planning-two__card__icon-box"><span class="work-planning-two__card__icon"><i class="icon-insurance-1"></i></span></div>
+                                    </div>
+                                    <div class="work-planning-two__card__image" style="background-image: url(/assets/images/aio/step-details.png);"></div>
+                                    <div class="work-planning-two__card__content">
+                                        <h3 class="work-planning-two__card__title"><a href="/services">Share Details</a></h3>
+                                        <p class="work-planning-two__card__text">Submit basic details and documents - our expert checks everything.</p>
+                                        <a href="/services" class="work-planning-two__card__link">Explore <span class="work-planning-two__card__link__icon"><i class="fas fa-plus"></i></span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+<div class="col-lg-4 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                            <div class="work-planning-two__card work-planning-two__card--3">
+                                <div class="work-planning-two__card__show">
+                                    <div class="work-planning-two__card__top">
+                                        <h3 class="work-planning-two__card__serial-number">03</h3>
+                                        <div class="work-planning-two__card__icon-box"><span class="work-planning-two__card__icon"><i class="icon-tick"></i></span></div>
+                                    </div>
+                                    <div class="work-planning-two__card__content">
+                                        <h3 class="work-planning-two__card__title"><a href="/services">Get It Done</a></h3>
+                                        <p class="work-planning-two__card__text">Pay securely and get instant confirmation and status updates.</p>
+                                    </div>
+                                </div>
+                                <div class="work-planning-two__card__hover">
+                                    <div class="work-planning-two__card__top">
+                                        <h3 class="work-planning-two__card__serial-number">03</h3>
+                                        <div class="work-planning-two__card__icon-box"><span class="work-planning-two__card__icon"><i class="icon-tick"></i></span></div>
+                                    </div>
+                                    <div class="work-planning-two__card__image" style="background-image: url(/assets/images/aio/step-done.png);"></div>
+                                    <div class="work-planning-two__card__content">
+                                        <h3 class="work-planning-two__card__title"><a href="/services">Get It Done</a></h3>
+                                        <p class="work-planning-two__card__text">Pay securely and get instant confirmation and status updates.</p>
+                                        <a href="/services" class="work-planning-two__card__link">Explore <span class="work-planning-two__card__link__icon"><i class="fas fa-plus"></i></span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="/assets/images/shapes/work-planning-shape-2-1.png" alt="" class="work-planning-two__shape-one">
+                    <img src="/assets/images/shapes/work-planning-shape-2-2.png" alt="" class="work-planning-two__shape-two">
+                </div>
+                <div class="work-planning-two__info">
+                    <div class="row gutter-y-40 align-items-center">
+                        <div class="col-lg-9">
+                            <div class="row gutter-y-30 align-items-center">
+                                <div class="col-md-4 wow fadeInUp" data-wow-duration="1500ms">
+                                    <div class="work-planning-two__info__image"><img src="/assets/images/aio/team-strip.png" alt="Our team"></div>
+                                </div>
+                                <div class="col-md-8 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <ul class="work-planning-two__info__list list-unstyled">
+                                        <li><span class="service-details__policies__icon"><i class="fas fa-angle-double-right"></i></span>2 Lakh+ customers served with a smile.</li>
+                                        <li><span class="service-details__policies__icon"><i class="fas fa-angle-double-right"></i></span>Trained experts for every government &amp; financial service.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                            <div class="work-planning-two__info__button"><a href="/services" class="insuba-btn ">
+                                <span>All Services</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-two section-space" id="testimonials">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Testimonials</h6>
+                    </div>
+                    <h3 class="sec-title__title">What Our Customers <br> Say About Us</h3>
+                </div>
+                <div class="testimonials-two__inner">
+                    <div class="testimonials-two__carousel insuba-owl__carousel insuba-owl__carousel--with-shadow insuba-owl__carousel--basic-nav insuba-owl__carousel--custom-dots owl-carousel owl-theme" data-thumb-elm="#testimonials-two__thumb__custom-dots" data-owl-options='{"items": 1, "margin": 10, "loop": false, "smartSpeed": 700, "nav": false, "dots": true, "autoplay": true}'>
+<div class="item">
+                            <div class="testimonials-two__item">
+                                <div class="testimonials-two__content">
+                                    <div class="testimonials-two__image">
+                                        <img src="/assets/images/aio/person-1.png" alt="Rakesh Sharma">
+                                        <div class="testimonials-two__icon-box"><span class="testimonials-two__icon"><i class="icon-quote-3"></i></span></div>
+                                    </div>
+                                    <div class="testimonials-two__ratings">
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                    </div>
+                                    <p class="testimonials-two__quote">I got my Aadhaar address updated and PAN correction done at the same place within a week. The staff explained every step clearly. Very happy with the service.</p>
+                                    <h3 class="testimonials-two__name">Rakesh Sharma</h3>
+                                    <p class="testimonials-two__designation">Shop Owner</p>
+                                </div>
+                                <div class="testimonials-two__shape">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-1.png" alt="" class="testimonials-two__shape__one">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-2.png" alt="" class="testimonials-two__shape__two">
+                                </div>
+                            </div>
+                        </div>
+<div class="item">
+                            <div class="testimonials-two__item">
+                                <div class="testimonials-two__content">
+                                    <div class="testimonials-two__image">
+                                        <img src="/assets/images/aio/person-2.png" alt="Priya Nair">
+                                        <div class="testimonials-two__icon-box"><span class="testimonials-two__icon"><i class="icon-quote-3"></i></span></div>
+                                    </div>
+                                    <div class="testimonials-two__ratings">
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                    </div>
+                                    <p class="testimonials-two__quote">Booked Tatkal train tickets for my parents when every other option failed. Quick response on WhatsApp and the ticket was confirmed. Highly recommended!</p>
+                                    <h3 class="testimonials-two__name">Priya Nair</h3>
+                                    <p class="testimonials-two__designation">Teacher</p>
+                                </div>
+                                <div class="testimonials-two__shape">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-1.png" alt="" class="testimonials-two__shape__one">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-2.png" alt="" class="testimonials-two__shape__two">
+                                </div>
+                            </div>
+                        </div>
+<div class="item">
+                            <div class="testimonials-two__item">
+                                <div class="testimonials-two__content">
+                                    <div class="testimonials-two__image">
+                                        <img src="/assets/images/aio/person-3.png" alt="Mohammed Irfan">
+                                        <div class="testimonials-two__icon-box"><span class="testimonials-two__icon"><i class="icon-quote-3"></i></span></div>
+                                    </div>
+                                    <div class="testimonials-two__ratings">
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                    </div>
+                                    <p class="testimonials-two__quote">They compared health insurance plans for my family and also helped during my father's hospital claim. Honest advice and great support.</p>
+                                    <h3 class="testimonials-two__name">Mohammed Irfan</h3>
+                                    <p class="testimonials-two__designation">Small Business Owner</p>
+                                </div>
+                                <div class="testimonials-two__shape">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-1.png" alt="" class="testimonials-two__shape__one">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-2.png" alt="" class="testimonials-two__shape__two">
+                                </div>
+                            </div>
+                        </div>
+<div class="item">
+                            <div class="testimonials-two__item">
+                                <div class="testimonials-two__content">
+                                    <div class="testimonials-two__image">
+                                        <img src="/assets/images/aio/person-4.png" alt="Sunita Devi">
+                                        <div class="testimonials-two__icon-box"><span class="testimonials-two__icon"><i class="icon-quote-3"></i></span></div>
+                                    </div>
+                                    <div class="testimonials-two__ratings">
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                    </div>
+                                    <p class="testimonials-two__quote">I withdraw my pension money using AEPS here every month. No need to go to the bank or stand in long queues. Very convenient.</p>
+                                    <h3 class="testimonials-two__name">Sunita Devi</h3>
+                                    <p class="testimonials-two__designation">Homemaker</p>
+                                </div>
+                                <div class="testimonials-two__shape">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-1.png" alt="" class="testimonials-two__shape__one">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-2.png" alt="" class="testimonials-two__shape__two">
+                                </div>
+                            </div>
+                        </div>
+<div class="item">
+                            <div class="testimonials-two__item">
+                                <div class="testimonials-two__content">
+                                    <div class="testimonials-two__image">
+                                        <img src="/assets/images/aio/person-5.png" alt="Arjun Mehta">
+                                        <div class="testimonials-two__icon-box"><span class="testimonials-two__icon"><i class="icon-quote-3"></i></span></div>
+                                    </div>
+                                    <div class="testimonials-two__ratings">
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                    </div>
+                                    <p class="testimonials-two__quote">Mobile recharge, electricity bill and my PAN card - all done from one place. Simple website and super fast service.</p>
+                                    <h3 class="testimonials-two__name">Arjun Mehta</h3>
+                                    <p class="testimonials-two__designation">College Student</p>
+                                </div>
+                                <div class="testimonials-two__shape">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-1.png" alt="" class="testimonials-two__shape__one">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-2.png" alt="" class="testimonials-two__shape__two">
+                                </div>
+                            </div>
+                        </div>
+<div class="item">
+                            <div class="testimonials-two__item">
+                                <div class="testimonials-two__content">
+                                    <div class="testimonials-two__image">
+                                        <img src="/assets/images/aio/person-6.png" alt="Kavita Joshi">
+                                        <div class="testimonials-two__icon-box"><span class="testimonials-two__icon"><i class="icon-quote-3"></i></span></div>
+                                    </div>
+                                    <div class="testimonials-two__ratings">
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                        <span class="testimonials-two__ratings__icon"><i class="fas fa-star"></i></span>
+                                    </div>
+                                    <p class="testimonials-two__quote">Completed my bank re-KYC and mutual fund KYC over a video call. Saved me a full day of running around. Thank you team!</p>
+                                    <h3 class="testimonials-two__name">Kavita Joshi</h3>
+                                    <p class="testimonials-two__designation">Freelancer</p>
+                                </div>
+                                <div class="testimonials-two__shape">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-1.png" alt="" class="testimonials-two__shape__one">
+                                    <img src="/assets/images/shapes/testimonials-shape-2-2.png" alt="" class="testimonials-two__shape__two">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonials-two__thumb" id="testimonials-two__thumb__custom-dots">
+                        <div class="testimonials-two__thumb__item testimonials-two__thumb__item--1 owl-dot"><img src="/assets/images/aio/person-1-sm.png" alt="customer"></div>
+                        <div class="testimonials-two__thumb__item testimonials-two__thumb__item--2 owl-dot"><img src="/assets/images/aio/person-2-sm.png" alt="customer"></div>
+                        <div class="testimonials-two__thumb__item testimonials-two__thumb__item--3 owl-dot"><img src="/assets/images/aio/person-3-sm.png" alt="customer"></div>
+                        <div class="testimonials-two__thumb__item testimonials-two__thumb__item--4 owl-dot"><img src="/assets/images/aio/person-4-sm.png" alt="customer"></div>
+                        <div class="testimonials-two__thumb__item testimonials-two__thumb__item--5 owl-dot"><img src="/assets/images/aio/person-5-sm.png" alt="customer"></div>
+                        <div class="testimonials-two__thumb__item testimonials-two__thumb__item--6 owl-dot"><img src="/assets/images/aio/person-6-sm.png" alt="customer"></div>
+                        <img src="/assets/images/shapes/testimonials-shape-2-3.png" alt="" class="testimonials-two__thumb__shape-left">
+                        <img src="/assets/images/shapes/testimonials-shape-2-4.png" alt="" class="testimonials-two__thumb__shape-right">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact section-space-top" id="contact">
+            <div class="container">
+                <div class="contact__wrapper">
+                    <div class="contact__call">
+                        <span class="contact__call__icon"><i class="icon-phone-ringing"></i></span>
+                        <div class="contact__call__content">
+                            <h4 class="contact__call__title">Call Us Anytime</h4>
+                            <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="contact__call__number">[[${@site.phone}]]</a>
+                        </div>
+                    </div>
+                    <div class="contact__inner">
+                        <div class="contact__row row gutter-y-50 align-items-center">
+                            <div class="contact__form-col">
+                                <div class="contact__content">
+                                    <div class="contact__tab-box tabs-box">
+                                        <ul class="tab-buttons">
+                                            <li data-tab="#contact001" class="tab-btn insuba-btn active-btn"><span class="tab-btn__icon"><i class="fas fa-fingerprint"></i></span>Aadhaar</li>
+                                            <li data-tab="#contact002" class="tab-btn insuba-btn"><span class="tab-btn__icon"><i class="fas fa-shield-alt"></i></span>Insurance</li>
+                                            <li data-tab="#contact003" class="tab-btn insuba-btn"><span class="tab-btn__icon"><i class="fas fa-university"></i></span>Banking</li>
+                                        </ul>
+                                        <div class="tabs-content">
+                                            <div class="tab active-tab fadeInUp animated" id="contact001" style="display: block;">
+                                                <div class="contact__tab-content">
+                                                    <h3 class="contact__title">Need Help With Aadhaar, <br> PAN or KYC?</h3>
+                                                    <form class="contact__form aio-form" data-form="index-form-1" data-success="Thank you! Our documentation expert will call you shortly." novalidate>
+                                                        <div class="contact__form__group">
+                                                            <div class="contact__form__control contact__form__control--full"><input type="text" name="name" placeholder="Your Name *" required></div>
+                                                            <div class="contact__form__control contact__form__control--full"><input type="tel" name="mobile" placeholder="Mobile Number *" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></div>
+                                                            <div class="contact__form__control contact__form__control--full">
+                                                                <select class="selectpicker" name="service" required aria-label="Service">
+                                                                    <option value="">Select Service *</option>
+                                                                    <option>Aadhaar Update / Correction</option><option>Aadhaar PVC Card</option><option>New PAN Card</option><option>PAN Correction</option><option>PAN-Aadhaar Link</option><option>Bank / MF KYC</option>
+                                                                </select>
+                                                            </div>
+                                                            
+                                                            <div class="contact__form__control contact__form__control--full">
+                                                                <button type="submit" class="insuba-btn insuba-btn--base"><span>Request Callback</span><span class="insuba-btn__icon-box"><span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span></span></button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                            <div class="tab fadeInUp animated" id="contact002" style="display: none;">
+                                                <div class="contact__tab-content">
+                                                    <h3 class="contact__title">Get Free Insurance <br> Quotes Today</h3>
+                                                    <form class="contact__form aio-form" data-form="index-form-2" data-success="Thank you! Our insurance advisor will call you with the best quotes." novalidate>
+                                                        <div class="contact__form__group">
+                                                            <div class="contact__form__control contact__form__control--full"><input type="text" name="name" placeholder="Your Name *" required></div>
+                                                            <div class="contact__form__control contact__form__control--full"><input type="tel" name="mobile" placeholder="Mobile Number *" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></div>
+                                                            <div class="contact__form__control contact__form__control--full">
+                                                                <select class="selectpicker" name="service" required aria-label="Service">
+                                                                    <option value="">Select Service *</option>
+                                                                    <option>Health Insurance</option><option>Life / Term Insurance</option><option>Car Insurance</option><option>Two-Wheeler Insurance</option><option>Travel Insurance</option><option>Home Insurance</option><option>Business Insurance</option>
+                                                                </select>
+                                                            </div>
+                                                            <div class="contact__form__control contact__form__control--full">
+                                                                <div class="contact__form__insurance-progress">
+                                                                    <div class="contact__form__insurance-progress-single">
+                                                                        <h4 class="contact__form__insurance-progress-title">Cover Amount:</h4>
+                                                                        <div class="contact__form__insurance-progress-range">
+                                                                            <input type="text" class="balance-range-slider" data-hide-min-max="true" data-step="100000" data-from="1000000" data-min="100000" data-max="10000000" value="">
+                                                                            <div class="contact__form__insurance-balance-box"><p class="contact__form__insurance-balance">&#8377;<span></span></p></div>
+                                                                            <input type="hidden" name="cover" class="contact__form__insurance-balance__input">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="contact__form__control contact__form__control--full">
+                                                                <button type="submit" class="insuba-btn insuba-btn--base"><span>Request Callback</span><span class="insuba-btn__icon-box"><span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span></span></button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                            <div class="tab fadeInUp animated" id="contact003" style="display: none;">
+                                                <div class="contact__tab-content">
+                                                    <h3 class="contact__title">Banking, Loans &amp; <br> Money Transfer</h3>
+                                                    <form class="contact__form aio-form" data-form="index-form-3" data-success="Thank you! Our banking executive will call you shortly." novalidate>
+                                                        <div class="contact__form__group">
+                                                            <div class="contact__form__control contact__form__control--full"><input type="text" name="name" placeholder="Your Name *" required></div>
+                                                            <div class="contact__form__control contact__form__control--full"><input type="tel" name="mobile" placeholder="Mobile Number *" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></div>
+                                                            <div class="contact__form__control contact__form__control--full">
+                                                                <select class="selectpicker" name="service" required aria-label="Service">
+                                                                    <option value="">Select Service *</option>
+                                                                    <option>Savings Account Opening</option><option>Money Transfer</option><option>AEPS / Micro ATM</option><option>Personal Loan</option><option>Gold Loan</option><option>Business Loan</option><option>Credit Card</option>
+                                                                </select>
+                                                            </div>
+                                                            
+                                                            <div class="contact__form__control contact__form__control--full">
+                                                                <button type="submit" class="insuba-btn insuba-btn--base"><span>Request Callback</span><span class="insuba-btn__icon-box"><span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span></span></button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="contact__image-col">
+                                <div class="contact__image"><img src="/assets/images/aio/contact-support.png" alt="Customer support"></div>
+                            </div>
+                        </div>
+                        <div class="contact__inner__shape-box"><div class="contact__inner__shape"></div></div>
+                    </div>
+                </div>
+            </div>
+            <img src="/assets/images/shapes/contact-umbrella.png" alt="" class="contact__umbrella-image">
+            <img src="/assets/images/shapes/contact-call.png" alt="" class="contact__call-image">
+        </section>
+
+        <section class="aio-partners section-space" id="partner">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Partner With Us</h6>
+                    </div>
+                    <h3 class="sec-title__title">Grow Your Business With <br> [[${@site.brand}]]</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-xl-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-partner-card">
+                            <div class="aio-partner-card__image"><img src="/assets/images/aio/partner-retailer.png" alt="GGPAY Retailer"><span class="aio-partner-card__icon"><i class="fas fa-store"></i></span></div>
+                            <div class="aio-partner-card__body">
+                                <h3 class="aio-partner-card__title">Retailer</h3>
+                                <p class="aio-partner-card__text">For mobile shops, kirana stores, cyber cafés, travel agents and service centres.</p>
+                                <ul class="list-unstyled aio-partner-card__list"><li><i class="far fa-check-circle"></i> 40+ services from one wallet</li><li><i class="far fa-check-circle"></i> Commission on every transaction</li><li><i class="far fa-check-circle"></i> Training, banner &amp; support</li></ul>
+                                <a href="/partner#retailer" class="aio-svc-card__btn" style="--c:var(--insuba-base)">Know More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-partner-card">
+                            <div class="aio-partner-card__image"><img src="/assets/images/aio/partner-distributor.png" alt="GGPAY Distributor"><span class="aio-partner-card__icon"><i class="fas fa-network-wired"></i></span></div>
+                            <div class="aio-partner-card__body">
+                                <h3 class="aio-partner-card__title">Distributor</h3>
+                                <p class="aio-partner-card__text">Build and manage a network of [[${@site.brand}]] retailers in your area.</p>
+                                <ul class="list-unstyled aio-partner-card__list"><li><i class="far fa-check-circle"></i> Earn on your retailers' business</li><li><i class="far fa-check-circle"></i> Retailer &amp; wallet management panel</li><li><i class="far fa-check-circle"></i> Leads and marketing material</li></ul>
+                                <a href="/partner#distributor" class="aio-svc-card__btn" style="--c:var(--insuba-base)">Know More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-partner-card">
+                            <div class="aio-partner-card__image"><img src="/assets/images/aio/partner-whitelabel.png" alt="GGPAY White Label"><span class="aio-partner-card__icon"><i class="fas fa-palette"></i></span></div>
+                            <div class="aio-partner-card__body">
+                                <h3 class="aio-partner-card__title">White Label</h3>
+                                <p class="aio-partner-card__text">Launch your own branded services portal powered by [[${@site.brand}]].</p>
+                                <ul class="list-unstyled aio-partner-card__list"><li><i class="far fa-check-circle"></i> Your logo, name &amp; domain</li><li><i class="far fa-check-circle"></i> Admin panel for your network</li><li><i class="far fa-check-circle"></i> Set your own commission slabs</li></ul>
+                                <a href="/partner#whitelabel" class="aio-svc-card__btn" style="--c:var(--insuba-base)">Know More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-partner-card">
+                            <div class="aio-partner-card__image"><img src="/assets/images/aio/partner-api.png" alt="GGPAY API Partner"><span class="aio-partner-card__icon"><i class="fas fa-plug"></i></span></div>
+                            <div class="aio-partner-card__body">
+                                <h3 class="aio-partner-card__title">API Partner</h3>
+                                <p class="aio-partner-card__text">Integrate [[${@site.brand}]] services into your own app or software.</p>
+                                <ul class="list-unstyled aio-partner-card__list"><li><i class="far fa-check-circle"></i> REST APIs with documentation</li><li><i class="far fa-check-circle"></i> Sandbox &amp; real-time callbacks</li><li><i class="far fa-check-circle"></i> Dedicated technical support</li></ul>
+                                <a href="/partner#api" class="aio-svc-card__btn" style="--c:var(--insuba-base)">Know More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="aio-partners__cta wow fadeInUp" data-wow-duration="1500ms"><a href="/partner#join" class="insuba-btn insuba-btn--base">
+                                <span>Join as a Partner</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </a> <a href="/partner#calculator" class="insuba-btn aio-btn-outline">
+                                <span>Income Calculator</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </a></div>
+            </div>
+        </section>
+
+        <section class="faq-page section-space-top section-space-bottom2" id="faq">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">FAQ</h6>
+                    </div>
+                    <h3 class="sec-title__title">Got Questions? <br> We Have Answers</h3>
+                </div>
+                <div class="faq-page__accordion">
+                    <div class="faq-accordion insuba-accordion" data-grp-name="aio-faq">
+                        <div class="row gutter-y-30">
+<div class="col-lg-6">
+                                <div class="accordion active wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>What services do you offer?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Banking (AEPS, UPI cash withdrawal, micro ATM, money transfer, account opening, loans, credit cards), recharge & bill payments, loan EMI collection, train / flight / bus / hotel booking, courier, all types of insurance, PAN, Aadhaar, KYC, digital gold, gift cards, solar installation and more.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Are you a government office?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>No. [[${@site.brand}]] is an independent service facilitator. We help you complete applications through the official processes of the respective authorities.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How do I pay for a service?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>You can pay via UPI, debit / credit card, net banking or cash at our centre. Charges are always shown before you pay.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Is my personal data safe?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes. We collect only what is needed for your request, never ask for OTPs over call and do not store your Aadhaar number or documents after the work is done.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Can I track my application?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes. You receive a reference number by SMS / WhatsApp, and our team shares updates until your work is complete.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How can I become a retailer or distributor?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Fill the partner form on our Partner With Us page. After a quick e-KYC with Aadhaar and PAN, your ID is activated and our team trains you to start offering services.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-cta">
+            <div class="container">
+                <div class="aio-cta__inner wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="aio-cta__content">
+                        <h3 class="aio-cta__title">Visit our centre or call us today</h3>
+                        <p class="aio-cta__text">[[${@site.hours}]]. Walk in with your documents or get help over phone and WhatsApp.</p>
+                    </div>
+                    <div class="aio-cta__btns">
+                        <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="aio-cta__call"><i class="fas fa-phone-alt"></i> [[${@site.phone}]]</a>
+                        <a href="https://wa.me/919876543210" th:href="|https://wa.me/${@site.whatsapp}|" class="aio-cta__wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div th:replace="~{fragments/layout :: newsletter}"></div>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+<th:block th:replace="~{fragments/layout :: overlays}"></th:block>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

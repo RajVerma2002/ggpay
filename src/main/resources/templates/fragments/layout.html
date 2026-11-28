@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Shared layout fragments. Site values come from the "site" bean (application.properties: ggpay.site.*),
+     the service list from the "catalog" bean (ServiceCatalog.java). -->
+
+<head th:fragment="head(title, description)">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${title} + ' || ' + ${@site.brand} + ' - ' + ${@site.tagline}">GGPAY</title>
+    <meta name="description" th:content="${description}" />
+    <meta name="_csrf" th:if="${_csrf != null}" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:if="${_csrf != null}" th:content="${_csrf.headerName}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/aio/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/aio/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/aio/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&family=Rubik:wght@300..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/vendors/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/assets/vendors/bootstrap-select/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="/assets/vendors/animate/animate.min.css" />
+    <link rel="stylesheet" href="/assets/vendors/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/vendors/ion.rangeSlider/css/ion.rangeSlider.min.css" />
+    <link rel="stylesheet" href="/assets/vendors/insuba-icons/style.css" />
+    <link rel="stylesheet" href="/assets/vendors/owl-carousel/css/owl.carousel.min.css" />
+    <link rel="stylesheet" href="/assets/vendors/owl-carousel/css/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="/assets/css/insuba.css" />
+    <link rel="stylesheet" href="/assets/css/allinone.css" />
+</head>
+
+<body>
+
+<th:block th:fragment="preloader">
+    <div class="custom-cursor__cursor"></div>
+    <div class="custom-cursor__cursor-two"></div>
+    <div class="preloader">
+        <div class="preloader__image" style="background-image: url(/assets/images/loader.png);"></div>
+    </div>
+</th:block>
+
+<header th:fragment="header(active)" class="main-header main-header--three sticky-header sticky-header--normal">
+    <div class="container-fluid">
+        <div class="main-header__inner">
+            <div class="main-header__logo logo-retina">
+                <a href="/"><img th:src="${@site.logoDark}" th:alt="${@site.brand}" width="212"></a>
+            </div>
+            <div class="main-header__right">
+                <div class="mobile-nav__btn mobile-nav__toggler"><span></span><span></span><span></span></div>
+                <nav class="main-header__nav main-menu">
+                    <ul class="main-menu__list">
+                        <li th:classappend="${active == 'home'} ? 'current'"><a href="/">Home</a></li>
+                        <li th:classappend="${active == 'company'} ? 'current'"><a href="/about">About Us</a></li>
+                        <li class="dropdown" th:classappend="${active == 'partner'} ? 'current'">
+                            <a href="/partner">Partner With Us</a>
+                            <ul>
+                                <li><a href="/partner#retailer">Become a Retailer</a></li>
+                                <li><a href="/partner#distributor">Become a Distributor</a></li>
+                                <li><a href="/partner#whitelabel">White Label Partner</a></li>
+                                <li><a href="/partner#api">API Partner</a></li>
+                                <li><a href="/partner#calculator">Income Calculator</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown" th:classappend="${active == 'services'} ? 'current'">
+                            <a href="/services">Services</a>
+                            <ul>
+                                <li><a href="/services">All Services</a></li>
+                                <li class="dropdown">
+                                    <a href="/banking-services">Banking</a>
+                                    <ul>
+                                        <li><a href="/banking-services#aeps-cash-withdrawal">AEPS Cash Withdrawal</a></li>
+                                        <li><a href="/banking-services#upi-cash-withdrawal">UPI Cash Withdrawal</a></li>
+                                        <li><a href="/banking-services#micro-atm-withdrawal">Micro ATM</a></li>
+                                        <li><a href="/banking-services#domestic-money-transfer">Money Transfer (DMT)</a></li>
+                                        <li><a href="/banking-services#savings-account-opening">Account Opening</a></li>
+                                        <li><a href="/banking-services#personal-gold-business-loan">Loans</a></li>
+                                        <li><a href="/banking-services#credit-card-application">Credit Card</a></li>
+                                        <li><a href="/banking-services#payment-solutions-qr-pos">Payment Solutions (QR / POS)</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown">
+                                    <a href="/mobile-recharge">Recharge &amp; Bill</a>
+                                    <ul>
+                                        <li><a href="/mobile-recharge#mobile">Mobile Recharge</a></li>
+                                        <li><a href="/mobile-recharge#dth">DTH Recharge</a></li>
+                                        <li><a href="/mobile-recharge#electricity">Electricity &amp; Utility Bills</a></li>
+                                        <li><a href="/mobile-recharge#fastag">FASTag Recharge</a></li>
+                                        <li><a href="/mobile-recharge#emi">Loan EMI / Cash Collection</a></li>
+                                        <li><a href="/other-services#wi-fi-broadband-connection">Wi-Fi &amp; Broadband</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown">
+                                    <a href="/travel-booking">Travel &amp; Courier</a>
+                                    <ul>
+                                        <li><a href="/travel-booking#train">Train Tickets</a></li>
+                                        <li><a href="/travel-booking#flight">Flight Tickets</a></li>
+                                        <li><a href="/travel-booking#bus">Bus Tickets</a></li>
+                                        <li><a href="/travel-booking#hotel">Hotel Booking</a></li>
+                                        <li><a href="/travel-booking#courier">Courier Service</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown">
+                                    <a href="/insurance">Insurance</a>
+                                    <ul>
+                                        <li><a href="/insurance#health-insurance">Health Insurance</a></li>
+                                        <li><a href="/insurance#hospicash-insurance">Hospicash Insurance</a></li>
+                                        <li><a href="/insurance#term-insurance">Life &amp; Term Insurance</a></li>
+                                        <li><a href="/insurance#car-insurance">Car Insurance</a></li>
+                                        <li><a href="/insurance#two-wheeler-insurance">Bike Insurance</a></li>
+                                        <li><a href="/insurance#commercial-vehicle-insurance">Commercial Vehicle</a></li>
+                                        <li><a href="/insurance#travel-insurance">Travel Insurance</a></li>
+                                        <li><a href="/insurance#shop-business-insurance">Shop &amp; Business</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown">
+                                    <a href="/pan-card-services">Govt. Services</a>
+                                    <ul>
+                                        <li><a href="/pan-card-services">PAN Card Services</a></li>
+                                        <li><a href="/aadhaar-services">Aadhaar Services</a></li>
+                                        <li><a href="/kyc-services">KYC Services</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown">
+                                    <a href="/other-services">Gold &amp; Others</a>
+                                    <ul>
+                                        <li><a href="/other-services#digital-gold">Digital Gold</a></li>
+                                        <li><a href="/other-services#gift-cards">Gift Cards</a></li>
+                                        <li><a href="/other-services#solar-panel-installation">Solar Panel Installation</a></li>
+                                        <li><a href="/other-services#ott-subscriptions">OTT Subscriptions</a></li>
+                                        <li><a href="/other-services#dth-new-connection">DTH New Connection</a></li>
+                                        <li><a href="/food-order">Food Order</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li th:classappend="${active == 'devices'} ? 'current'"><a href="/devices">Devices</a></li>
+                        <li th:classappend="${active == 'contact'} ? 'current'"><a href="/contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <a href="#" class="main-header__search search-toggler">
+                    <span class="main-header__search__icon"><i class="icon-search" aria-hidden="true"></i><span class="sr-only">Search</span></span>
+                </a>
+                <a href="/partner#join" class="insuba-btn insuba-btn--base main-header__btn">
+                    <span>Join as Partner</span>
+                    <span class="insuba-btn__icon-box"><span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span></span>
+                </a>
+                <div class="sidebar-btn__toggler sidebar-btn__toggler--nav">
+                    <div class="sidebar-btn__toggler__bar"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div th:fragment="sidebar(activeKey)" class="insurance-sidebar aio-sidebar">
+    <div class="insurance-sidebar__single">
+        <h3 class="insurance-sidebar__title">All Services</h3>
+        <ul class="list-unstyled insurance-sidebar__nav">
+            <li th:each="s : ${@catalog.services}" th:classappend="${s.key == activeKey} ? 'active'">
+                <a th:href="${s.path}"><span class="insurance-sidebar__nav__icon"><i th:class="${s.icon}"></i></span> <th:block th:text="${s.name}">Service</th:block></a>
+            </li>
+        </ul>
+    </div>
+    <div class="aio-help-box">
+        <span class="aio-help-box__icon"><i class="fas fa-headset"></i></span>
+        <h4 class="aio-help-box__title">Need Help?</h4>
+        <p class="aio-help-box__text">Call or WhatsApp our support team. We reply within minutes.</p>
+        <a th:href="|tel:${@site.phoneHref}|" class="aio-help-box__phone" th:text="${@site.phone}">phone</a>
+        <p class="aio-help-box__hours" th:text="${@site.hours}">hours</p>
+    </div>
+</div>
+
+<div th:fragment="newsletter" class="newsletter">
+    <div class="container">
+        <div class="newsletter__inner wow fadeInUp" data-wow-duration="1500ms">
+            <div class="newsletter__inner__bg">
+                <img src="/assets/images/shapes/newsletter-shape-1-1.png" alt="" class="newsletter__shape-one">
+                <img src="/assets/images/shapes/newsletter-shape-1-2.png" alt="" class="newsletter__shape-two">
+            </div>
+            <div class="newsletter__image">
+                <img src="/assets/images/aio/newsletter-phone.png" alt="" class="newsletter__image__one">
+                <img src="/assets/images/shapes/newsletter-shape-1-3.png" alt="" class="newsletter__image__shape">
+            </div>
+            <div class="newsletter__form">
+                <h3 class="newsletter__form__title">Get Offers &amp; Service Updates</h3>
+                <form action="#" class="newsletter__form__form aio-form aio-form--inline" data-form="newsletter" data-success="Thank you for subscribing! You will now receive offers and important service updates.">
+                    <input type="text" inputmode="email" name="email" placeholder="Your email address" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Please enter a valid email address">
+                    <button type="submit" class="insuba-btn"><span>subscribe</span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:fragment="footer" class="main-footer">
+    <div class="main-footer__top">
+        <div class="main-footer__bg" style="background-image: url(/assets/images/aio/footer-bg.png);"></div>
+        <div class="container">
+            <div class="row gutter-y-40">
+                <div class="col-xl-3 col-lg-6 col-md-12">
+                    <div class="footer-widget footer-widget--about">
+                        <a href="/" class="footer-widget__logo"><img th:src="${@site.logoLight}" width="212" th:alt="${@site.brand}"></a>
+                        <p class="footer-widget__about"><th:block th:text="${@site.brand}">GGPAY</th:block> brings AEPS &amp; banking, recharge &amp; bill payments, travel, insurance, PAN, Aadhaar, KYC and more to every neighbourhood - for customers, retailers and distributors.</p>
+                        <div class="social-links">
+                            <a href="https://facebook.com"><span class="social-links__icon"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="sr-only">Facebook</span></span></a>
+                            <a href="https://instagram.com"><span class="social-links__icon"><i class="fab fa-instagram" aria-hidden="true"></i><span class="sr-only">Instagram</span></span></a>
+                            <a th:href="|https://wa.me/${@site.whatsapp}|"><span class="social-links__icon"><i class="fab fa-whatsapp" aria-hidden="true"></i><span class="sr-only">WhatsApp</span></span></a>
+                            <a href="https://youtube.com"><span class="social-links__icon"><i class="fab fa-youtube" aria-hidden="true"></i><span class="sr-only">YouTube</span></span></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                    <div class="footer-widget footer-widget--links">
+                        <h2 class="footer-widget__title">Services</h2>
+                        <ul class="list-unstyled footer-widget__links">
+                            <li th:each="s : ${@catalog.services}"><a th:href="${s.path}" th:text="${s.shortName}">Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                    <div class="footer-widget footer-widget--links">
+                        <h2 class="footer-widget__title">Partner With Us</h2>
+                        <ul class="list-unstyled footer-widget__links">
+                            <li><a href="/partner#retailer">Retailer</a></li>
+                            <li><a href="/partner#distributor">Distributor</a></li>
+                            <li><a href="/partner#whitelabel">White Label</a></li>
+                            <li><a href="/partner#api">API Partner</a></li>
+                            <li><a href="/partner#calculator">Income Calculator</a></li>
+                            <li><a href="/devices">Devices</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                    <div class="footer-widget footer-widget--links">
+                        <h2 class="footer-widget__title">Company</h2>
+                        <ul class="list-unstyled footer-widget__links">
+                            <li><a href="/about">About Us</a></li>
+                            <li><a href="/services">All Services</a></li>
+                            <li><a href="/#faq">FAQ</a></li>
+                            <li><a href="/contact">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-6 col-md-12">
+                    <div class="footer-widget footer-widget--info">
+                        <h2 class="footer-widget__title">Visit Our Centre</h2>
+                        <ul class="list-unstyled footer-widget__info">
+                            <li>
+                                <span class="footer-widget__info__icon"><i class="far fa-clock"></i></span>
+                                <div class="footer-widget__info__text"><span>Opening Hours:</span> <br><span th:text="${@site.hours}">hours</span></div>
+                            </li>
+                            <li>
+                                <span class="footer-widget__info__icon"><i class="fas fa-map-marker-alt"></i></span>
+                                <a href="/contact" class="footer-widget__info__text" th:text="${@site.address}">address</a>
+                            </li>
+                            <li>
+                                <span class="footer-widget__info__icon"><i class="fas fa-phone-alt"></i></span>
+                                <div class="footer-widget__info__text">
+                                    <a th:href="|tel:${@site.phoneHref}|" th:text="${@site.phone}">phone</a> <br>
+                                    <a th:href="|mailto:${@site.email}|" th:text="${@site.email}">email</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <p class="aio-disclaimer">Disclaimer: <th:block th:text="${@site.brand}">GGPAY</th:block> is an independent service facilitator. We are not affiliated with UIDAI, Protean (NSDL), UTIITSL, IRCTC, NPCI or any government department. Official government fees apply as notified by the respective authority; our service charges are shown before you pay.</p>
+        </div>
+        <img src="/assets/images/shapes/footer-shape-1-1.png" alt="" class="main-footer__shape-one">
+        <img src="/assets/images/shapes/footer-shape-1-2.png" alt="" class="main-footer__shape-two">
+    </div>
+    <div class="main-footer__bottom">
+        <div class="container">
+            <div class="main-footer__bottom__inner">
+                <p class="main-footer__copyright">&copy; Copyright <span class="dynamic-year"></span> <th:block th:text="${@site.brand}">GGPAY</th:block>. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<th:block th:fragment="overlays">
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="icon-close"></i></span>
+            <div class="logo-box logo-retina">
+                <a href="/" aria-label="logo image"><img th:src="${@site.logoLight}" width="212" th:alt="${@site.brand}" /></a>
+            </div>
+            <div class="mobile-nav__container"></div>
+            <ul class="mobile-nav__contact list-unstyled">
+                <li><span class="mobile-nav__contact__icon"><i class="fa fa-envelope"></i></span><a th:href="|mailto:${@site.email}|" th:text="${@site.email}">email</a></li>
+                <li><span class="mobile-nav__contact__icon"><i class="fa fa-phone-alt"></i></span><a th:href="|tel:${@site.phoneHref}|" th:text="${@site.phone}">phone</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="search-popup">
+        <div class="search-popup__overlay search-toggler"></div>
+        <div class="search-popup__content">
+            <form role="search" class="search-popup__form aio-search" action="#">
+                <input type="text" id="search" placeholder="Search a service e.g. AEPS, recharge, PAN, train..." />
+                <button type="submit" aria-label="search submit" class="insuba-btn insuba-btn--base"><i class="icon-search"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <aside class="sidebar-one">
+        <div class="sidebar-one__overlay sidebar-btn__toggler"></div>
+        <div class="sidebar-one__content">
+            <span class="sidebar-one__close sidebar-btn__toggler"><i class="icon-close"></i></span>
+            <div class="sidebar-one__logo sidebar-one__item logo-retina">
+                <a href="/" aria-label="logo image"><img th:src="${@site.logoLight}" width="212" th:alt="${@site.brand}" /></a>
+            </div>
+            <div class="sidebar-one__about sidebar-one__item">
+                <p class="sidebar-one__about__text">AEPS, money transfer, recharge, bills, travel, insurance, PAN, Aadhaar and KYC - every everyday service at one trusted place.</p>
+            </div>
+            <div class="sidebar-one__info sidebar-one__item">
+                <h4 class="sidebar-one__title">Contact Us</h4>
+                <ul class="sidebar-one__info__list">
+                    <li><span class="sidebar-one__info__icon"><i class="icon-location"></i></span><address th:text="${@site.address}">address</address></li>
+                    <li><span class="sidebar-one__info__icon"><i class="icon-envelope"></i></span><a th:href="|mailto:${@site.email}|" th:text="${@site.email}">email</a></li>
+                    <li><span class="sidebar-one__info__icon"><i class="icon-phone-call-2"></i></span><a th:href="|tel:${@site.phoneHref}|" th:text="${@site.phone}">phone</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <a th:href="|https://wa.me/${@site.whatsapp}|" class="aio-wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+    <a href="#" data-target="html" class="scroll-to-target scroll-to-top">
+        <span class="scroll-to-top__text">back top</span>
+        <span class="scroll-to-top__wrapper"><span class="scroll-to-top__inner"></span></span>
+    </a>
+</th:block>
+
+<th:block th:fragment="scripts">
+    <script src="/assets/vendors/jquery/jquery-3.7.0.min.js"></script>
+    <script src="/assets/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/vendors/bootstrap-select/bootstrap-select.min.js"></script>
+    <script src="/assets/vendors/jquery-appear/jquery.appear.min.js"></script>
+    <script src="/assets/vendors/ion.rangeSlider/js/ion.rangeSlider.min.js"></script>
+    <script src="/assets/vendors/owl-carousel/js/owl.carousel.min.js"></script>
+    <script src="/assets/vendors/wow/wow.js"></script>
+    <script src="/assets/js/insuba.js"></script>
+    <script src="/assets/js/allinone.js"></script>
+</th:block>
+
+</body>
+</html>

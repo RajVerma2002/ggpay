@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Insurance Services', 'Compare and buy health, life, term, car, bike, travel, home and business insurance with claim assistance.')}"></head>
+<body class="custom-cursor">
+<th:block th:replace="~{fragments/layout :: preloader}"></th:block>
+<div class="page-wrapper">
+    <header th:replace="~{fragments/layout :: header('services')}"></header>
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(/assets/images/aio/page-header-bg.png);"></div>
+            <div class="container">
+                <div class="page-header__content">
+                    <h2 class="page-header__title">Insurance Services</h2>
+                    <ul class="insuba-breadcrumb list-unstyled">
+                        <li><a href="/">Home</a></li><li><span>Services</span></li><li><span>Insurance</span></li>
+                    </ul>
+                </div>
+            </div>
+            <img src="/assets/images/aio/page-header-art.png" alt="" class="page-header__image">
+            <img src="/assets/images/shapes/page-header-shape-1-1.png" alt="" class="page-header__shape-one">
+            <div class="page-header__shape-two"></div>
+            <div class="page-header__shape-three"></div>
+            <div class="page-header__shape-four"></div>
+        </section>
+
+        <section class="aio-service section-space">
+            <div class="container">
+                <div class="row gutter-y-40">
+                    <div class="col-xl-4 col-lg-5 order-2 order-lg-1 wow fadeInUp" data-wow-duration="1500ms">
+                        <div th:replace="~{fragments/layout :: sidebar('insurance')}"></div>
+                    </div>
+                    <div class="col-xl-8 col-lg-7 order-1 order-lg-2">
+                        <div class="aio-hero-panel wow fadeInUp" data-wow-duration="1500ms" style="--c:#0ca678">
+                            <span class="aio-hero-panel__icon"><i class="fas fa-shield-alt"></i></span>
+                            <div class="aio-hero-panel__content">
+                                <h3 class="aio-hero-panel__title">All Types of Insurance, One Advisor</h3>
+                                <p class="aio-hero-panel__text">Health, life, term, motor, travel, home and business insurance from leading insurers - compare, buy or renew with expert help and claim support.</p>
+                                <div class="aio-hero-panel__chips"><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Compare Plans</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Instant Policy</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Claim Support</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Free Advice</span></div>
+                            </div>
+                        </div>
+                        <div class="aio-action-card wow fadeInUp" data-wow-duration="1500ms" id="insurance-card">
+                            <h3 class="aio-action-card__title">Get Free Insurance Quotes</h3>
+                            <p class="aio-action-card__text">Compare plans from leading insurers. Our advisor will call you with the best options - no obligation.</p><form class="aio-form " id="insurance" data-success="Thank you! Our insurance advisor will call you shortly with quotes from multiple insurers." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Insurance Type</span><select class="aio-input aio-select" name="service" required><option value="">Select</option><option value="Health Insurance">Health Insurance</option><option value="Hospicash Insurance">Hospicash Insurance</option><option value="Life Insurance">Life Insurance</option><option value="Term Insurance">Term Insurance</option><option value="Personal Accident Insurance">Personal Accident Insurance</option><option value="Car Insurance">Car Insurance</option><option value="Two-Wheeler Insurance">Two-Wheeler Insurance</option><option value="Commercial Vehicle Insurance">Commercial Vehicle Insurance</option><option value="Travel Insurance">Travel Insurance</option><option value="Home Insurance">Home Insurance</option><option value="Shop &amp; Business Insurance">Shop &amp; Business Insurance</option><option value="Mobile &amp; Gadget Insurance">Mobile &amp; Gadget Insurance</option><option value="Policy Renewal">Policy Renewal</option><option value="Claim Assistance">Claim Assistance</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Full Name</span><input class="aio-input" name="name" type="text" placeholder="Your full name" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">City / PIN Code</span><input class="aio-input" name="city" type="text" placeholder="City or 6-digit PIN" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Cover Amount</span><select class="aio-input aio-select" name="cover" required><option value="">Select</option><option value="Up to ₹5 Lakh">Up to ₹5 Lakh</option><option value="₹5 - 10 Lakh">₹5 - 10 Lakh</option><option value="₹10 - 25 Lakh">₹10 - 25 Lakh</option><option value="₹25 Lakh - 1 Crore">₹25 Lakh - 1 Crore</option><option value="Above ₹1 Crore">Above ₹1 Crore</option><option value="Not sure - need advice">Not sure - need advice</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Vehicle No. / Age (optional)</span><input class="aio-input" name="extra" type="text" placeholder="e.g. DL01AB1234 or 35 years"></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Get Free Quotes</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="aio-subs section-space-bottom" id="types">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">All Types Of Insurance</h6>
+                    </div>
+                    <h3 class="sec-title__title">Insurance For Every <br> Stage Of Life</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms" id="health-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-health.png" alt="Health Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-protection-1"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Health Insurance">Health Insurance</a></h3>
+                                <p class="service-card-three__text">Cashless hospitalisation, family floater and senior citizen plans.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Health Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms" id="hospicash-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-hospicash.png" alt="Hospicash Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="fas fa-procedures"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Hospicash Insurance">Hospicash Insurance</a></h3>
+                                <p class="service-card-three__text">Fixed daily cash for every day you are in hospital - low premium.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Hospicash Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms" id="life-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-life.png" alt="Life Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-life-insurance"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Life Insurance">Life Insurance</a></h3>
+                                <p class="service-card-three__text">Savings and protection plans to secure your family's future.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Life Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms" id="term-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-term.png" alt="Term Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-umbrella"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Term Insurance">Term Insurance</a></h3>
+                                <p class="service-card-three__text">High cover at low premium for complete financial protection.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Term Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms" id="personal-accident-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-accident.png" alt="Personal Accident Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="fas fa-user-injured"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Personal Accident Insurance">Personal Accident Insurance</a></h3>
+                                <p class="service-card-three__text">Cover for accidental death, disability and hospital bills.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Personal Accident Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms" id="car-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-car.png" alt="Car Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-car-insurance"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Car Insurance">Car Insurance</a></h3>
+                                <p class="service-card-three__text">Comprehensive and third-party cover with quick claim support.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Car Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms" id="two-wheeler-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-bike.png" alt="Two-Wheeler Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="fas fa-motorcycle"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Two-Wheeler Insurance">Two-Wheeler Insurance</a></h3>
+                                <p class="service-card-three__text">Instant bike & scooter policy renewal in minutes.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Two-Wheeler Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms" id="commercial-vehicle-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-commercial.png" alt="Commercial Vehicle Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="fas fa-truck-moving"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Commercial Vehicle Insurance">Commercial Vehicle Insurance</a></h3>
+                                <p class="service-card-three__text">Cover for trucks, taxis, auto-rickshaws and goods carriers.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Commercial Vehicle Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms" id="travel-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-travel.png" alt="Travel Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-travel-insurance"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Travel Insurance">Travel Insurance</a></h3>
+                                <p class="service-card-three__text">Medical, baggage and trip cancellation cover for domestic & international trips.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Travel Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms" id="home-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-home.png" alt="Home Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-home"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Home Insurance">Home Insurance</a></h3>
+                                <p class="service-card-three__text">Protect your house and belongings against fire, theft & disasters.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Home Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms" id="shop-business-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-business.png" alt="Shop & Business Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="icon-insurance-agent"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Shop & Business Insurance">Shop & Business Insurance</a></h3>
+                                <p class="service-card-three__text">Shop, office, stock, liability and fire insurance for businesses.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Shop & Business Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms" id="mobile-gadget-insurance">
+                        <div class="service-card-three aio-ins-card">
+                            <div class="service-card-three__image"><img src="/assets/images/aio/ins-gadget.png" alt="Mobile & Gadget Insurance"></div>
+                            <div class="service-card-three__content">
+                                <div class="service-card-three__icon-box"><span class="service-card-three__icon"><i class="fas fa-mobile-alt"></i></span></div>
+                                <h3 class="service-card-three__title"><a href="#insurance" data-aio-pick="insurance" data-field="service" data-value="Mobile & Gadget Insurance">Mobile & Gadget Insurance</a></h3>
+                                <p class="service-card-three__text">Protect phones and gadgets against damage and theft.</p>
+                                <a href="#insurance" class="service-card-three__link" data-aio-pick="insurance" data-field="service" data-value="Mobile & Gadget Insurance">Get Quote <i class="icon-plus"></i></a>
+                            </div>
+                            <img src="/assets/images/shapes/service-card-shape-3-1.png" alt="" class="service-card-three__shape">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="aio-why section-space">
+            <div class="container">
+                <div class="row gutter-y-40 align-items-center">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-why__image"><img src="/assets/images/aio/why-insurance.png" alt="Insurance advisor"></div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="sec-title   wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Why Buy With Us</h6>
+                    </div>
+                    <h3 class="sec-title__title">Unbiased Advice, <br> Real Claim Support</h3>
+                </div>
+                        <ul class="list-unstyled aio-check-list wow fadeInUp" data-wow-duration="1500ms">
+                            <li><i class="far fa-check-circle"></i><div><h5>Compare multiple insurers</h5><p>See premiums, cover and benefits side by side before you decide.</p></div></li>
+                            <li><i class="far fa-check-circle"></i><div><h5>Instant policy issuance</h5><p>Motor and many health policies are issued within minutes.</p></div></li>
+                            <li><i class="far fa-check-circle"></i><div><h5>Dedicated claim assistance</h5><p>Our team helps you with documentation and follow-ups during claims.</p></div></li>
+                            <li><i class="far fa-check-circle"></i><div><h5>Renewal reminders</h5><p>Never miss a renewal and lose your no-claim bonus again.</p></div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+<section class="aio-steps section-space aio-steps--light">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">How It Works</h6>
+                    </div>
+                    <h3 class="sec-title__title">Simple, Fast &amp; Secure Process</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">01</span>
+                            <span class="aio-step__icon"><i class="fas fa-clipboard-list"></i></span>
+                            <h4 class="aio-step__title">Share Requirement</h4>
+                            <p class="aio-step__text">Tell us what you want to insure.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">02</span>
+                            <span class="aio-step__icon"><i class="fas fa-balance-scale"></i></span>
+                            <h4 class="aio-step__title">Compare Quotes</h4>
+                            <p class="aio-step__text">Get plans from multiple insurers.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">03</span>
+                            <span class="aio-step__icon"><i class="fas fa-file-contract"></i></span>
+                            <h4 class="aio-step__title">Buy / Renew</h4>
+                            <p class="aio-step__text">Pay online and get policy instantly.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">04</span>
+                            <span class="aio-step__icon"><i class="fas fa-hands-helping"></i></span>
+                            <h4 class="aio-step__title">Claim Support</h4>
+                            <p class="aio-step__text">We stay with you during claims.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section class="faq-page section-space-top section-space-bottom2" id="faq">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">FAQ</h6>
+                    </div>
+                    <h3 class="sec-title__title">Common Questions <br> Answered</h3>
+                </div>
+                <div class="faq-page__accordion">
+                    <div class="faq-accordion insuba-accordion" data-grp-name="aio-faq">
+                        <div class="row gutter-y-30">
+<div class="col-lg-6">
+                                <div class="accordion active wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Which insurance should I buy first?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Health insurance and term insurance are usually the first priorities as they protect your family from large medical and financial shocks.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Can I renew my existing policy through you?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes. Share your current policy details and we will help you renew it or switch to a better plan while keeping eligible benefits.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How fast is the policy issued?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Motor and travel policies are usually issued instantly. Health and life policies may need medical checks or underwriting.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Do you help with claims?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes, our claim assistance team helps with documentation, cashless approval coordination and follow-ups with the insurer.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Is the advice free?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes, comparing plans and getting advice is completely free. You pay only the premium to the insurer.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Can I port my health insurance?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes, health insurance can be ported to another insurer at renewal with continuity benefits as per regulations.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<section class="aio-cta">
+            <div class="container">
+                <div class="aio-cta__inner wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="aio-cta__content">
+                        <h3 class="aio-cta__title">Need help choosing the right service?</h3>
+                        <p class="aio-cta__text">Talk to our experts - we will guide you step by step.</p>
+                    </div>
+                    <div class="aio-cta__btns">
+                        <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="aio-cta__call"><i class="fas fa-phone-alt"></i> [[${@site.phone}]]</a>
+                        <a href="https://wa.me/919876543210" th:href="|https://wa.me/${@site.whatsapp}|" class="aio-cta__wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div th:replace="~{fragments/layout :: newsletter}"></div>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+<th:block th:replace="~{fragments/layout :: overlays}"></th:block>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

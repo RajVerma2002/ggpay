@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('All Services', 'All our services: recharge &amp; bills, Aadhaar, PAN, KYC, insurance, travel booking, food order and banking.')}"></head>
+<body class="custom-cursor">
+<th:block th:replace="~{fragments/layout :: preloader}"></th:block>
+<div class="page-wrapper">
+    <header th:replace="~{fragments/layout :: header('services')}"></header>
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(/assets/images/aio/page-header-bg.png);"></div>
+            <div class="container">
+                <div class="page-header__content">
+                    <h2 class="page-header__title">All Services</h2>
+                    <ul class="insuba-breadcrumb list-unstyled">
+                        <li><a href="/">Home</a></li><li><span>All Services</span></li>
+                    </ul>
+                </div>
+            </div>
+            <img src="/assets/images/aio/page-header-art.png" alt="" class="page-header__image">
+            <img src="/assets/images/shapes/page-header-shape-1-1.png" alt="" class="page-header__shape-one">
+            <div class="page-header__shape-two"></div>
+            <div class="page-header__shape-three"></div>
+            <div class="page-header__shape-four"></div>
+        </section>
+
+        <section class="aio-services-all section-space">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Our All Services</h6>
+                    </div>
+                    <h3 class="sec-title__title">40+ Digital Services, <br> One [[${@site.brand}]] Wallet</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-svc-card" style="--c:#1098ad">
+                            <span class="aio-svc-card__icon"><i class="fas fa-university"></i></span>
+                            <h3 class="aio-svc-card__title"><a href="/banking-services">Banking Services</a></h3>
+                            <p class="aio-svc-card__text">AEPS & UPI cash withdrawal, micro ATM, money transfer, account opening, loans & credit cards.</p>
+                            <ul class="list-unstyled aio-svc-card__list">
+                                <li><i class="fas fa-angle-right"></i> AEPS &amp; UPI Cash Withdrawal</li>
+                                <li><i class="fas fa-angle-right"></i> Micro ATM</li>
+                                <li><i class="fas fa-angle-right"></i> Money Transfer (DMT)</li>
+                                <li><i class="fas fa-angle-right"></i> Account Opening</li>
+                                <li><i class="fas fa-angle-right"></i> Loans &amp; Credit Cards</li>
+                                <li><i class="fas fa-angle-right"></i> QR &amp; POS Payments</li>
+                            </ul>
+                            <a href="/banking-services" class="aio-svc-card__btn">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-svc-card" style="--c:#0365d3">
+                            <span class="aio-svc-card__icon"><i class="fas fa-mobile-alt"></i></span>
+                            <h3 class="aio-svc-card__title"><a href="/mobile-recharge">Recharge & Bill Payment</a></h3>
+                            <p class="aio-svc-card__text">Mobile, DTH, electricity, gas, water, FASTag, broadband and loan EMI collection.</p>
+                            <ul class="list-unstyled aio-svc-card__list">
+                                <li><i class="fas fa-angle-right"></i> Prepaid &amp; Postpaid Mobile</li>
+                                <li><i class="fas fa-angle-right"></i> DTH Recharge</li>
+                                <li><i class="fas fa-angle-right"></i> Electricity, Gas &amp; Water</li>
+                                <li><i class="fas fa-angle-right"></i> FASTag Recharge</li>
+                                <li><i class="fas fa-angle-right"></i> Loan EMI Collection</li>
+                                <li><i class="fas fa-angle-right"></i> LIC Premium</li>
+                            </ul>
+                            <a href="/mobile-recharge" class="aio-svc-card__btn">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-svc-card" style="--c:#1c7ed6">
+                            <span class="aio-svc-card__icon"><i class="fas fa-plane-departure"></i></span>
+                            <h3 class="aio-svc-card__title"><a href="/travel-booking">Travel & Courier</a></h3>
+                            <p class="aio-svc-card__text">Train (incl. Tatkal), flight, bus & hotel bookings and courier / parcel service.</p>
+                            <ul class="list-unstyled aio-svc-card__list">
+                                <li><i class="fas fa-angle-right"></i> Train &amp; Tatkal Tickets</li>
+                                <li><i class="fas fa-angle-right"></i> Flight Tickets</li>
+                                <li><i class="fas fa-angle-right"></i> Bus Tickets</li>
+                                <li><i class="fas fa-angle-right"></i> Hotel Booking</li>
+                                <li><i class="fas fa-angle-right"></i> Courier &amp; Parcel</li>
+                            </ul>
+                            <a href="/travel-booking" class="aio-svc-card__btn">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-svc-card" style="--c:#0ca678">
+                            <span class="aio-svc-card__icon"><i class="fas fa-shield-alt"></i></span>
+                            <h3 class="aio-svc-card__title"><a href="/insurance">Insurance</a></h3>
+                            <p class="aio-svc-card__text">Health, hospicash, life, term, car, bike, commercial vehicle, travel & business insurance.</p>
+                            <ul class="list-unstyled aio-svc-card__list">
+                                <li><i class="fas fa-angle-right"></i> Health &amp; Hospicash</li>
+                                <li><i class="fas fa-angle-right"></i> Life &amp; Term</li>
+                                <li><i class="fas fa-angle-right"></i> Car, Bike &amp; Commercial</li>
+                                <li><i class="fas fa-angle-right"></i> Travel &amp; Home</li>
+                                <li><i class="fas fa-angle-right"></i> Shop &amp; Business</li>
+                            </ul>
+                            <a href="/insurance" class="aio-svc-card__btn">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-svc-card" style="--c:#7048e8">
+                            <span class="aio-svc-card__icon"><i class="far fa-id-card"></i></span>
+                            <h3 class="aio-svc-card__title"><a href="/pan-card-services">PAN Card Services</a></h3>
+                            <p class="aio-svc-card__text">New PAN, correction, reprint, instant e-PAN and PAN-Aadhaar linking.</p>
+                            <ul class="list-unstyled aio-svc-card__list">
+                                <li><i class="fas fa-angle-right"></i> New PAN Card</li>
+                                <li><i class="fas fa-angle-right"></i> PAN Correction</li>
+                                <li><i class="fas fa-angle-right"></i> Reprint / Lost PAN</li>
+                                <li><i class="fas fa-angle-right"></i> Instant e-PAN</li>
+                                <li><i class="fas fa-angle-right"></i> PAN-Aadhaar Linking</li>
+                            </ul>
+                            <a href="/pan-card-services" class="aio-svc-card__btn">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-svc-card" style="--c:#e8590c">
+                            <span class="aio-svc-card__icon"><i class="fas fa-fingerprint"></i></span>
+                            <h3 class="aio-svc-card__title"><a href="/aadhaar-services">Aadhaar Services</a></h3>
+                            <p class="aio-svc-card__text">Address, mobile, name & DOB update, PVC card, e-Aadhaar and enrolment help.</p>
+                            <ul class="list-unstyled aio-svc-card__list">
+                                <li><i class="fas fa-angle-right"></i> Address / Mobile Update</li>
+                                <li><i class="fas fa-angle-right"></i> Name, DOB &amp; Gender Correction</li>
+                                <li><i class="fas fa-angle-right"></i> Aadhaar PVC Card</li>
+                                <li><i class="fas fa-angle-right"></i> Download e-Aadhaar</li>
+                                <li><i class="fas fa-angle-right"></i> Child Enrolment</li>
+                            </ul>
+                            <a href="/aadhaar-services" class="aio-svc-card__btn">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-svc-card" style="--c:#d6336c">
+                            <span class="aio-svc-card__icon"><i class="fas fa-user-check"></i></span>
+                            <h3 class="aio-svc-card__title"><a href="/kyc-services">KYC Services</a></h3>
+                            <p class="aio-svc-card__text">Bank re-KYC, CKYC, mutual fund, demat, wallet and video KYC assistance.</p>
+                            <ul class="list-unstyled aio-svc-card__list">
+                                <li><i class="fas fa-angle-right"></i> Bank Re-KYC</li>
+                                <li><i class="fas fa-angle-right"></i> CKYC Registration</li>
+                                <li><i class="fas fa-angle-right"></i> Mutual Fund &amp; Demat KYC</li>
+                                <li><i class="fas fa-angle-right"></i> Video KYC</li>
+                                <li><i class="fas fa-angle-right"></i> Wallet KYC</li>
+                            </ul>
+                            <a href="/kyc-services" class="aio-svc-card__btn">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-svc-card" style="--c:#f59f00">
+                            <span class="aio-svc-card__icon"><i class="fas fa-coins"></i></span>
+                            <h3 class="aio-svc-card__title"><a href="/other-services">Gold, Gift Cards & More</a></h3>
+                            <p class="aio-svc-card__text">Digital gold, gift cards, solar installation, OTT, DTH & broadband connections.</p>
+                            <ul class="list-unstyled aio-svc-card__list">
+                                <li><i class="fas fa-angle-right"></i> Digital Gold</li>
+                                <li><i class="fas fa-angle-right"></i> Gift Cards</li>
+                                <li><i class="fas fa-angle-right"></i> Solar Panel Installation</li>
+                                <li><i class="fas fa-angle-right"></i> OTT Subscriptions</li>
+                                <li><i class="fas fa-angle-right"></i> DTH &amp; Broadband Connection</li>
+                            </ul>
+                            <a href="/other-services" class="aio-svc-card__btn">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-svc-card" style="--c:#f03e3e">
+                            <span class="aio-svc-card__icon"><i class="fas fa-utensils"></i></span>
+                            <h3 class="aio-svc-card__title"><a href="/food-order">Food Order</a></h3>
+                            <p class="aio-svc-card__text">Order fresh meals, snacks & beverages from local partner kitchens.</p>
+                            <ul class="list-unstyled aio-svc-card__list">
+                                <li><i class="fas fa-angle-right"></i> North &amp; South Indian</li>
+                                <li><i class="fas fa-angle-right"></i> Biryani &amp; Chinese</li>
+                                <li><i class="fas fa-angle-right"></i> Pizza &amp; Burgers</li>
+                                <li><i class="fas fa-angle-right"></i> Snacks &amp; Desserts</li>
+                                <li><i class="fas fa-angle-right"></i> Beverages</li>
+                            </ul>
+                            <a href="/food-order" class="aio-svc-card__btn">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="aio-quick aio-quick--flat">
+            <div class="container">
+                <div class="aio-quick__inner">
+                    <div class="aio-quick__head">
+                        <h3 class="aio-quick__title">What would you like to do today?</h3>
+                        <a href="/services" class="aio-quick__all">View all services <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="aio-quick__grid">
+                    <a href="/banking-services#aeps-cash-withdrawal" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="0ms" style="--c:#2f9e44">
+                        <span class="aio-tile__icon"><i class="fas fa-fingerprint"></i></span>
+                        <span class="aio-tile__label">AEPS Cash</span>
+                    </a>
+                    <a href="/banking-services#upi-cash-withdrawal" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="50ms" style="--c:#1098ad">
+                        <span class="aio-tile__icon"><i class="fas fa-qrcode"></i></span>
+                        <span class="aio-tile__label">UPI Cash Withdrawal</span>
+                    </a>
+                    <a href="/banking-services#micro-atm-withdrawal" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="100ms" style="--c:#0365d3">
+                        <span class="aio-tile__icon"><i class="far fa-credit-card"></i></span>
+                        <span class="aio-tile__label">Micro ATM</span>
+                    </a>
+                    <a href="/banking-services#domestic-money-transfer" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="150ms" style="--c:#1c7ed6">
+                        <span class="aio-tile__icon"><i class="fas fa-exchange-alt"></i></span>
+                        <span class="aio-tile__label">Money Transfer</span>
+                    </a>
+                    <a href="/banking-services#savings-account-opening" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="200ms" style="--c:#d6336c">
+                        <span class="aio-tile__icon"><i class="fas fa-piggy-bank"></i></span>
+                        <span class="aio-tile__label">Account Opening</span>
+                    </a>
+                    <a href="/banking-services#emi" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="250ms" style="--c:#f76707">
+                        <span class="aio-tile__icon"><i class="fas fa-hand-holding-usd"></i></span>
+                        <span class="aio-tile__label">Loans</span>
+                    </a>
+                    <a href="/banking-services#credit-card-application" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="300ms" style="--c:#7048e8">
+                        <span class="aio-tile__icon"><i class="fas fa-credit-card"></i></span>
+                        <span class="aio-tile__label">Credit Card</span>
+                    </a>
+                    <a href="/mobile-recharge#emi" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="350ms" style="--c:#495057">
+                        <span class="aio-tile__icon"><i class="fas fa-cash-register"></i></span>
+                        <span class="aio-tile__label">EMI Collection</span>
+                    </a>
+                    <a href="/mobile-recharge#mobile" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="0ms" style="--c:#0365d3">
+                        <span class="aio-tile__icon"><i class="fas fa-mobile-alt"></i></span>
+                        <span class="aio-tile__label">Mobile Recharge</span>
+                    </a>
+                    <a href="/mobile-recharge#dth" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="50ms" style="--c:#5c7cfa">
+                        <span class="aio-tile__icon"><i class="fas fa-satellite-dish"></i></span>
+                        <span class="aio-tile__label">DTH Recharge</span>
+                    </a>
+                    <a href="/mobile-recharge#electricity" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="100ms" style="--c:#f59f00">
+                        <span class="aio-tile__icon"><i class="fas fa-bolt"></i></span>
+                        <span class="aio-tile__label">Electricity Bill</span>
+                    </a>
+                    <a href="/mobile-recharge#fastag" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="150ms" style="--c:#20c997">
+                        <span class="aio-tile__icon"><i class="fas fa-car"></i></span>
+                        <span class="aio-tile__label">FASTag</span>
+                    </a>
+                    <a href="/travel-booking#train" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="200ms" style="--c:#495057">
+                        <span class="aio-tile__icon"><i class="fas fa-train"></i></span>
+                        <span class="aio-tile__label">Train Tickets</span>
+                    </a>
+                    <a href="/travel-booking#flight" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="250ms" style="--c:#1c7ed6">
+                        <span class="aio-tile__icon"><i class="fas fa-plane"></i></span>
+                        <span class="aio-tile__label">Flight Booking</span>
+                    </a>
+                    <a href="/travel-booking#bus" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="300ms" style="--c:#e64980">
+                        <span class="aio-tile__icon"><i class="fas fa-bus"></i></span>
+                        <span class="aio-tile__label">Bus Tickets</span>
+                    </a>
+                    <a href="/travel-booking#courier" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="350ms" style="--c:#ae3ec9">
+                        <span class="aio-tile__icon"><i class="fas fa-shipping-fast"></i></span>
+                        <span class="aio-tile__label">Courier</span>
+                    </a>
+                    <a href="/insurance" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="0ms" style="--c:#0ca678">
+                        <span class="aio-tile__icon"><i class="fas fa-shield-alt"></i></span>
+                        <span class="aio-tile__label">Insurance</span>
+                    </a>
+                    <a href="/pan-card-services" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="50ms" style="--c:#7048e8">
+                        <span class="aio-tile__icon"><i class="far fa-id-card"></i></span>
+                        <span class="aio-tile__label">PAN Card</span>
+                    </a>
+                    <a href="/aadhaar-services" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="100ms" style="--c:#e8590c">
+                        <span class="aio-tile__icon"><i class="fas fa-fingerprint"></i></span>
+                        <span class="aio-tile__label">Aadhaar Update</span>
+                    </a>
+                    <a href="/kyc-services" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="150ms" style="--c:#d6336c">
+                        <span class="aio-tile__icon"><i class="fas fa-user-check"></i></span>
+                        <span class="aio-tile__label">e-KYC</span>
+                    </a>
+                    <a href="/other-services#digital-gold" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="200ms" style="--c:#f59f00">
+                        <span class="aio-tile__icon"><i class="fas fa-coins"></i></span>
+                        <span class="aio-tile__label">Digital Gold</span>
+                    </a>
+                    <a href="/other-services#gift-cards" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="250ms" style="--c:#e03131">
+                        <span class="aio-tile__icon"><i class="fas fa-gift"></i></span>
+                        <span class="aio-tile__label">Gift Cards</span>
+                    </a>
+                    <a href="/other-services#solar-panel-installation" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="300ms" style="--c:#1098ad">
+                        <span class="aio-tile__icon"><i class="fas fa-solar-panel"></i></span>
+                        <span class="aio-tile__label">Solar Panels</span>
+                    </a>
+                    <a href="/food-order" class="aio-tile wow fadeInUp" data-wow-duration="1200ms" data-wow-delay="350ms" style="--c:#f03e3e">
+                        <span class="aio-tile__icon"><i class="fas fa-hamburger"></i></span>
+                        <span class="aio-tile__label">Food Order</span>
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="aio-steps section-space aio-steps--light">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">How It Works</h6>
+                    </div>
+                    <h3 class="sec-title__title">Simple Process For <br> Every Service</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">01</span>
+                            <span class="aio-step__icon"><i class="fas fa-th-large"></i></span>
+                            <h4 class="aio-step__title">Choose a Service</h4>
+                            <p class="aio-step__text">Browse 50+ services online.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">02</span>
+                            <span class="aio-step__icon"><i class="fas fa-edit"></i></span>
+                            <h4 class="aio-step__title">Submit Details</h4>
+                            <p class="aio-step__text">Fill a short form or visit us.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">03</span>
+                            <span class="aio-step__icon"><i class="fas fa-user-cog"></i></span>
+                            <h4 class="aio-step__title">Expert Processing</h4>
+                            <p class="aio-step__text">Our team handles the work.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">04</span>
+                            <span class="aio-step__icon"><i class="fas fa-check-circle"></i></span>
+                            <h4 class="aio-step__title">Done &amp; Delivered</h4>
+                            <p class="aio-step__text">Get confirmation and updates.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="aio-cta">
+            <div class="container">
+                <div class="aio-cta__inner wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="aio-cta__content">
+                        <h3 class="aio-cta__title">Need help choosing the right service?</h3>
+                        <p class="aio-cta__text">Talk to our experts - we will guide you step by step.</p>
+                    </div>
+                    <div class="aio-cta__btns">
+                        <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="aio-cta__call"><i class="fas fa-phone-alt"></i> [[${@site.phone}]]</a>
+                        <a href="https://wa.me/919876543210" th:href="|https://wa.me/${@site.whatsapp}|" class="aio-cta__wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div th:replace="~{fragments/layout :: newsletter}"></div>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+<th:block th:replace="~{fragments/layout :: overlays}"></th:block>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

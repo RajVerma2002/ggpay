@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contact Us', 'Contact GGPAY for banking, recharge, travel, insurance, PAN, Aadhaar, KYC and partner enquiries.')}"></head>
+<body class="custom-cursor">
+<th:block th:replace="~{fragments/layout :: preloader}"></th:block>
+<div class="page-wrapper">
+    <header th:replace="~{fragments/layout :: header('contact')}"></header>
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(/assets/images/aio/page-header-bg.png);"></div>
+            <div class="container">
+                <div class="page-header__content">
+                    <h2 class="page-header__title">Contact Us</h2>
+                    <ul class="insuba-breadcrumb list-unstyled">
+                        <li><a href="/">Home</a></li><li><span>Contact Us</span></li>
+                    </ul>
+                </div>
+            </div>
+            <img src="/assets/images/aio/page-header-art.png" alt="" class="page-header__image">
+            <img src="/assets/images/shapes/page-header-shape-1-1.png" alt="" class="page-header__shape-one">
+            <div class="page-header__shape-two"></div>
+            <div class="page-header__shape-three"></div>
+            <div class="page-header__shape-four"></div>
+        </section>
+
+        <section class="aio-contact section-space">
+            <div class="container">
+                <div class="row gutter-y-30">
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-info-card"><span class="aio-info-card__icon"><i class="fas fa-phone-alt"></i></span><h4>Call Us</h4><p><a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|">[[${@site.phone}]]</a></p></div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-info-card"><span class="aio-info-card__icon"><i class="fab fa-whatsapp"></i></span><h4>WhatsApp</h4><p><a href="https://wa.me/919876543210" th:href="|https://wa.me/${@site.whatsapp}|" target="_blank" rel="noopener">Chat with us</a></p></div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-info-card"><span class="aio-info-card__icon"><i class="fas fa-envelope"></i></span><h4>Email</h4><p><a href="mailto:support@yourdomain.in" th:href="|mailto:${@site.email}|">[[${@site.email}]]</a></p></div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-info-card"><span class="aio-info-card__icon"><i class="fas fa-map-marker-alt"></i></span><h4>Visit Us</h4><p>[[${@site.address}]]</p></div>
+                    </div>
+                </div>
+                <div class="row gutter-y-40 aio-contact__row">
+                    <div class="col-lg-7 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-action-card">
+                            <h3 class="aio-action-card__title">Send Us a Message</h3>
+                            <p class="aio-action-card__text">Tell us what you need. We usually respond within 30 minutes during working hours.</p>
+                            <form class="aio-form " id="contact-form" data-success="Thank you for contacting us! Our team will get back to you shortly." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Full Name</span><input class="aio-input" name="name" type="text" placeholder="Your full name" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Email Address</span><input class="aio-input" name="email" type="email" placeholder="you@example.com" ></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Service Needed</span><select class="aio-input aio-select" name="service" required><option value="">Select</option><option value="Banking / AEPS / Money Transfer">Banking / AEPS / Money Transfer</option><option value="Recharge &amp; Bill Payment">Recharge &amp; Bill Payment</option><option value="Loan EMI Collection">Loan EMI Collection</option><option value="Train / Flight / Bus Booking">Train / Flight / Bus Booking</option><option value="Courier">Courier</option><option value="Insurance">Insurance</option><option value="PAN Card Services">PAN Card Services</option><option value="Aadhaar Services">Aadhaar Services</option><option value="KYC Services">KYC Services</option><option value="Digital Gold / Gift Cards">Digital Gold / Gift Cards</option><option value="Solar Panel Installation">Solar Panel Installation</option><option value="Devices (Micro ATM, Biometric, POS)">Devices (Micro ATM, Biometric, POS)</option><option value="Become a Retailer / Distributor">Become a Retailer / Distributor</option><option value="White Label / API">White Label / API</option><option value="Food Order">Food Order</option><option value="Other">Other</option></select></label></div>
+                                <div class="col-12"><label class="aio-field"><span class="aio-field__label">Message</span><textarea class="aio-input" name="message" rows="5" placeholder="Describe your requirement" required></textarea></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Send Message</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-hours">
+                            <h3 class="aio-hours__title"><i class="far fa-clock"></i> Working Hours</h3>
+                            <ul class="list-unstyled">
+                                <li><span>Monday - Friday</span><span>9:00 am - 8:00 pm</span></li>
+                                <li><span>Saturday</span><span>9:00 am - 8:00 pm</span></li>
+                                <li><span>Sunday</span><span>10:00 am - 2:00 pm</span></li>
+                                <li><span>WhatsApp Support</span><span>24 x 7</span></li>
+                            </ul>
+                        </div>
+                        <div class="aio-map">
+                            <iframe title="Our location" src="https://maps.google.com/maps?q=India&z=5&output=embed" loading="lazy" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div th:replace="~{fragments/layout :: newsletter}"></div>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+<th:block th:replace="~{fragments/layout :: overlays}"></th:block>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

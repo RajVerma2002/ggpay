@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Partner With Us', 'Become a GGPAY retailer, distributor, white label or API partner and earn on banking, recharge, travel and insurance services.')}"></head>
+<body class="custom-cursor">
+<th:block th:replace="~{fragments/layout :: preloader}"></th:block>
+<div class="page-wrapper">
+    <header th:replace="~{fragments/layout :: header('partner')}"></header>
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(/assets/images/aio/page-header-bg.png);"></div>
+            <div class="container">
+                <div class="page-header__content">
+                    <h2 class="page-header__title">Partner With Us</h2>
+                    <ul class="insuba-breadcrumb list-unstyled">
+                        <li><a href="/">Home</a></li><li><span>Partner With Us</span></li>
+                    </ul>
+                </div>
+            </div>
+            <img src="/assets/images/aio/page-header-art.png" alt="" class="page-header__image">
+            <img src="/assets/images/shapes/page-header-shape-1-1.png" alt="" class="page-header__shape-one">
+            <div class="page-header__shape-two"></div>
+            <div class="page-header__shape-three"></div>
+            <div class="page-header__shape-four"></div>
+        </section>
+
+        <section class="aio-partner-intro section-space">
+            <div class="container">
+                <div class="row gutter-y-40 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="sec-title   wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Partner With [[${@site.brand}]]</h6>
+                    </div>
+                    <h3 class="sec-title__title">Turn Your Shop Into A <br> Digital Service Point</h3>
+                </div>
+                        <p class="aio-widget__text wow fadeInUp" data-wow-duration="1500ms">[[${@site.brand}]] is a B2B2C platform: our partners - retailers, distributors, white label and API partners - deliver banking, payments and everyday services to customers in every neighbourhood. Choose the programme that suits your business.</p>
+                        <div class="aio-prog__jump wow fadeInUp" data-wow-duration="1500ms">
+                            <a href="#retailer"><i class="fas fa-store"></i> Retailer</a><a href="#distributor"><i class="fas fa-network-wired"></i> Distributor</a><a href="#whitelabel"><i class="fas fa-palette"></i> White Label</a><a href="#api"><i class="fas fa-plug"></i> API Partner</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 wow fadeInUp" data-wow-duration="1500ms"><div class="aio-prog__image"><img src="/assets/images/aio/partner-retailer.png" alt="GGPAY retail point"></div></div>
+                </div>
+            </div>
+        </section>
+        <section class="aio-progs section-space-bottom">
+            <div class="container">
+<div class="aio-prog " id="retailer">
+                <div class="row gutter-y-40 align-items-center">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-duration="1500ms"><div class="aio-prog__image"><img src="/assets/images/aio/partner-retailer.png" alt="GGPAY Retailer"></div></div><div class="col-lg-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <span class="aio-prog__badge"><i class="fas fa-store"></i> Retailer</span>
+                        <h3 class="aio-prog__title">Become a [[${@site.brand}]] Retailer</h3>
+                        <p class="aio-prog__text">Ideal for mobile & recharge shops, kirana and general stores, cyber cafés, photocopy shops, travel agents, CSC / e-Mitra operators and anyone with a shop and a smartphone.</p>
+                        <ul class="list-unstyled aio-check-list aio-check-list--compact"><li><i class="far fa-check-circle"></i><div><h5>Offer banking (AEPS, UPI cash, micro ATM, money transfer), recharge, bills, travel, insurance, PAN and more</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>One wallet for all services with instant commission credit</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Simple onboarding with e-KYC (Aadhaar &amp; PAN)</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Training, shop banner and marketing material</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Support for devices like biometric scanner, micro ATM and printer</h5></div></li></ul>
+                        <a href="#join" class="insuba-btn insuba-btn--base" data-aio-pick="partner-join" data-field="type" data-value="Retailer"><span>Apply as Retailer</span><span class="insuba-btn__icon-box"><span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span></span></a>
+                    </div>
+                </div>
+            </div>
+<div class="aio-prog aio-prog--alt" id="distributor">
+                <div class="row gutter-y-40 align-items-center">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <span class="aio-prog__badge"><i class="fas fa-network-wired"></i> Distributor</span>
+                        <h3 class="aio-prog__title">Become a [[${@site.brand}]] Distributor</h3>
+                        <p class="aio-prog__text">For entrepreneurs who want to build and manage a network of [[${@site.brand}]] retailers in their town, block or district.</p>
+                        <ul class="list-unstyled aio-check-list aio-check-list--compact"><li><i class="far fa-check-circle"></i><div><h5>Onboard and manage your own retailers</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Earn on every transaction done by your network</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Panel to manage retailers, wallet top-ups and reports</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Retailer leads and promotional material from [[${@site.brand}]]</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Joining fee, area and commission details shared on enquiry</h5></div></li></ul>
+                        <a href="#join" class="insuba-btn insuba-btn--base" data-aio-pick="partner-join" data-field="type" data-value="Distributor"><span>Apply as Distributor</span><span class="insuba-btn__icon-box"><span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span></span></a>
+                    </div><div class="col-lg-6 wow fadeInUp" data-wow-duration="1500ms"><div class="aio-prog__image"><img src="/assets/images/aio/partner-distributor.png" alt="GGPAY Distributor"></div></div>
+                </div>
+            </div>
+<div class="aio-prog " id="whitelabel">
+                <div class="row gutter-y-40 align-items-center">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-duration="1500ms"><div class="aio-prog__image"><img src="/assets/images/aio/partner-whitelabel.png" alt="GGPAY White Label"></div></div><div class="col-lg-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <span class="aio-prog__badge"><i class="fas fa-palette"></i> White Label</span>
+                        <h3 class="aio-prog__title">Become a [[${@site.brand}]] White Label</h3>
+                        <p class="aio-prog__text">For businesses that want to run their own branded recharge, banking and services platform.</p>
+                        <ul class="list-unstyled aio-check-list aio-check-list--compact"><li><i class="far fa-check-circle"></i><div><h5>Your brand name, logo and domain</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>All [[${@site.brand}]] services on your own portal</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Admin panel to manage distributors and retailers</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Set your own commission slabs for each partner type</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Back-office reports and dedicated account manager</h5></div></li></ul>
+                        <a href="#join" class="insuba-btn insuba-btn--base" data-aio-pick="partner-join" data-field="type" data-value="White Label Partner"><span>Enquire for White Label</span><span class="insuba-btn__icon-box"><span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span></span></a>
+                    </div>
+                </div>
+            </div>
+<div class="aio-prog aio-prog--alt" id="api">
+                <div class="row gutter-y-40 align-items-center">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <span class="aio-prog__badge"><i class="fas fa-plug"></i> API Partner</span>
+                        <h3 class="aio-prog__title">Become a [[${@site.brand}]] API Partner</h3>
+                        <p class="aio-prog__text">For developers, fintech apps and software companies that want to add services to their own product.</p>
+                        <ul class="list-unstyled aio-check-list aio-check-list--compact"><li><i class="far fa-check-circle"></i><div><h5>REST APIs for recharge, BBPS bills, DMT, AEPS, PAN, travel and more</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Sandbox for testing before going live</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Real-time status callbacks (webhooks)</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Clear documentation and sample code</h5></div></li><li><i class="far fa-check-circle"></i><div><h5>Dedicated technical support</h5></div></li></ul>
+                        <a href="#join" class="insuba-btn insuba-btn--base" data-aio-pick="partner-join" data-field="type" data-value="API Partner"><span>Request API Access</span><span class="insuba-btn__icon-box"><span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span></span></a>
+                    </div><div class="col-lg-6 wow fadeInUp" data-wow-duration="1500ms"><div class="aio-prog__image"><img src="/assets/images/aio/partner-api.png" alt="GGPAY API Partner"></div></div>
+                </div>
+            </div>
+            </div>
+        </section>
+        <section class="aio-steps section-space aio-steps--light">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">How To Join</h6>
+                    </div>
+                    <h3 class="sec-title__title">Start In 4 Simple Steps</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">01</span>
+                            <span class="aio-step__icon"><i class="fas fa-user-plus"></i></span>
+                            <h4 class="aio-step__title">Register</h4>
+                            <p class="aio-step__text">Fill the partner form with your mobile number.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">02</span>
+                            <span class="aio-step__icon"><i class="fas fa-id-card"></i></span>
+                            <h4 class="aio-step__title">Complete e-KYC</h4>
+                            <p class="aio-step__text">Verify with Aadhaar and PAN.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">03</span>
+                            <span class="aio-step__icon"><i class="fas fa-toggle-on"></i></span>
+                            <h4 class="aio-step__title">Activate Services</h4>
+                            <p class="aio-step__text">Choose the services you want to offer.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">04</span>
+                            <span class="aio-step__icon"><i class="fas fa-rupee-sign"></i></span>
+                            <h4 class="aio-step__title">Start Earning</h4>
+                            <p class="aio-step__text">Serve customers and earn on every transaction.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="aio-subs section-space">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Partner Benefits</h6>
+                    </div>
+                    <h3 class="sec-title__title">Why Partner With <br> [[${@site.brand}]]</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card aio-sub-card--value" style="--c:var(--insuba-base)">
+                            <span class="aio-sub-card__icon"><i class="fas fa-wallet"></i></span>
+                            <h4 class="aio-sub-card__title">Single Wallet</h4>
+                            <p class="aio-sub-card__text">Load once and use the same balance for every service.</p>
+                        </div>
+                    </div>
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card aio-sub-card--value" style="--c:var(--insuba-base)">
+                            <span class="aio-sub-card__icon"><i class="fas fa-bolt"></i></span>
+                            <h4 class="aio-sub-card__title">Instant Commission</h4>
+                            <p class="aio-sub-card__text">Your earning is credited as soon as a transaction succeeds.</p>
+                        </div>
+                    </div>
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card aio-sub-card--value" style="--c:var(--insuba-base)">
+                            <span class="aio-sub-card__icon"><i class="fas fa-th"></i></span>
+                            <h4 class="aio-sub-card__title">40+ Services</h4>
+                            <p class="aio-sub-card__text">Banking, bills, travel, insurance, govt. services and more.</p>
+                        </div>
+                    </div>
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card aio-sub-card--value" style="--c:var(--insuba-base)">
+                            <span class="aio-sub-card__icon"><i class="fas fa-chalkboard-teacher"></i></span>
+                            <h4 class="aio-sub-card__title">Training &amp; Support</h4>
+                            <p class="aio-sub-card__text">Step-by-step training and multilingual support.</p>
+                        </div>
+                    </div>
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card aio-sub-card--value" style="--c:var(--insuba-base)">
+                            <span class="aio-sub-card__icon"><i class="fas fa-bullhorn"></i></span>
+                            <h4 class="aio-sub-card__title">Marketing Kit</h4>
+                            <p class="aio-sub-card__text">Shop banner, posters and social media creatives.</p>
+                        </div>
+                    </div>
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card aio-sub-card--value" style="--c:var(--insuba-base)">
+                            <span class="aio-sub-card__icon"><i class="fas fa-shield-alt"></i></span>
+                            <h4 class="aio-sub-card__title">Secure Platform</h4>
+                            <p class="aio-sub-card__text">Bank-grade security, e-KYC and transaction alerts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="aio-emi section-space" id="calculator">
+            <div class="container">
+                <div class="row gutter-y-40">
+                    <div class="col-lg-4">
+                        <div class="sec-title   wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Income Calculator</h6>
+                    </div>
+                    <h3 class="sec-title__title">Estimate Your <br> Monthly Earnings</h3>
+                </div>
+                        <p class="aio-emi__text wow fadeInUp" data-wow-duration="1500ms">Move the sliders to match the business you expect. Commission values are editable examples - your actual commission will be as per the [[${@site.brand}]] commission chart shared at the time of joining.</p>
+                        <div class="aio-calc__total wow fadeInUp" data-wow-duration="1500ms">
+                            <span>Estimated monthly earning</span>
+                            <strong>&#8377;<b data-calc-total>0</b></strong>
+                            <small>Illustrative estimate only - not a guarantee of income.</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-8 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-emi__card aio-calc" data-calc>
+<div class="aio-calc__row" data-calc-row data-per="30">
+                                <div class="aio-calc__head"><label>AEPS / UPI cash withdrawals <small>(per day)</small></label><strong data-calc-count>20</strong></div>
+                                <input type="range" min="0" max="200" value="20" data-calc-vol aria-label="AEPS / UPI cash withdrawals per day">
+                                <div class="aio-calc__comm">Commission per transaction &#8377; <input type="number" min="0" step="0.5" value="5" data-calc-comm aria-label="Commission for AEPS / UPI cash withdrawals"></div>
+                            </div>
+<div class="aio-calc__row" data-calc-row data-per="30">
+                                <div class="aio-calc__head"><label>Money transfers <small>(per day)</small></label><strong data-calc-count>10</strong></div>
+                                <input type="range" min="0" max="150" value="10" data-calc-vol aria-label="Money transfers per day">
+                                <div class="aio-calc__comm">Commission per transaction &#8377; <input type="number" min="0" step="0.5" value="6" data-calc-comm aria-label="Commission for Money transfers"></div>
+                            </div>
+<div class="aio-calc__row" data-calc-row data-per="30">
+                                <div class="aio-calc__head"><label>Mobile &amp; DTH recharges <small>(per day)</small></label><strong data-calc-count>30</strong></div>
+                                <input type="range" min="0" max="300" value="30" data-calc-vol aria-label="Mobile and DTH recharges per day">
+                                <div class="aio-calc__comm">Commission per transaction &#8377; <input type="number" min="0" step="0.5" value="3" data-calc-comm aria-label="Commission for Mobile and DTH recharges"></div>
+                            </div>
+<div class="aio-calc__row" data-calc-row data-per="30">
+                                <div class="aio-calc__head"><label>Bill &amp; EMI payments <small>(per day)</small></label><strong data-calc-count>15</strong></div>
+                                <input type="range" min="0" max="200" value="15" data-calc-vol aria-label="Bill and EMI payments per day">
+                                <div class="aio-calc__comm">Commission per transaction &#8377; <input type="number" min="0" step="0.5" value="2" data-calc-comm aria-label="Commission for Bill and EMI payments"></div>
+                            </div>
+<div class="aio-calc__row" data-calc-row data-per="1">
+                                <div class="aio-calc__head"><label>Train / bus / flight tickets <small>(per month)</small></label><strong data-calc-count>40</strong></div>
+                                <input type="range" min="0" max="500" value="40" data-calc-vol aria-label="Train / bus / flight tickets per month">
+                                <div class="aio-calc__comm">Commission per transaction &#8377; <input type="number" min="0" step="0.5" value="20" data-calc-comm aria-label="Commission for Train / bus / flight tickets"></div>
+                            </div>
+<div class="aio-calc__row" data-calc-row data-per="1">
+                                <div class="aio-calc__head"><label>Insurance policies <small>(per month)</small></label><strong data-calc-count>5</strong></div>
+                                <input type="range" min="0" max="100" value="5" data-calc-vol aria-label="Insurance policies per month">
+                                <div class="aio-calc__comm">Commission per transaction &#8377; <input type="number" min="0" step="0.5" value="150" data-calc-comm aria-label="Commission for Insurance policies"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="aio-contact section-space" id="join">
+            <div class="container">
+                <div class="row gutter-y-40 align-items-center">
+                    <div class="col-lg-5">
+                        <div class="sec-title   wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Join Now</h6>
+                    </div>
+                    <h3 class="sec-title__title">Apply To Become A <br> [[${@site.brand}]] Partner</h3>
+                </div>
+                        <ul class="list-unstyled aio-check-list wow fadeInUp" data-wow-duration="1500ms">
+                            <li><i class="far fa-check-circle"></i><div><h5>Quick callback</h5><p>Our partner team calls you within one working day.</p></div></li>
+                            <li><i class="far fa-check-circle"></i><div><h5>Keep ready</h5><p>Aadhaar, PAN, shop photo and bank account details.</p></div></li>
+                            <li><i class="far fa-check-circle"></i><div><h5>Questions?</h5><p>Call <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|">[[${@site.phone}]]</a> or WhatsApp us.</p></div></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-7 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-action-card" id="join-card">
+                            <h3 class="aio-action-card__title">Partner Application</h3>
+                            <p class="aio-action-card__text">Fill in your details and choose the programme you are interested in.</p>
+                            <form class="aio-form " id="partner-join" data-success="Thank you for applying! Our partner team will call you shortly to complete your e-KYC and activate your ID." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Partner Type</span><select class="aio-input aio-select" name="type" required><option value="">Select</option><option value="Retailer">Retailer</option><option value="Distributor">Distributor</option><option value="Super Distributor">Super Distributor</option><option value="White Label Partner">White Label Partner</option><option value="API Partner">API Partner</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Full Name</span><input class="aio-input" name="name" type="text" placeholder="Your full name" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Email Address</span><input class="aio-input" name="email" type="email" placeholder="you@example.com" ></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Shop / Business Name</span><input class="aio-input" name="business" type="text" placeholder="Your shop or company name"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">City &amp; State</span><input class="aio-input" name="city" type="text" placeholder="e.g. Indore, Madhya Pradesh" required></label></div>
+                                <div class="col-12"><label class="aio-field"><span class="aio-field__label">Message (optional)</span><textarea class="aio-input" name="message" rows="3" placeholder="Tell us about your business"></textarea></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Submit Application</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="faq-page section-space-top section-space-bottom2" id="faq">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Partner FAQ</h6>
+                    </div>
+                    <h3 class="sec-title__title">Questions About <br> Partnering</h3>
+                </div>
+                <div class="faq-page__accordion">
+                    <div class="faq-accordion insuba-accordion" data-grp-name="aio-faq">
+                        <div class="row gutter-y-30">
+<div class="col-lg-6">
+                                <div class="accordion active wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Who can become a [[${@site.brand}]] retailer?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Any shop owner or individual above 18 years with a valid Aadhaar, PAN and bank account can apply. A shop or fixed place of business is preferred for banking services.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>What documents are needed?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Aadhaar, PAN, a photo, shop details and bank account details. Distributors may need additional business documents.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How is commission paid?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Commission is credited to your [[${@site.brand}]] wallet as per the commission chart applicable to your partner type.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Do I need any device?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Recharge, bills and travel need only a smartphone or computer. AEPS needs a certified biometric scanner and micro ATM needs a micro ATM device - available on our Devices page.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>What is the difference between a retailer and a distributor?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>A retailer serves customers directly. A distributor builds and manages a network of retailers and earns on their business.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How long does activation take?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>After successful e-KYC and verification, IDs are usually activated quickly. Our team will keep you updated.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div th:replace="~{fragments/layout :: newsletter}"></div>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+<th:block th:replace="~{fragments/layout :: overlays}"></th:block>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

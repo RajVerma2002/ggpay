@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Recharge &amp; Bill Payment', 'Instant prepaid &amp; postpaid mobile recharge, DTH recharge, electricity, gas, water bill payment, FASTag recharge and loan EMI collection.')}"></head>
+<body class="custom-cursor">
+<th:block th:replace="~{fragments/layout :: preloader}"></th:block>
+<div class="page-wrapper">
+    <header th:replace="~{fragments/layout :: header('services')}"></header>
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(/assets/images/aio/page-header-bg.png);"></div>
+            <div class="container">
+                <div class="page-header__content">
+                    <h2 class="page-header__title">Recharge &amp; Bill Payment</h2>
+                    <ul class="insuba-breadcrumb list-unstyled">
+                        <li><a href="/">Home</a></li><li><span>Services</span></li><li><span>Recharge &amp; Bills</span></li>
+                    </ul>
+                </div>
+            </div>
+            <img src="/assets/images/aio/page-header-art.png" alt="" class="page-header__image">
+            <img src="/assets/images/shapes/page-header-shape-1-1.png" alt="" class="page-header__shape-one">
+            <div class="page-header__shape-two"></div>
+            <div class="page-header__shape-three"></div>
+            <div class="page-header__shape-four"></div>
+        </section>
+
+        <section class="aio-service section-space">
+            <div class="container">
+                <div class="row gutter-y-40">
+                    <div class="col-xl-4 col-lg-5 order-2 order-lg-1 wow fadeInUp" data-wow-duration="1500ms">
+                        <div th:replace="~{fragments/layout :: sidebar('recharge')}"></div>
+                    </div>
+                    <div class="col-xl-8 col-lg-7 order-1 order-lg-2">
+                        <div class="aio-hero-panel wow fadeInUp" data-wow-duration="1500ms" style="--c:#0365d3">
+                            <span class="aio-hero-panel__icon"><i class="fas fa-mobile-alt"></i></span>
+                            <div class="aio-hero-panel__content">
+                                <h3 class="aio-hero-panel__title">Recharge, Pay Bills &amp; EMIs in Seconds</h3>
+                                <p class="aio-hero-panel__text">All mobile operators, all DTH providers, electricity boards across India, gas, water, broadband, FASTag and loan EMI / cash collection - one place, instant confirmation.</p>
+                                <div class="aio-hero-panel__chips"><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> All Operators</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Instant Confirmation</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Secure Payment</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Cashback Offers</span></div>
+                            </div>
+                        </div>
+                        <div class="aio-action-card wow fadeInUp" data-wow-duration="1500ms" id="recharge-card">
+                            <h3 class="aio-action-card__title">Quick Recharge</h3>
+                            <p class="aio-action-card__text">Choose a service below and complete your recharge in under a minute.</p><div class="aio-tabs" id="recharge-tabs">
+                            <div class="aio-tabs__nav"><button type="button" class="aio-tabs__btn active" data-aio-tab="mobile"><i class="fas fa-mobile-alt"></i> Mobile</button><button type="button" class="aio-tabs__btn " data-aio-tab="dth"><i class="fas fa-satellite-dish"></i> DTH</button><button type="button" class="aio-tabs__btn " data-aio-tab="electricity"><i class="fas fa-bolt"></i> Bills</button><button type="button" class="aio-tabs__btn " data-aio-tab="fastag"><i class="fas fa-car"></i> FASTag</button><button type="button" class="aio-tabs__btn " data-aio-tab="emi"><i class="fas fa-cash-register"></i> EMI</button></div>
+                            <div class="aio-tabs__pane active" data-pane="mobile"><form class="aio-form " id="form-mobile" data-success="Your recharge request has been received. You will get a payment link and confirmation SMS shortly." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-12"><div class="aio-radio-group"><label><input type="radio" name="type" value="Prepaid" checked> Prepaid</label><label><input type="radio" name="type" value="Postpaid"> Postpaid</label></div></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Operator</span><select class="aio-input aio-select" name="operator" required><option value="">Select</option><option value="Jio">Jio</option><option value="Airtel">Airtel</option><option value="Vi (Vodafone Idea)">Vi (Vodafone Idea)</option><option value="BSNL">BSNL</option><option value="MTNL">MTNL</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Circle</span><select class="aio-input aio-select" name="circle" required><option value="">Select</option><option value="Andhra Pradesh">Andhra Pradesh</option><option value="Assam">Assam</option><option value="Bihar &amp; Jharkhand">Bihar &amp; Jharkhand</option><option value="Delhi NCR">Delhi NCR</option><option value="Gujarat">Gujarat</option><option value="Haryana">Haryana</option><option value="Himachal Pradesh">Himachal Pradesh</option><option value="Jammu &amp; Kashmir">Jammu &amp; Kashmir</option><option value="Karnataka">Karnataka</option><option value="Kerala">Kerala</option><option value="Kolkata">Kolkata</option><option value="Madhya Pradesh &amp; Chhattisgarh">Madhya Pradesh &amp; Chhattisgarh</option><option value="Maharashtra &amp; Goa">Maharashtra &amp; Goa</option><option value="Mumbai">Mumbai</option><option value="North East">North East</option><option value="Odisha">Odisha</option><option value="Punjab">Punjab</option><option value="Rajasthan">Rajasthan</option><option value="Tamil Nadu">Tamil Nadu</option><option value="UP East">UP East</option><option value="UP West">UP West</option><option value="West Bengal">West Bengal</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Amount (&#8377;)</span><input class="aio-input" name="amount" type="number" min="10" placeholder="Enter amount or pick a plan" required data-plan-target></label></div>
+                                <div class="col-12"><p class="aio-small-title">Popular plans <small>(indicative - final benefits as per operator)</small></p><div class="aio-plans"><button type="button" class="aio-plan" data-amount="199">
+                                    <span class="aio-plan__tag">Popular</span>
+                                    <span class="aio-plan__price">&#8377;199</span>
+                                    <span class="aio-plan__validity">28 Days</span>
+                                    <span class="aio-plan__data">1.5 GB/day</span>
+                                    <span class="aio-plan__desc">Unlimited calls + 100 SMS/day</span>
+                                </button><button type="button" class="aio-plan" data-amount="299">
+                                    
+                                    <span class="aio-plan__price">&#8377;299</span>
+                                    <span class="aio-plan__validity">28 Days</span>
+                                    <span class="aio-plan__data">2 GB/day</span>
+                                    <span class="aio-plan__desc">Unlimited calls + 100 SMS/day</span>
+                                </button><button type="button" class="aio-plan" data-amount="479">
+                                    
+                                    <span class="aio-plan__price">&#8377;479</span>
+                                    <span class="aio-plan__validity">56 Days</span>
+                                    <span class="aio-plan__data">1.5 GB/day</span>
+                                    <span class="aio-plan__desc">Unlimited calls + 100 SMS/day</span>
+                                </button><button type="button" class="aio-plan" data-amount="719">
+                                    <span class="aio-plan__tag">Best Value</span>
+                                    <span class="aio-plan__price">&#8377;719</span>
+                                    <span class="aio-plan__validity">84 Days</span>
+                                    <span class="aio-plan__data">2 GB/day</span>
+                                    <span class="aio-plan__desc">Unlimited calls + 100 SMS/day</span>
+                                </button><button type="button" class="aio-plan" data-amount="1799">
+                                    
+                                    <span class="aio-plan__price">&#8377;1799</span>
+                                    <span class="aio-plan__validity">365 Days</span>
+                                    <span class="aio-plan__data">24 GB total</span>
+                                    <span class="aio-plan__desc">Unlimited calls + 3600 SMS</span>
+                                </button><button type="button" class="aio-plan" data-amount="19">
+                                    <span class="aio-plan__tag">Add-on</span>
+                                    <span class="aio-plan__price">&#8377;19</span>
+                                    <span class="aio-plan__validity">1 Day</span>
+                                    <span class="aio-plan__data">1 GB data</span>
+                                    <span class="aio-plan__desc">Data add-on pack</span>
+                                </button></div></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Proceed to Recharge</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form></div>
+<div class="aio-tabs__pane " data-pane="dth"><form class="aio-form " id="form-dth" data-success="Your DTH recharge request has been received. Confirmation will be sent to your mobile." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">DTH Operator</span><select class="aio-input aio-select" name="operator" required><option value="">Select</option><option value="Tata Play">Tata Play</option><option value="Airtel Digital TV">Airtel Digital TV</option><option value="Dish TV">Dish TV</option><option value="d2h">d2h</option><option value="Sun Direct">Sun Direct</option><option value="DD Free Dish (top-up)">DD Free Dish (top-up)</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Subscriber ID / Customer ID</span><input class="aio-input" name="subscriber" type="text" placeholder="Registered ID or mobile" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Amount (&#8377;)</span><input class="aio-input" name="amount" type="number" min="50" placeholder="Amount" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile for Confirmation</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Recharge DTH</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form></div>
+<div class="aio-tabs__pane " data-pane="electricity"><form class="aio-form " id="form-electricity" data-success="We have fetched your bill request. Our team will share the bill amount and payment link on your mobile." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Bill Type</span><select class="aio-input aio-select" name="billtype" required><option value="">Select</option><option value="Electricity">Electricity</option><option value="Piped Gas">Piped Gas</option><option value="LPG Cylinder Booking">LPG Cylinder Booking</option><option value="Water">Water</option><option value="Broadband / Landline">Broadband / Landline</option><option value="Postpaid Mobile">Postpaid Mobile</option><option value="Municipal Tax">Municipal Tax</option><option value="Education Fees">Education Fees</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Biller / Board</span><select class="aio-input aio-select" name="biller" required><option value="">Select</option><option value="BSES Rajdhani / Yamuna (Delhi)">BSES Rajdhani / Yamuna (Delhi)</option><option value="Tata Power">Tata Power</option><option value="Adani Electricity (Mumbai)">Adani Electricity (Mumbai)</option><option value="MSEDCL (Maharashtra)">MSEDCL (Maharashtra)</option><option value="UPPCL (Uttar Pradesh)">UPPCL (Uttar Pradesh)</option><option value="BESCOM (Karnataka)">BESCOM (Karnataka)</option><option value="TNPDCL (Tamil Nadu)">TNPDCL (Tamil Nadu)</option><option value="WBSEDCL (West Bengal)">WBSEDCL (West Bengal)</option><option value="PSPCL (Punjab)">PSPCL (Punjab)</option><option value="Other Biller">Other Biller</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Consumer / Account Number</span><input class="aio-input" name="consumer" type="text" placeholder="As printed on your bill" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Fetch &amp; Pay Bill</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form></div>
+<div class="aio-tabs__pane " data-pane="fastag"><form class="aio-form " id="form-fastag" data-success="Your FASTag recharge request has been received. Balance will reflect after confirmation." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">FASTag Issuer Bank</span><select class="aio-input aio-select" name="issuer" required><option value="">Select</option><option value="SBI FASTag">SBI FASTag</option><option value="HDFC Bank FASTag">HDFC Bank FASTag</option><option value="ICICI Bank FASTag">ICICI Bank FASTag</option><option value="Axis Bank FASTag">Axis Bank FASTag</option><option value="Kotak FASTag">Kotak FASTag</option><option value="IDFC FIRST FASTag">IDFC FIRST FASTag</option><option value="Bank of Baroda FASTag">Bank of Baroda FASTag</option><option value="Other Issuer">Other Issuer</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Vehicle Number</span><input class="aio-input" name="vehicle" type="text" placeholder="e.g. MH12AB1234" required style="text-transform:uppercase"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Amount (&#8377;)</span><input class="aio-input" name="amount" type="number" min="100" placeholder="Amount" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Recharge FASTag</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form></div>
+<div class="aio-tabs__pane " data-pane="emi"><form class="aio-form " id="form-emi" data-success="Your EMI / collection payment request is received. A payment receipt will be sent to your mobile after confirmation." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Payment For</span><select class="aio-input aio-select" name="collection" required><option value="">Select</option><option value="Loan EMI (Bank / NBFC)">Loan EMI (Bank / NBFC)</option><option value="Microfinance (MFI) EMI">Microfinance (MFI) EMI</option><option value="Two-Wheeler / Car Loan EMI">Two-Wheeler / Car Loan EMI</option><option value="Consumer Durable EMI">Consumer Durable EMI</option><option value="LIC / Insurance Premium">LIC / Insurance Premium</option><option value="Other Collection">Other Collection</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Lender / Company Name</span><input class="aio-input" name="lender" type="text" placeholder="Name of bank, NBFC or insurer" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Loan / Policy Number</span><input class="aio-input" name="account" type="text" placeholder="As per your loan or policy" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Amount (&#8377;)</span><input class="aio-input" name="amount" type="number" min="1" placeholder="EMI / premium amount" required></label></div>
+                                <div class="col-md-12"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Pay EMI</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form></div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-subs section-space-bottom">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">What We Offer</h6>
+                    </div>
+                    <h3 class="sec-title__title">Every Recharge &amp; Bill <br> Under One Roof</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="prepaid-recharge" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-mobile-alt"></i></span>
+                            <h4 class="aio-sub-card__title">Prepaid Recharge</h4>
+                            <p class="aio-sub-card__text">Top-up talktime, data and unlimited plans for all operators.</p>
+                            <a href="#mobile" class="aio-sub-card__link">Recharge Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="postpaid-bill" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-file-invoice"></i></span>
+                            <h4 class="aio-sub-card__title">Postpaid Bill</h4>
+                            <p class="aio-sub-card__text">Pay your postpaid mobile bill before the due date.</p>
+                            <a href="#mobile" class="aio-sub-card__link">Pay Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="dth-recharge" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-satellite-dish"></i></span>
+                            <h4 class="aio-sub-card__title">DTH Recharge</h4>
+                            <p class="aio-sub-card__text">Tata Play, Airtel DTH, Dish TV, d2h, Sun Direct & more.</p>
+                            <a href="#dth" class="aio-sub-card__link">Recharge Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="electricity-bill" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-bolt"></i></span>
+                            <h4 class="aio-sub-card__title">Electricity Bill</h4>
+                            <p class="aio-sub-card__text">Pay bills of electricity boards across all states.</p>
+                            <a href="#electricity" class="aio-sub-card__link">Pay Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="gas-amp-lpg" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-fire"></i></span>
+                            <h4 class="aio-sub-card__title">Gas &amp; LPG</h4>
+                            <p class="aio-sub-card__text">Piped gas bill payment and LPG cylinder booking.</p>
+                            <a href="#electricity" class="aio-sub-card__link">Pay Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="water-bill" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-tint"></i></span>
+                            <h4 class="aio-sub-card__title">Water Bill</h4>
+                            <p class="aio-sub-card__text">Municipal water bill payments made simple.</p>
+                            <a href="#electricity" class="aio-sub-card__link">Pay Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="broadband-amp-landline" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-wifi"></i></span>
+                            <h4 class="aio-sub-card__title">Broadband &amp; Landline</h4>
+                            <p class="aio-sub-card__text">Pay internet and landline bills instantly.</p>
+                            <a href="#electricity" class="aio-sub-card__link">Pay Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="fastag-recharge" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-car"></i></span>
+                            <h4 class="aio-sub-card__title">FASTag Recharge</h4>
+                            <p class="aio-sub-card__text">Recharge FASTag of any issuer bank for smooth tolls.</p>
+                            <a href="#fastag" class="aio-sub-card__link">Recharge Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="loan-emi-amp-cash-collection" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-cash-register"></i></span>
+                            <h4 class="aio-sub-card__title">Loan EMI &amp; Cash Collection</h4>
+                            <p class="aio-sub-card__text">Pay loan EMIs of banks, NBFCs and microfinance companies in cash.</p>
+                            <a href="#emi" class="aio-sub-card__link">Pay EMI <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="lic-amp-insurance-premium" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-file-invoice-dollar"></i></span>
+                            <h4 class="aio-sub-card__title">LIC &amp; Insurance Premium</h4>
+                            <p class="aio-sub-card__text">Pay LIC and other insurance premiums before the due date.</p>
+                            <a href="#emi" class="aio-sub-card__link">Pay Premium <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="municipal-tax-amp-fees" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-landmark"></i></span>
+                            <h4 class="aio-sub-card__title">Municipal Tax &amp; Fees</h4>
+                            <p class="aio-sub-card__text">Property tax, municipal charges and education fee payments.</p>
+                            <a href="#electricity" class="aio-sub-card__link">Pay Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="ott-subscriptions" style="--c:#0365d3">
+                            <span class="aio-sub-card__icon"><i class="fas fa-film"></i></span>
+                            <h4 class="aio-sub-card__title">OTT Subscriptions</h4>
+                            <p class="aio-sub-card__text">Subscribe to popular streaming and entertainment plans.</p>
+                            <a href="/other-services#ott-subscriptions" class="aio-sub-card__link">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section class="aio-steps section-space aio-steps--light">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">How It Works</h6>
+                    </div>
+                    <h3 class="sec-title__title">Simple, Fast &amp; Secure Process</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">01</span>
+                            <span class="aio-step__icon"><i class="fas fa-hand-pointer"></i></span>
+                            <h4 class="aio-step__title">Choose Service</h4>
+                            <p class="aio-step__text">Select mobile, DTH, bill or FASTag.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">02</span>
+                            <span class="aio-step__icon"><i class="fas fa-keyboard"></i></span>
+                            <h4 class="aio-step__title">Enter Details</h4>
+                            <p class="aio-step__text">Number, operator and amount or plan.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">03</span>
+                            <span class="aio-step__icon"><i class="fas fa-lock"></i></span>
+                            <h4 class="aio-step__title">Pay Securely</h4>
+                            <p class="aio-step__text">UPI, cards, net banking or cash at centre.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">04</span>
+                            <span class="aio-step__icon"><i class="fas fa-check-double"></i></span>
+                            <h4 class="aio-step__title">Instant Confirmation</h4>
+                            <p class="aio-step__text">Get SMS confirmation in seconds.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section class="faq-page section-space-top section-space-bottom2" id="faq">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">FAQ</h6>
+                    </div>
+                    <h3 class="sec-title__title">Common Questions <br> Answered</h3>
+                </div>
+                <div class="faq-page__accordion">
+                    <div class="faq-accordion insuba-accordion" data-grp-name="aio-faq">
+                        <div class="row gutter-y-30">
+<div class="col-lg-6">
+                                <div class="accordion active wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How long does a recharge take?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Most recharges and bill payments are confirmed instantly. In rare cases, operator confirmation can take up to 30 minutes.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>What if my recharge fails?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>If a recharge fails, the full amount is automatically refunded to the original payment source, usually within 3-5 working days.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Can I pay bills of any state?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes. We support electricity, gas and water billers across India through the Bharat Bill Payment System network.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Do you charge extra for recharge?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Mobile and DTH recharges are at MRP. A small convenience fee may apply on some bill payments and is shown before you pay.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Can I recharge someone else's number?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes, you can recharge any mobile number, DTH ID or FASTag - just enter the correct details.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Are the plans shown final?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Plans shown are indicative. Exact benefits and prices are as published by the operator at the time of recharge.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<section class="aio-cta">
+            <div class="container">
+                <div class="aio-cta__inner wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="aio-cta__content">
+                        <h3 class="aio-cta__title">Need help choosing the right service?</h3>
+                        <p class="aio-cta__text">Talk to our experts - we will guide you step by step.</p>
+                    </div>
+                    <div class="aio-cta__btns">
+                        <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="aio-cta__call"><i class="fas fa-phone-alt"></i> [[${@site.phone}]]</a>
+                        <a href="https://wa.me/919876543210" th:href="|https://wa.me/${@site.whatsapp}|" class="aio-cta__wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div th:replace="~{fragments/layout :: newsletter}"></div>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+<th:block th:replace="~{fragments/layout :: overlays}"></th:block>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

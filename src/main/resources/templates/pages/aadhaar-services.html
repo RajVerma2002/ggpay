@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Aadhaar Card Services', 'Aadhaar address update, mobile update, name &amp; DOB correction, PVC card order, e-Aadhaar download and child enrolment assistance.')}"></head>
+<body class="custom-cursor">
+<th:block th:replace="~{fragments/layout :: preloader}"></th:block>
+<div class="page-wrapper">
+    <header th:replace="~{fragments/layout :: header('services')}"></header>
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(/assets/images/aio/page-header-bg.png);"></div>
+            <div class="container">
+                <div class="page-header__content">
+                    <h2 class="page-header__title">Aadhaar Card Services</h2>
+                    <ul class="insuba-breadcrumb list-unstyled">
+                        <li><a href="/">Home</a></li><li><span>Services</span></li><li><span>Aadhaar Services</span></li>
+                    </ul>
+                </div>
+            </div>
+            <img src="/assets/images/aio/page-header-art.png" alt="" class="page-header__image">
+            <img src="/assets/images/shapes/page-header-shape-1-1.png" alt="" class="page-header__shape-one">
+            <div class="page-header__shape-two"></div>
+            <div class="page-header__shape-three"></div>
+            <div class="page-header__shape-four"></div>
+        </section>
+
+        <section class="aio-service section-space">
+            <div class="container">
+                <div class="row gutter-y-40">
+                    <div class="col-xl-4 col-lg-5 order-2 order-lg-1 wow fadeInUp" data-wow-duration="1500ms">
+                        <div th:replace="~{fragments/layout :: sidebar('aadhaar')}"></div>
+                    </div>
+                    <div class="col-xl-8 col-lg-7 order-1 order-lg-2">
+                        <div class="aio-hero-panel wow fadeInUp" data-wow-duration="1500ms" style="--c:#e8590c">
+                            <span class="aio-hero-panel__icon"><i class="fas fa-fingerprint"></i></span>
+                            <div class="aio-hero-panel__content">
+                                <h3 class="aio-hero-panel__title">Every Aadhaar Work, Done Right</h3>
+                                <p class="aio-hero-panel__text">Update your address, mobile or name, order a PVC card, download e-Aadhaar or enrol a child - our trained operators guide you through the official process.</p>
+                                <div class="aio-hero-panel__chips"><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Expert Assistance</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Slot Booking</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Status Tracking</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Online Help</span></div>
+                            </div>
+                        </div>
+                        <div class="aio-action-card wow fadeInUp" data-wow-duration="1500ms" id="aadhaar-card">
+                            <h3 class="aio-action-card__title">Book Your Aadhaar Service</h3>
+                            <p class="aio-action-card__text">Fill this form - we will call you, check your documents and book a slot or complete the online request for you.</p><form class="aio-form " id="aadhaar" data-success="Your Aadhaar service request is booked. Our executive will call you to confirm documents and appointment time." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Select Service</span><select class="aio-input aio-select" name="service" required><option value="">Select</option><option value="Address Update">Address Update</option><option value="Mobile / Email Update">Mobile / Email Update</option><option value="Name / DOB / Gender Correction">Name / DOB / Gender Correction</option><option value="Biometric Update">Biometric Update</option><option value="Download e-Aadhaar">Download e-Aadhaar</option><option value="Order Aadhaar PVC Card">Order Aadhaar PVC Card</option><option value="Child Aadhaar Enrolment">Child Aadhaar Enrolment</option><option value="Aadhaar-PAN Linking">Aadhaar-PAN Linking</option><option value="Aadhaar-Bank (DBT) Seeding">Aadhaar-Bank (DBT) Seeding</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Full Name</span><input class="aio-input" name="name" type="text" placeholder="Your full name" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">City / PIN Code</span><input class="aio-input" name="city" type="text" placeholder="City or 6-digit PIN" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Preferred Date</span><input class="aio-input" name="date" type="date" data-min-today required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Preferred Mode</span><select class="aio-input aio-select" name="mode" required><option value="">Select</option><option value="Visit our Centre">Visit our Centre</option><option value="Online Assistance (Phone / WhatsApp)">Online Assistance (Phone / WhatsApp)</option></select></label></div>
+                                <div class="col-12"><p class="aio-privacy"><i class="fas fa-lock"></i> Never share your full Aadhaar number or OTP over call or WhatsApp. We will ask for documents only at the centre or through the official portal.</p></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Book Service</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-subs section-space-bottom">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">What We Offer</h6>
+                    </div>
+                    <h3 class="sec-title__title">All Aadhaar Services <br> At One Place</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="address-update" style="--c:#e8590c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-map-marked-alt"></i></span>
+                            <h4 class="aio-sub-card__title">Address Update</h4>
+                            <p class="aio-sub-card__text">Change your address online or at an enrolment centre with valid proof.</p>
+                            <a href="#aadhaar" class="aio-sub-card__link" data-aio-pick="aadhaar" data-field="service" data-value="Address Update">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="mobile-email-update" style="--c:#e8590c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-mobile-alt"></i></span>
+                            <h4 class="aio-sub-card__title">Mobile / Email Update</h4>
+                            <p class="aio-sub-card__text">Link or change mobile number and email for OTP services.</p>
+                            <a href="#aadhaar" class="aio-sub-card__link" data-aio-pick="aadhaar" data-field="service" data-value="Mobile / Email Update">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="name-dob-gender-correction" style="--c:#e8590c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-user-edit"></i></span>
+                            <h4 class="aio-sub-card__title">Name / DOB / Gender Correction</h4>
+                            <p class="aio-sub-card__text">Correct spelling mistakes, date of birth or gender details.</p>
+                            <a href="#aadhaar" class="aio-sub-card__link" data-aio-pick="aadhaar" data-field="service" data-value="Name / DOB / Gender Correction">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="biometric-update" style="--c:#e8590c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-fingerprint"></i></span>
+                            <h4 class="aio-sub-card__title">Biometric Update</h4>
+                            <p class="aio-sub-card__text">Mandatory biometric update for children and photo update.</p>
+                            <a href="#aadhaar" class="aio-sub-card__link" data-aio-pick="aadhaar" data-field="service" data-value="Biometric Update">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="download-e-aadhaar" style="--c:#e8590c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-file-download"></i></span>
+                            <h4 class="aio-sub-card__title">Download e-Aadhaar</h4>
+                            <p class="aio-sub-card__text">Get your password-protected e-Aadhaar PDF instantly.</p>
+                            <a href="#aadhaar" class="aio-sub-card__link" data-aio-pick="aadhaar" data-field="service" data-value="Download e-Aadhaar">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="order-aadhaar-pvc-card" style="--c:#e8590c">
+                            <span class="aio-sub-card__icon"><i class="far fa-credit-card"></i></span>
+                            <h4 class="aio-sub-card__title">Order Aadhaar PVC Card</h4>
+                            <p class="aio-sub-card__text">Durable, wallet-size PVC Aadhaar delivered to your home.</p>
+                            <a href="#aadhaar" class="aio-sub-card__link" data-aio-pick="aadhaar" data-field="service" data-value="Order Aadhaar PVC Card">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="child-aadhaar-enrolment" style="--c:#e8590c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-baby"></i></span>
+                            <h4 class="aio-sub-card__title">Child Aadhaar Enrolment</h4>
+                            <p class="aio-sub-card__text">Baal Aadhaar enrolment for children below 5 years.</p>
+                            <a href="#aadhaar" class="aio-sub-card__link" data-aio-pick="aadhaar" data-field="service" data-value="Child Aadhaar Enrolment">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="aadhaar-pan-linking" style="--c:#e8590c">
+                            <span class="aio-sub-card__icon"><i class="fas fa-link"></i></span>
+                            <h4 class="aio-sub-card__title">Aadhaar-PAN Linking</h4>
+                            <p class="aio-sub-card__text">Link Aadhaar with PAN and check linking status.</p>
+                            <a href="#aadhaar" class="aio-sub-card__link" data-aio-pick="aadhaar" data-field="service" data-value="Aadhaar-PAN Linking">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section class="aio-steps section-space aio-steps--light">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">How It Works</h6>
+                    </div>
+                    <h3 class="sec-title__title">Simple, Fast &amp; Secure Process</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">01</span>
+                            <span class="aio-step__icon"><i class="fas fa-calendar-check"></i></span>
+                            <h4 class="aio-step__title">Book Request</h4>
+                            <p class="aio-step__text">Choose the service and submit the form.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">02</span>
+                            <span class="aio-step__icon"><i class="fas fa-file-alt"></i></span>
+                            <h4 class="aio-step__title">Document Check</h4>
+                            <p class="aio-step__text">Our expert verifies your documents.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">03</span>
+                            <span class="aio-step__icon"><i class="fas fa-paper-plane"></i></span>
+                            <h4 class="aio-step__title">Submission</h4>
+                            <p class="aio-step__text">Request is submitted through the official process.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">04</span>
+                            <span class="aio-step__icon"><i class="fas fa-search-location"></i></span>
+                            <h4 class="aio-step__title">Track &amp; Receive</h4>
+                            <p class="aio-step__text">Get URN/SRN and track until it is updated.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-docs-wrap section-space">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Documents Required</h6>
+                    </div>
+                    <h3 class="sec-title__title">Keep These Documents Ready</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-docs">
+                            <h4 class="aio-docs__title"><i class="fas fa-id-badge"></i> Proof of Identity</h4>
+                            <ul class="list-unstyled aio-docs__list">
+                                <li><i class="far fa-check-circle"></i> Passport</li>
+                                <li><i class="far fa-check-circle"></i> PAN Card / e-PAN</li>
+                                <li><i class="far fa-check-circle"></i> Voter ID Card</li>
+                                <li><i class="far fa-check-circle"></i> Driving Licence</li>
+                                <li><i class="far fa-check-circle"></i> Government photo ID card</li>
+                            </ul>
+                        </div>
+                    </div>
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-docs">
+                            <h4 class="aio-docs__title"><i class="fas fa-home"></i> Proof of Address</h4>
+                            <ul class="list-unstyled aio-docs__list">
+                                <li><i class="far fa-check-circle"></i> Passport</li>
+                                <li><i class="far fa-check-circle"></i> Bank passbook / statement</li>
+                                <li><i class="far fa-check-circle"></i> Electricity / water / gas bill (recent)</li>
+                                <li><i class="far fa-check-circle"></i> Ration card</li>
+                                <li><i class="far fa-check-circle"></i> Registered rent agreement</li>
+                            </ul>
+                        </div>
+                    </div>
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-docs">
+                            <h4 class="aio-docs__title"><i class="fas fa-birthday-cake"></i> Proof of Date of Birth</h4>
+                            <ul class="list-unstyled aio-docs__list">
+                                <li><i class="far fa-check-circle"></i> Birth certificate</li>
+                                <li><i class="far fa-check-circle"></i> Class 10 marksheet / certificate</li>
+                                <li><i class="far fa-check-circle"></i> Passport</li>
+                                <li><i class="far fa-check-circle"></i> Pension document</li>
+                                <li><i class="far fa-check-circle"></i> Government issued DOB certificate</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p class="aio-note"><i class="fas fa-info-circle"></i> Only original documents listed by UIDAI are accepted. Mobile number update and biometric update need your physical presence at an enrolment centre.</p>
+            </div>
+        </section>
+<section class="faq-page section-space-top section-space-bottom2" id="faq">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">FAQ</h6>
+                    </div>
+                    <h3 class="sec-title__title">Common Questions <br> Answered</h3>
+                </div>
+                <div class="faq-page__accordion">
+                    <div class="faq-accordion insuba-accordion" data-grp-name="aio-faq">
+                        <div class="row gutter-y-30">
+<div class="col-lg-6">
+                                <div class="accordion active wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Can I update my address online?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes, address update can be done online if your mobile number is linked to Aadhaar. Otherwise, we book an appointment at an enrolment centre for you.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How do I update my mobile number?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Mobile number update requires biometric authentication, so it has to be done at an Aadhaar enrolment / update centre. We help you book the slot.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How long does an Aadhaar update take?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Updates are usually processed by UIDAI within a few days to a few weeks. We share your URN so you can track the status.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>What are the charges?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Official UIDAI fees apply as notified (some updates are free for a limited period). Our assistance charge is shown upfront before you pay.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Is my data safe?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>We never store your Aadhaar number or OTP. Documents are used only for your request and returned or deleted afterwards.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Can you order a PVC card for my family?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes, we can order an Aadhaar PVC card for any family member. It is delivered by post to the address on the Aadhaar.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<section class="aio-cta">
+            <div class="container">
+                <div class="aio-cta__inner wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="aio-cta__content">
+                        <h3 class="aio-cta__title">Need help choosing the right service?</h3>
+                        <p class="aio-cta__text">Talk to our experts - we will guide you step by step.</p>
+                    </div>
+                    <div class="aio-cta__btns">
+                        <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="aio-cta__call"><i class="fas fa-phone-alt"></i> [[${@site.phone}]]</a>
+                        <a href="https://wa.me/919876543210" th:href="|https://wa.me/${@site.whatsapp}|" class="aio-cta__wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div th:replace="~{fragments/layout :: newsletter}"></div>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+<th:block th:replace="~{fragments/layout :: overlays}"></th:block>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

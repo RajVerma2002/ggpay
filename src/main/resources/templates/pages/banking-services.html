@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Banking Services', 'AEPS cash withdrawal, UPI cash withdrawal, micro ATM, domestic money transfer, account opening, loans and credit cards near you.')}"></head>
+<body class="custom-cursor">
+<th:block th:replace="~{fragments/layout :: preloader}"></th:block>
+<div class="page-wrapper">
+    <header th:replace="~{fragments/layout :: header('services')}"></header>
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(/assets/images/aio/page-header-bg.png);"></div>
+            <div class="container">
+                <div class="page-header__content">
+                    <h2 class="page-header__title">Banking Services</h2>
+                    <ul class="insuba-breadcrumb list-unstyled">
+                        <li><a href="/">Home</a></li><li><span>Services</span></li><li><span>Banking Services</span></li>
+                    </ul>
+                </div>
+            </div>
+            <img src="/assets/images/aio/page-header-art.png" alt="" class="page-header__image">
+            <img src="/assets/images/shapes/page-header-shape-1-1.png" alt="" class="page-header__shape-one">
+            <div class="page-header__shape-two"></div>
+            <div class="page-header__shape-three"></div>
+            <div class="page-header__shape-four"></div>
+        </section>
+
+        <section class="aio-service section-space">
+            <div class="container">
+                <div class="row gutter-y-40">
+                    <div class="col-xl-4 col-lg-5 order-2 order-lg-1 wow fadeInUp" data-wow-duration="1500ms">
+                        <div th:replace="~{fragments/layout :: sidebar('banking')}"></div>
+                    </div>
+                    <div class="col-xl-8 col-lg-7 order-1 order-lg-2">
+                        <div class="aio-hero-panel wow fadeInUp" data-wow-duration="1500ms" style="--c:#1098ad">
+                            <span class="aio-hero-panel__icon"><i class="fas fa-university"></i></span>
+                            <div class="aio-hero-panel__content">
+                                <h3 class="aio-hero-panel__title">Banking Services Near You</h3>
+                                <p class="aio-hero-panel__text">Withdraw cash with Aadhaar (AEPS), UPI or debit card, send money to any bank account, open savings accounts and apply for loans or credit cards - right in your neighbourhood.</p>
+                                <div class="aio-hero-panel__chips"><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> AEPS</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> UPI Cash</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Micro ATM</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Money Transfer</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Loans</span></div>
+                            </div>
+                        </div>
+                        <div class="aio-action-card wow fadeInUp" data-wow-duration="1500ms" id="banking-card">
+                            <h3 class="aio-action-card__title">Request a Banking Service</h3>
+                            <p class="aio-action-card__text">Visit our centre or request a callback. Our banking correspondent will assist you with the service you need.</p><form class="aio-form " id="banking" data-success="Your banking request has been received. Our banking executive will contact you shortly." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Service</span><select class="aio-input aio-select" name="service" required><option value="">Select</option><option value="AEPS Cash Withdrawal">AEPS Cash Withdrawal</option><option value="UPI Cash Withdrawal">UPI Cash Withdrawal</option><option value="Micro ATM Withdrawal">Micro ATM Withdrawal</option><option value="Domestic Money Transfer">Domestic Money Transfer</option><option value="Balance Enquiry &amp; Mini Statement">Balance Enquiry &amp; Mini Statement</option><option value="Cash Deposit">Cash Deposit</option><option value="Savings Account Opening">Savings Account Opening</option><option value="Personal / Gold / Business Loan">Personal / Gold / Business Loan</option><option value="Credit Card Application">Credit Card Application</option><option value="Payment Solutions (QR &amp; POS)">Payment Solutions (QR &amp; POS)</option><option value="Aadhaar ATM at Doorstep">Aadhaar ATM at Doorstep</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Full Name</span><input class="aio-input" name="name" type="text" placeholder="Your full name" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Bank Name</span><input class="aio-input" name="bank" type="text" placeholder="e.g. SBI, PNB, HDFC..."></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Amount (optional)</span><input class="aio-input" name="amount" type="number" min="0" placeholder="&#8377; amount"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">City / PIN Code</span><input class="aio-input" name="city" type="text" placeholder="City or 6-digit PIN" required></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Submit Request</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-subs section-space-bottom">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">What We Offer</h6>
+                    </div>
+                    <h3 class="sec-title__title">Everyday Banking, <br> Made Easy</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="aeps-cash-withdrawal" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="fas fa-fingerprint"></i></span>
+                            <h4 class="aio-sub-card__title">AEPS Cash Withdrawal</h4>
+                            <p class="aio-sub-card__text">Withdraw cash from any bank account using Aadhaar and fingerprint - no card, no PIN.</p>
+                            <a href="#banking" class="aio-sub-card__link" data-aio-pick="banking" data-field="service" data-value="AEPS Cash Withdrawal">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="upi-cash-withdrawal" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="fas fa-qrcode"></i></span>
+                            <h4 class="aio-sub-card__title">UPI Cash Withdrawal</h4>
+                            <p class="aio-sub-card__text">Scan a QR with any UPI app and collect cash instantly at the counter.</p>
+                            <a href="#banking" class="aio-sub-card__link" data-aio-pick="banking" data-field="service" data-value="UPI Cash Withdrawal">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="micro-atm-withdrawal" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="far fa-credit-card"></i></span>
+                            <h4 class="aio-sub-card__title">Micro ATM Withdrawal</h4>
+                            <p class="aio-sub-card__text">Withdraw cash with your debit card on our micro ATM device.</p>
+                            <a href="#banking" class="aio-sub-card__link" data-aio-pick="banking" data-field="service" data-value="Micro ATM Withdrawal">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="domestic-money-transfer" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="fas fa-exchange-alt"></i></span>
+                            <h4 class="aio-sub-card__title">Domestic Money Transfer</h4>
+                            <p class="aio-sub-card__text">Send money instantly to any bank account in India via IMPS / NEFT.</p>
+                            <a href="#banking" class="aio-sub-card__link" data-aio-pick="banking" data-field="service" data-value="Domestic Money Transfer">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="balance-enquiry-mini-statement" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="fas fa-receipt"></i></span>
+                            <h4 class="aio-sub-card__title">Balance Enquiry & Mini Statement</h4>
+                            <p class="aio-sub-card__text">Check balance and recent transactions using Aadhaar.</p>
+                            <a href="#banking" class="aio-sub-card__link" data-aio-pick="banking" data-field="service" data-value="Balance Enquiry &amp; Mini Statement">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="cash-deposit" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="fas fa-money-bill-wave"></i></span>
+                            <h4 class="aio-sub-card__title">Cash Deposit</h4>
+                            <p class="aio-sub-card__text">Deposit cash into partner bank accounts near you.</p>
+                            <a href="#banking" class="aio-sub-card__link" data-aio-pick="banking" data-field="service" data-value="Cash Deposit">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="savings-account-opening" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="fas fa-piggy-bank"></i></span>
+                            <h4 class="aio-sub-card__title">Savings Account Opening</h4>
+                            <p class="aio-sub-card__text">Open zero-balance savings accounts with partner banks using e-KYC.</p>
+                            <a href="#banking" class="aio-sub-card__link" data-aio-pick="banking" data-field="service" data-value="Savings Account Opening">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="personal-gold-business-loan" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="fas fa-hand-holding-usd"></i></span>
+                            <h4 class="aio-sub-card__title">Personal / Gold / Business Loan</h4>
+                            <p class="aio-sub-card__text">Compare and apply for loans from banks and NBFCs.</p>
+                            <a href="#emi" class="aio-sub-card__link">Calculate EMI <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="credit-card-application" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="fas fa-credit-card"></i></span>
+                            <h4 class="aio-sub-card__title">Credit Card Application</h4>
+                            <p class="aio-sub-card__text">Apply for credit cards with offers that suit you.</p>
+                            <a href="#banking" class="aio-sub-card__link" data-aio-pick="banking" data-field="service" data-value="Credit Card Application">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="payment-solutions-qr-pos" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="fas fa-cash-register"></i></span>
+                            <h4 class="aio-sub-card__title">Payment Solutions (QR & POS)</h4>
+                            <p class="aio-sub-card__text">QR codes, soundbox and POS machines to accept digital payments at your shop.</p>
+                            <a href="/devices" class="aio-sub-card__link">View Devices <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="aadhaar-atm-at-doorstep" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="fas fa-home"></i></span>
+                            <h4 class="aio-sub-card__title">Aadhaar ATM at Doorstep</h4>
+                            <p class="aio-sub-card__text">Cash withdrawal at home for senior citizens and those unable to visit.</p>
+                            <a href="#banking" class="aio-sub-card__link" data-aio-pick="banking" data-field="service" data-value="Aadhaar ATM at Doorstep">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="loan-credit-card-agent-dsa" style="--c:#1098ad">
+                            <span class="aio-sub-card__icon"><i class="fas fa-user-tie"></i></span>
+                            <h4 class="aio-sub-card__title">Loan & Credit Card Agent (DSA)</h4>
+                            <p class="aio-sub-card__text">Earn by sourcing loan and credit card customers as a [[${@site.brand}]] partner.</p>
+                            <a href="/partner#join" class="aio-sub-card__link">Become an Agent <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-emi section-space" id="emi">
+            <div class="container">
+                <div class="row gutter-y-40 align-items-center">
+                    <div class="col-lg-5">
+                        <div class="sec-title   wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">EMI Calculator</h6>
+                    </div>
+                    <h3 class="sec-title__title">Plan Your Loan <br> Before You Apply</h3>
+                </div>
+                        <p class="aio-emi__text wow fadeInUp" data-wow-duration="1500ms">Use our calculator to estimate the monthly EMI for personal, gold, home or business loans. Our loan experts can then help you compare offers from partner banks and NBFCs.</p>
+                        <div class="wow fadeInUp" data-wow-duration="1500ms"><a href="#banking" class="insuba-btn insuba-btn--base">
+                                <span>Apply for a Loan</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </a></div>
+                    </div>
+                    <div class="col-lg-7 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-emi__card" data-emi>
+                            <div class="aio-emi__row">
+                                <label>Loan Amount <strong>&#8377;<span data-out="amount">5,00,000</span></strong></label>
+                                <input type="range" min="10000" max="5000000" step="10000" value="500000" data-in="amount">
+                            </div>
+                            <div class="aio-emi__row">
+                                <label>Interest Rate (p.a.) <strong><span data-out="rate">11</span>%</strong></label>
+                                <input type="range" min="5" max="30" step="0.25" value="11" data-in="rate">
+                            </div>
+                            <div class="aio-emi__row">
+                                <label>Tenure <strong><span data-out="tenure">36</span> months</strong></label>
+                                <input type="range" min="6" max="240" step="6" value="36" data-in="tenure">
+                            </div>
+                            <div class="aio-emi__result">
+                                <div><span>Monthly EMI</span><strong>&#8377;<b data-out="emi">0</b></strong></div>
+                                <div><span>Total Interest</span><strong>&#8377;<b data-out="interest">0</b></strong></div>
+                                <div><span>Total Payable</span><strong>&#8377;<b data-out="total">0</b></strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<section class="aio-steps section-space aio-steps--light">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">How It Works</h6>
+                    </div>
+                    <h3 class="sec-title__title">Simple, Fast &amp; Secure Process</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">01</span>
+                            <span class="aio-step__icon"><i class="fas fa-store"></i></span>
+                            <h4 class="aio-step__title">Visit / Request</h4>
+                            <p class="aio-step__text">Walk in or request a callback.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">02</span>
+                            <span class="aio-step__icon"><i class="fas fa-fingerprint"></i></span>
+                            <h4 class="aio-step__title">Verify Identity</h4>
+                            <p class="aio-step__text">Aadhaar biometric or debit card.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">03</span>
+                            <span class="aio-step__icon"><i class="fas fa-exchange-alt"></i></span>
+                            <h4 class="aio-step__title">Transact</h4>
+                            <p class="aio-step__text">Withdraw, transfer or apply instantly.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">04</span>
+                            <span class="aio-step__icon"><i class="fas fa-receipt"></i></span>
+                            <h4 class="aio-step__title">Get Receipt</h4>
+                            <p class="aio-step__text">Printed receipt and SMS from your bank.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section class="faq-page section-space-top section-space-bottom2" id="faq">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">FAQ</h6>
+                    </div>
+                    <h3 class="sec-title__title">Common Questions <br> Answered</h3>
+                </div>
+                <div class="faq-page__accordion">
+                    <div class="faq-accordion insuba-accordion" data-grp-name="aio-faq">
+                        <div class="row gutter-y-30">
+<div class="col-lg-6">
+                                <div class="accordion active wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>What is AEPS?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Aadhaar Enabled Payment System lets you withdraw cash, check balance and get a mini statement using your Aadhaar number and fingerprint - no card or PIN needed.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Is there a limit on AEPS withdrawal?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Limits are set by your bank and NPCI guidelines. Our executive will inform you of the applicable limit at the time of transaction.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How fast is money transfer?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>IMPS transfers are usually credited instantly, 24x7. You get an SMS confirmation from the bank.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Can I open a bank account without visiting a branch?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Yes, we help you open savings accounts with partner banks using Aadhaar e-KYC or video KYC.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How do I apply for a loan?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Use the EMI calculator, then submit the form. Our loan expert will compare offers and help with documentation.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Are my transactions safe?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>All transactions are processed through bank-authorised systems and you receive SMS confirmation directly from your bank.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<section class="aio-cta">
+            <div class="container">
+                <div class="aio-cta__inner wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="aio-cta__content">
+                        <h3 class="aio-cta__title">Need help choosing the right service?</h3>
+                        <p class="aio-cta__text">Talk to our experts - we will guide you step by step.</p>
+                    </div>
+                    <div class="aio-cta__btns">
+                        <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="aio-cta__call"><i class="fas fa-phone-alt"></i> [[${@site.phone}]]</a>
+                        <a href="https://wa.me/919876543210" th:href="|https://wa.me/${@site.whatsapp}|" class="aio-cta__wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div th:replace="~{fragments/layout :: newsletter}"></div>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+<th:block th:replace="~{fragments/layout :: overlays}"></th:block>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

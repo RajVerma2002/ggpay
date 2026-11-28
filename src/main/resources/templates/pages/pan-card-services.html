@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('PAN Card Services', 'Apply for a new PAN card, PAN correction, reprint, instant e-PAN, PAN-Aadhaar linking and NRI PAN with expert assistance.')}"></head>
+<body class="custom-cursor">
+<th:block th:replace="~{fragments/layout :: preloader}"></th:block>
+<div class="page-wrapper">
+    <header th:replace="~{fragments/layout :: header('services')}"></header>
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(/assets/images/aio/page-header-bg.png);"></div>
+            <div class="container">
+                <div class="page-header__content">
+                    <h2 class="page-header__title">PAN Card Services</h2>
+                    <ul class="insuba-breadcrumb list-unstyled">
+                        <li><a href="/">Home</a></li><li><span>Services</span></li><li><span>PAN Card Services</span></li>
+                    </ul>
+                </div>
+            </div>
+            <img src="/assets/images/aio/page-header-art.png" alt="" class="page-header__image">
+            <img src="/assets/images/shapes/page-header-shape-1-1.png" alt="" class="page-header__shape-one">
+            <div class="page-header__shape-two"></div>
+            <div class="page-header__shape-three"></div>
+            <div class="page-header__shape-four"></div>
+        </section>
+
+        <section class="aio-service section-space">
+            <div class="container">
+                <div class="row gutter-y-40">
+                    <div class="col-xl-4 col-lg-5 order-2 order-lg-1 wow fadeInUp" data-wow-duration="1500ms">
+                        <div th:replace="~{fragments/layout :: sidebar('pan')}"></div>
+                    </div>
+                    <div class="col-xl-8 col-lg-7 order-1 order-lg-2">
+                        <div class="aio-hero-panel wow fadeInUp" data-wow-duration="1500ms" style="--c:#7048e8">
+                            <span class="aio-hero-panel__icon"><i class="far fa-id-card"></i></span>
+                            <div class="aio-hero-panel__content">
+                                <h3 class="aio-hero-panel__title">New PAN, Corrections &amp; More</h3>
+                                <p class="aio-hero-panel__text">Whether it is your first PAN, a name or DOB correction, a lost card reprint or an instant e-PAN - we handle the complete application for you.</p>
+                                <div class="aio-hero-panel__chips"><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Error-free Forms</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> e-KYC Based</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Home Delivery</span><span class="aio-hero-panel__chip"><i class="fas fa-check"></i> Status Updates</span></div>
+                            </div>
+                        </div>
+                        <div class="aio-action-card wow fadeInUp" data-wow-duration="1500ms" id="pan-card">
+                            <h3 class="aio-action-card__title">Apply for PAN Card</h3>
+                            <p class="aio-action-card__text">Tell us what you need. We prepare your application, verify documents and submit it on the official portal.</p><form class="aio-form " id="pan" data-success="Your PAN application request is received. Our team will call you to collect documents and complete the application." novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Application Type</span><select class="aio-input aio-select" name="service" required><option value="">Select</option><option value="New PAN Card (Indian Citizen)">New PAN Card (Indian Citizen)</option><option value="PAN Correction / Update">PAN Correction / Update</option><option value="Reprint / Duplicate PAN">Reprint / Duplicate PAN</option><option value="Instant e-PAN">Instant e-PAN</option><option value="PAN-Aadhaar Linking">PAN-Aadhaar Linking</option><option value="NRI / Foreign Citizen PAN">NRI / Foreign Citizen PAN</option><option value="PAN for Company / Firm / Trust">PAN for Company / Firm / Trust</option><option value="PAN Application Status">PAN Application Status</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Full Name</span><input class="aio-input" name="name" type="text" placeholder="Your full name" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a valid 10-digit mobile number"></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Email Address</span><input class="aio-input" name="email" type="email" placeholder="you@example.com" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Date of Birth</span><input class="aio-input" name="dob" type="date" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Card Type</span><select class="aio-input aio-select" name="cardtype" required><option value="">Select</option><option value="Physical PAN + e-PAN">Physical PAN + e-PAN</option><option value="e-PAN only">e-PAN only</option></select></label></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base">
+                                <span>Submit Application</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-subs section-space-bottom">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">What We Offer</h6>
+                    </div>
+                    <h3 class="sec-title__title">Complete PAN Card <br> Solutions</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="new-pan-card-indian-citizen" style="--c:#7048e8">
+                            <span class="aio-sub-card__icon"><i class="far fa-id-card"></i></span>
+                            <h4 class="aio-sub-card__title">New PAN Card (Indian Citizen)</h4>
+                            <p class="aio-sub-card__text">Apply for a fresh PAN with Aadhaar e-KYC (Form 49A).</p>
+                            <a href="#pan" class="aio-sub-card__link" data-aio-pick="pan" data-field="service" data-value="New PAN Card (Indian Citizen)">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="pan-correction-update" style="--c:#7048e8">
+                            <span class="aio-sub-card__icon"><i class="fas fa-user-edit"></i></span>
+                            <h4 class="aio-sub-card__title">PAN Correction / Update</h4>
+                            <p class="aio-sub-card__text">Correct name, father's name, DOB, photo or signature.</p>
+                            <a href="#pan" class="aio-sub-card__link" data-aio-pick="pan" data-field="service" data-value="PAN Correction / Update">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="reprint-duplicate-pan" style="--c:#7048e8">
+                            <span class="aio-sub-card__icon"><i class="fas fa-print"></i></span>
+                            <h4 class="aio-sub-card__title">Reprint / Duplicate PAN</h4>
+                            <p class="aio-sub-card__text">Lost or damaged card? Get a reprint with the same PAN.</p>
+                            <a href="#pan" class="aio-sub-card__link" data-aio-pick="pan" data-field="service" data-value="Reprint / Duplicate PAN">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="instant-e-pan" style="--c:#7048e8">
+                            <span class="aio-sub-card__icon"><i class="fas fa-bolt"></i></span>
+                            <h4 class="aio-sub-card__title">Instant e-PAN</h4>
+                            <p class="aio-sub-card__text">Free instant e-PAN using your Aadhaar for eligible applicants.</p>
+                            <a href="#pan" class="aio-sub-card__link" data-aio-pick="pan" data-field="service" data-value="Instant e-PAN">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-sub-card" id="pan-aadhaar-linking" style="--c:#7048e8">
+                            <span class="aio-sub-card__icon"><i class="fas fa-link"></i></span>
+                            <h4 class="aio-sub-card__title">PAN-Aadhaar Linking</h4>
+                            <p class="aio-sub-card__text">Link PAN with Aadhaar and check your linking status.</p>
+                            <a href="#pan" class="aio-sub-card__link" data-aio-pick="pan" data-field="service" data-value="PAN-Aadhaar Linking">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-sub-card" id="nri-foreign-citizen-pan" style="--c:#7048e8">
+                            <span class="aio-sub-card__icon"><i class="fas fa-globe-asia"></i></span>
+                            <h4 class="aio-sub-card__title">NRI / Foreign Citizen PAN</h4>
+                            <p class="aio-sub-card__text">PAN for NRIs, OCI and foreign citizens (Form 49AA).</p>
+                            <a href="#pan" class="aio-sub-card__link" data-aio-pick="pan" data-field="service" data-value="NRI / Foreign Citizen PAN">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-sub-card" id="pan-for-company-firm-trust" style="--c:#7048e8">
+                            <span class="aio-sub-card__icon"><i class="fas fa-building"></i></span>
+                            <h4 class="aio-sub-card__title">PAN for Company / Firm / Trust</h4>
+                            <p class="aio-sub-card__text">PAN for businesses, partnership firms, trusts and societies.</p>
+                            <a href="#pan" class="aio-sub-card__link" data-aio-pick="pan" data-field="service" data-value="PAN for Company / Firm / Trust">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+<div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-sub-card" id="pan-application-status" style="--c:#7048e8">
+                            <span class="aio-sub-card__icon"><i class="fas fa-search"></i></span>
+                            <h4 class="aio-sub-card__title">PAN Application Status</h4>
+                            <p class="aio-sub-card__text">Track your PAN application with acknowledgement number.</p>
+                            <a href="#pan" class="aio-sub-card__link" data-aio-pick="pan" data-field="service" data-value="PAN Application Status">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section class="aio-steps section-space aio-steps--light">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">How It Works</h6>
+                    </div>
+                    <h3 class="sec-title__title">Simple, Fast &amp; Secure Process</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">01</span>
+                            <span class="aio-step__icon"><i class="fas fa-edit"></i></span>
+                            <h4 class="aio-step__title">Share Details</h4>
+                            <p class="aio-step__text">Submit the form with basic details.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">02</span>
+                            <span class="aio-step__icon"><i class="fas fa-file-signature"></i></span>
+                            <h4 class="aio-step__title">Verify Documents</h4>
+                            <p class="aio-step__text">We check ID, address and DOB proofs.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">03</span>
+                            <span class="aio-step__icon"><i class="fas fa-fingerprint"></i></span>
+                            <h4 class="aio-step__title">e-KYC &amp; Submit</h4>
+                            <p class="aio-step__text">Aadhaar OTP e-KYC and online submission.</p>
+                        </div>
+                    </div>
+<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">
+                        <div class="aio-step">
+                            <span class="aio-step__num">04</span>
+                            <span class="aio-step__icon"><i class="fas fa-envelope-open-text"></i></span>
+                            <h4 class="aio-step__title">Receive PAN</h4>
+                            <p class="aio-step__text">e-PAN by email, physical card by post.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aio-docs-wrap section-space">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">Documents Required</h6>
+                    </div>
+                    <h3 class="sec-title__title">Keep These Documents Ready</h3>
+                </div>
+                <div class="row gutter-y-30">
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-docs">
+                            <h4 class="aio-docs__title"><i class="fas fa-id-badge"></i> Proof of Identity</h4>
+                            <ul class="list-unstyled aio-docs__list">
+                                <li><i class="far fa-check-circle"></i> Aadhaar Card</li>
+                                <li><i class="far fa-check-circle"></i> Voter ID</li>
+                                <li><i class="far fa-check-circle"></i> Passport</li>
+                                <li><i class="far fa-check-circle"></i> Driving Licence</li>
+                            </ul>
+                        </div>
+                    </div>
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-docs">
+                            <h4 class="aio-docs__title"><i class="fas fa-home"></i> Proof of Address</h4>
+                            <ul class="list-unstyled aio-docs__list">
+                                <li><i class="far fa-check-circle"></i> Aadhaar Card</li>
+                                <li><i class="far fa-check-circle"></i> Bank statement / passbook</li>
+                                <li><i class="far fa-check-circle"></i> Utility bill (recent)</li>
+                                <li><i class="far fa-check-circle"></i> Passport</li>
+                            </ul>
+                        </div>
+                    </div>
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms">
+                        <div class="aio-docs">
+                            <h4 class="aio-docs__title"><i class="fas fa-paperclip"></i> Other Requirements</h4>
+                            <ul class="list-unstyled aio-docs__list">
+                                <li><i class="far fa-check-circle"></i> Proof of date of birth</li>
+                                <li><i class="far fa-check-circle"></i> Passport size photograph</li>
+                                <li><i class="far fa-check-circle"></i> Signature</li>
+                                <li><i class="far fa-check-circle"></i> Old PAN copy (for corrections)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p class="aio-note"><i class="fas fa-info-circle"></i> Document list is indicative. The final list depends on the latest rules of the issuing authority.</p>
+            </div>
+        </section>
+<section class="faq-page section-space-top section-space-bottom2" id="faq">
+            <div class="container">
+                <div class="sec-title sec-title--center  wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <div class="sec-title__box">
+                            <div class="sec-title__box__inner"></div>
+                        </div>
+                        <h6 class="sec-title__tagline">FAQ</h6>
+                    </div>
+                    <h3 class="sec-title__title">Common Questions <br> Answered</h3>
+                </div>
+                <div class="faq-page__accordion">
+                    <div class="faq-accordion insuba-accordion" data-grp-name="aio-faq">
+                        <div class="row gutter-y-30">
+<div class="col-lg-6">
+                                <div class="accordion active wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How long does it take to get a PAN card?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>An e-PAN is usually emailed within a few days after successful submission. The physical card is delivered by post typically within 15-20 days.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Can I have two PAN cards?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>No. Holding more than one PAN is not allowed and can attract a penalty. If you have two, we help you surrender the extra PAN.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Is instant e-PAN free?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Instant e-PAN through the Income Tax portal is free for eligible individuals with a valid Aadhaar linked to a mobile number.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>How do I correct my name on PAN?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Apply for "Changes or Correction in PAN data" with a valid proof showing the correct name. We prepare and submit the request for you.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>Why is PAN-Aadhaar linking important?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>An unlinked PAN can become inoperative, which may affect tax filing, refunds and banking transactions.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+<div class="col-lg-6">
+                                <div class="accordion  wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
+                                    <div class="accordion-title">
+                                        <span class="accordion-title__icon"><i class="icon-arrow-up-right"></i></span>
+                                        <h4>What are the charges?</h4>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <div class="inner"><p>Official government / agency fee applies as notified, plus our transparent assistance charge shown before payment.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<section class="aio-cta">
+            <div class="container">
+                <div class="aio-cta__inner wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="aio-cta__content">
+                        <h3 class="aio-cta__title">Need help choosing the right service?</h3>
+                        <p class="aio-cta__text">Talk to our experts - we will guide you step by step.</p>
+                    </div>
+                    <div class="aio-cta__btns">
+                        <a href="tel:+919876543210" th:href="|tel:${@site.phoneHref}|" class="aio-cta__call"><i class="fas fa-phone-alt"></i> [[${@site.phone}]]</a>
+                        <a href="https://wa.me/919876543210" th:href="|https://wa.me/${@site.whatsapp}|" class="aio-cta__wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div th:replace="~{fragments/layout :: newsletter}"></div>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+<th:block th:replace="~{fragments/layout :: overlays}"></th:block>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
