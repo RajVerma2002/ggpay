@@ -119,8 +119,11 @@ class LoginCodeTests {
     }
 
     private String lastCode() throws Exception {
-        Matcher m = Pattern.compile("login code is: ([0-9]{6})").matcher(json.readTree(MAILS.get(MAILS.size() - 1)).path("textContent").asText());
+        var mail = json.readTree(MAILS.get(MAILS.size() - 1));
+        Matcher m = Pattern.compile("login code is: ([0-9]{6})").matcher(mail.path("textContent").asText());
         assertThat(m.find()).isTrue();
+        assertThat(mail.path("textContent").asText()).contains("Call or WhatsApp +91 91630 04481");
+        assertThat(mail.path("htmlContent").asText()).contains("Call or WhatsApp +91 91630 04481");
         return m.group(1);
     }
 

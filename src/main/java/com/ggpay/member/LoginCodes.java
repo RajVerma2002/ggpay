@@ -56,14 +56,17 @@ public class LoginCodes {
     private final BrevoMailer mailer;
     private final MemberRepository members;
     private final String brand;
+    private final String phone;
     private final SecureRandom random = new SecureRandom();
 
     public LoginCodes(MailSettings mail, BrevoMailer mailer, MemberRepository members,
-                      @Value("${ggpay.site.brand:GGPAY}") String brand) {
+                      @Value("${ggpay.site.brand:GGPAY}") String brand,
+                      @Value("${ggpay.site.phone}") String phone) {
         this.mail = mail;
         this.mailer = mailer;
         this.members = members;
         this.brand = brand;
+        this.phone = phone;
     }
 
     public boolean isEnabled() {
@@ -150,14 +153,17 @@ public class LoginCodes {
                     <p style="font-size:15px;color:#4c5b73;margin:0">Never share this code. %s staff will never ask for it.
                     If you did not try to log in, change your password and tell the person who manages your account.</p>
                   </div>
-                </div>""".formatted(brand, safeName, code, when, brand),
+                  <div style="background:#f4f7fb;border-top:1px solid #e1e7ef;padding:14px 24px;font-size:14px;color:#4c5b73">Need help? Call or WhatsApp %s</div>
+                </div>""".formatted(brand, safeName, code, when, brand, HtmlUtils.htmlEscape(phone)),
                 """
                 Hello %s,
 
                 Your %s login code is: %s
 
                 It works for 10 minutes. Login started on %s IST.
-                Never share this code. If you did not try to log in, change your password.""".formatted(name, brand, code, when));
+                Never share this code. If you did not try to log in, change your password.
+
+                Need help? Call or WhatsApp %s""".formatted(name, brand, code, when, phone));
         Instant now = Instant.now();
         return new Pending(username, email, salt, hash(salt, code), now.plus(VALID_FOR), now, attempts, sends);
     }
