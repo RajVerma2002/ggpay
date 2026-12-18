@@ -20,7 +20,9 @@ import com.ggpay.request.ServiceRequestRepository;
 
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:test;DB_CLOSE_DELAY=-1",
-        "ggpay.admin.password=test-password"})
+        "ggpay.admin.password=test-password",
+        "ggpay.mail.brevo-api-key=", // no real emails, even with a key in config/
+        "ggpay.eko.access-key="})
 @AutoConfigureMockMvc
 class GgpayApplicationTests {
 
@@ -36,6 +38,15 @@ class GgpayApplicationTests {
                 "kyc-services", "other-services", "food-order"}) {
             mvc.perform(get("/" + page)).andExpect(status().isOk());
         }
+    }
+
+    @Test
+    void withoutEkoKeysTheSimpleBillFormIsUsed() throws Exception {
+        mvc.perform(get("/mobile-recharge"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("form-electricity")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("bbps-form"))));
+        mvc.perform(get("/api/bbps/categories")).andExpect(status().isBadRequest());
+        mvc.perform(get("/admin/bbps").with(user("admin").roles("ADMIN"))).andExpect(status().isOk());
     }
 
     @Test

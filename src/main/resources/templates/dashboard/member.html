@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{dashboard/layout :: page(${member.shopName}, ${member.role.name()}, ~{::main})}">
+<body>
+<main class="stack" th:with="base=|/dashboard/network/${member.id}|">
+    <nav class="crumbs" aria-label="You are here">
+        <a th:href="|/dashboard/network?role=${me.role.child()}|" th:text="${me.role.child().plural}">Master Distributors</a>
+        <a th:each="a : ${above}" th:href="@{/dashboard/network/{id}(id=${a.id})}" th:text="${a.shopName}">Parent</a>
+        <span aria-current="page" th:text="${member.shopName}">Shop</span>
+    </nav>
+
+    <div class="note note--info" th:if="${newPassword}">
+        <b>Login details. The password is shown only now, so please copy it.</b>
+        <div class="secret">
+            <div><span class="small">Login (mobile)</span><code th:text="${member.username}">9</code></div>
+            <div><span class="small">Temporary password</span><code th:text="${newPassword}">X</code></div>
+            <button type="button" class="btn btn--plain btn--small" th:data-copy="|Login: ${member.username}  Password: ${newPassword}|">Copy both</button>
+        </div>
+    </div>
+    <div class="note note--warn" th:if="${member.district == null}">The district is not set yet. <a th:if="${me.role.name() == 'ADMIN' and member.role.name() == 'MASTER_DISTRIBUTOR'}" th:href="|${base}/edit|">Set the district now</a></div>
+
+    <div class="head">
+        <div>
+            <h1 th:text="${member.shopName}">Shop</h1>
+            <p th:text="|${member.role.label}, ${member.code}|">Role, code</p>
+            <div class="facts-line">
+                <span th:replace="~{dashboard/parts :: status(${member.active ? 'ACTIVE' : 'BLOCKED'})}"></span>
+                <span th:if="${member.district != null}"><b th:text="${member.district.code}">GJ001</b> <th:block th:text="|${member.district.name}, ${member.district.state}|">Surat</th:block></span>
+                <span th:text="${member.ownerName}">Owner</span>
+                <a th:href="|tel:${member.username}|" th:text="${member.username}">mobile</a>
+            </div>
+        </div>
+        <div class="actions">
+            <a class="btn btn--plain" th:if="${canManage}" th:href="|${base}/edit|">Edit details</a>
+            <a class="btn" th:if="${mine and tab != 'wallet'}" th:href="|${base}?tab=wallet|">Send balance</a>
+        </div>
+    </div>
+
+    <div class="tiles">
+        <section class="card tile tile--main">
+            <div class="tile__label">Wallet balance</div>
+            <div class="tile__value" th:text="${@money.inr(member.balance)}">0</div>
+            <div class="tile__note" th:text="${member.lowOnBalance} ? 'Low balance' : 'Ready to use'">note</div>
+        </section>
+        <section class="card tile">
+            <div class="tile__label">Bills paid today</div>
+            <div class="tile__value" th:text="${@money.inr(today.amount)}">0</div>
+            <div class="tile__note" th:text="|${today.payments} ${today.payments == 1 ? 'bill' : 'bills'}|">0</div>
+        </section>
+        <section class="card tile">
+            <div class="tile__label">Bills paid this month</div>
+            <div class="tile__value" th:text="${@money.inr(month.amount)}">0</div>
+            <div class="tile__note" th:text="|${month.payments} ${month.payments == 1 ? 'bill' : 'bills'}|">0</div>
+        </section>
+        <section class="card tile" th:if="${below == null}">
+            <div class="tile__label">Bills paid in total</div>
+            <div class="tile__value" th:text="${@money.inr(total.amount)}">0</div>
+            <div class="tile__note" th:text="|${total.payments} ${total.payments == 1 ? 'bill' : 'bills'} since ${#temporals.format(member.createdAt, 'dd MMM yyyy')}|">0</div>
+        </section>
+        <section class="card tile" th:if="${below != null and below.name() == 'DISTRIBUTOR'}">
+            <div class="tile__label">Distributors</div>
+            <div class="tile__value" th:text="${counts.distributors}">0</div>
+            <div class="tile__note" th:text="|With ${counts.retailers} ${counts.retailers == 1 ? 'retailer' : 'retailers'}|">0</div>
+        </section>
+        <section class="card tile" th:if="${below != null and below.name() == 'RETAILER'}">
+            <div class="tile__label">Retailers</div>
+            <div class="tile__value" th:text="${counts.retailers}">0</div>
+            <div class="tile__note">Created by this distributor</div>
+        </section>
+    </div>
+
+    <nav class="tabbar" aria-label="Sections">
+        <a th:if="${below != null}" th:href="${base}" th:classappend="${tab == 'members'} ? 'is-active'" th:text="${below.plural}">Distributors</a>
+        <a th:href="|${base}?tab=payments|" th:classappend="${tab == 'payments'} ? 'is-active'">Payments</a>
+        <a th:href="|${base}?tab=wallet|" th:classappend="${tab == 'wallet'} ? 'is-active'">Wallet</a>
+        <a th:href="|${base}?tab=profile|" th:classappend="${tab == 'profile'} ? 'is-active'">Profile and access</a>
+    </nav>
+
+    <!-- The level below -->
+    <div th:if="${tab == 'members'}">
+        <form class="filters" method="get" th:action="${base}">
+            <label class="aio-field filters__text"><span class="aio-field__label" th:text="|Search the ${#strings.toLowerCase(below.plural)} of ${member.shopName}|">Search</span>
+                <input class="aio-input" type="search" name="q" th:value="${q}" placeholder="Name, mobile, ID, town or PIN code"></label>
+            <button class="btn">Show</button>
+        </form>
+        <section class="card">
+            <div class="empty" th:if="${members.empty}"><b th:text="${q != '' ? 'No match' : 'No ' + #strings.toLowerCase(below.plural) + ' yet'}">None</b><span th:text="${q != '' ? 'Try another name, mobile number, ID or town.' : member.shopName + ' adds them after logging in.'}"></span></div>
+            <th:block th:unless="${members.empty}"><div th:replace="~{dashboard/parts :: members(${members}, ${stats}, ${below}, ${false})}"></div></th:block>
+        </section>
+        <nav th:replace="~{dashboard/parts :: pager(${members}, @{${base}(q=${q})})}"></nav>
+    </div>
+
+    <!-- Who paid what to whom -->
+    <div th:if="${tab == 'payments'}">
+        <form th:replace="~{dashboard/parts :: filters(${base}, 'tab', 'payments')}"></form>
+        <p class="sum" th:unless="${payments.empty}"><b th:text="${@money.inr(paid.amount)}">0</b> <th:block th:text="|paid in ${paid.payments} ${paid.payments == 1 ? 'bill' : 'bills'}|">paid</th:block><a th:if="${filter.used}" th:href="|${base}?tab=payments|">Clear filters</a></p>
+        <section class="card">
+            <div class="empty" th:if="${payments.empty}"><b>No payments found</b><span th:text="${filter.used} ? 'Try other dates, another status or search.' : 'Bills paid for customers show here.'"></span></div>
+            <th:block th:unless="${payments.empty}"><div th:replace="~{dashboard/parts :: payments(${payments}, ${below != null})}"></div></th:block>
+        </section>
+        <nav th:replace="~{dashboard/parts :: pager(${payments}, @{${base}(tab='payments', status=${filter.status}, from=${filter.from}, to=${filter.to}, q=${filter.q})})}"></nav>
+
+        <section class="card" style="margin-top: 24px" th:unless="${#lists.isEmpty(billers)}">
+            <div class="card__head"><h2>Where the money went this month</h2></div>
+            <div class="card__body">
+                <ul class="bars">
+                    <li th:each="b : ${billers}">
+                        <span th:text="${b.biller}">Biller</span>
+                        <span class="bars__track" aria-hidden="true"><span class="bars__bar" th:style="|width:${b.amount.doubleValue() * 100 / billers[0].amount.doubleValue()}%|"></span></span>
+                        <span class="right num"><b th:text="${@money.inr(b.amount)}">0</b><span class="small muted" th:text="|${b.payments} ${b.payments == 1 ? 'bill' : 'bills'}|">0</span></span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Wallet -->
+    <div class="stack" th:if="${tab == 'wallet'}">
+        <section class="card" th:if="${mine}">
+            <div class="card__head"><h2>Send balance</h2><span class="muted" th:if="${me.role.name() != 'ADMIN'}" th:text="|You have ${@money.inr(me.balance)}|"></span></div>
+            <form class="card__body fields" method="post" th:action="|${base}/transfer|">
+                <input type="hidden" name="reference" th:value="${transferReference}">
+                <label class="aio-field"><span class="aio-field__label">Amount (₹)</span>
+                    <input class="aio-input" name="amount" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" required></label>
+                <label class="aio-field"><span class="aio-field__label">Note (optional)</span>
+                    <input class="aio-input" name="note" maxlength="80" placeholder="For example: cash received"></label>
+                <div class="wide actions">
+                    <button class="btn" name="takeBack" value="false" th:data-ask="|Send {amount} to ${member.shopName} (${member.code})?|">Send balance</button>
+                    <button class="btn btn--plain" name="takeBack" value="true" th:data-ask="|Take {amount} back from ${member.shopName} (${member.code})? They will see this in their wallet.|">Take back</button>
+                </div>
+            </form>
+        </section>
+        <section class="card">
+            <div class="card__head"><h2>Wallet statement</h2></div>
+            <div class="empty" th:if="${entries.empty}"><b>No entries yet</b>Balance received and bills paid show here.</div>
+            <th:block th:unless="${entries.empty}"><div th:replace="~{dashboard/parts :: statement(${entries})}"></div></th:block>
+        </section>
+        <nav th:replace="~{dashboard/parts :: pager(${entries}, @{${base}(tab='wallet')})}"></nav>
+    </div>
+
+    <!-- Profile and access -->
+    <div class="split" th:if="${tab == 'profile'}">
+        <section class="card">
+            <div class="card__head"><h2>All details</h2><a th:if="${canManage}" th:href="|${base}/edit|">Edit</a></div>
+            <div class="card__body">
+                <dl class="facts">
+                    <dt>Member ID</dt><dd th:text="${member.code}">RT</dd>
+                    <dt>Shop</dt><dd th:text="${member.shopName}">Shop</dd>
+                    <dt>Owner</dt><dd th:text="${member.ownerName}">Name</dd>
+                    <dt>Mobile (login)</dt><dd><a th:href="|tel:${member.username}|" th:text="${member.username}">mobile</a></dd>
+                    <dt>Email</dt><dd th:text="${member.email ?: 'Not given'}">email</dd>
+                    <dt>District</dt><dd th:text="${member.district == null ? 'Not set' : member.district.name + ' (' + member.district.code + ')'}">Surat</dd>
+                    <dt>State</dt><dd th:text="${member.state}">State</dd>
+                    <dt>Town or area</dt><dd th:text="${member.city}">Town</dd>
+                    <dt>PIN code</dt><dd th:text="${member.pincode ?: 'Not given'}">395009</dd>
+                    <dt>Shop address</dt><dd th:text="${member.address ?: 'Not given'}">Address</dd>
+                    <th:block th:each="a : ${above}"><dt th:text="${a.role.label}">Distributor</dt><dd><a th:href="@{/dashboard/network/{id}(id=${a.id})}" th:text="|${a.shopName} (${a.code})|">Parent</a></dd></th:block>
+                    <dt>Joined</dt><dd th:text="${#temporals.format(member.createdAt, 'dd MMM yyyy')}">date</dd>
+                </dl>
+            </div>
+        </section>
+        <div class="stack">
+            <section class="card" th:if="${canManage}">
+                <div class="card__head"><h2>Access</h2></div>
+                <div class="card__body actions">
+                    <form method="post" th:action="|${base}/password|">
+                        <button class="btn btn--plain" th:data-ask="|Set a new temporary password for ${member.shopName}? The old password stops working.|">New password</button>
+                    </form>
+                    <form method="post" th:action="|${base}/active|">
+                        <input type="hidden" name="active" th:value="${!member.active}">
+                        <button th:if="${member.active}" class="btn btn--danger" th:data-ask="|Block ${member.shopName}? They are logged out and cannot use their balance until you unblock them.|">Block</button>
+                        <button th:unless="${member.active}" class="btn">Unblock</button>
+                    </form>
+                </div>
+            </section>
+            <section class="card" th:if="${me.role.name() == 'ADMIN' and member.role.name() == 'RETAILER'}">
+                <div class="card__head"><h2>Eko user code</h2></div>
+                <form class="card__body stack" method="post" th:action="|${base}/eko-code|">
+                    <p class="muted">Eko gives every retailer an own code. Without it this retailer cannot pay real bills.</p>
+                    <input class="aio-input" name="ekoUserCode" th:value="${member.ekoUserCode}" maxlength="20" aria-label="Eko user code">
+                    <button class="btn btn--plain">Save code</button>
+                </form>
+            </section>
+            <section class="card" th:unless="${canManage}">
+                <div class="card__body muted" th:text="|${member.parent.shopName} manages this partner.|">Parent manages</div>
+            </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

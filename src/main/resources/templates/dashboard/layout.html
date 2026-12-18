@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Frame of every dashboard page. A page uses it with:
+     <html th:replace="~{dashboard/layout :: page('Title', 'menu key', ~{::main})}"> -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, active, content)">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title th:text="|${title} - ${@site.brand}|">Dashboard</title>
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+    <link rel="icon" type="image/png" href="/assets/images/aio/favicon-32x32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Roboto:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/vendors/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/dashboard.css" />
+    <script>try { if (localStorage.getItem('ggpay-menu') === 'small') document.documentElement.classList.add('menu-small'); } catch (e) { /* private mode */ }</script>
+</head>
+<body th:with="role=${me.role.name()}">
+
+<aside class="menu" id="menu" aria-label="Main menu">
+    <a class="menu__logo" href="/dashboard">
+        <img class="menu__logo-full" th:src="${@site.logoLight}" th:alt="${@site.brand}">
+        <img class="menu__logo-small" src="/assets/images/aio/android-chrome-192x192.png" width="36" height="36" th:alt="${@site.brand}">
+    </a>
+    <nav class="menu__list">
+        <a th:replace="~{dashboard/parts :: item('/dashboard', 'fa-th-large', 'Dashboard', 'home')}"></a>
+
+        <th:block th:if="${role == 'RETAILER'}">
+            <div class="menu__group">Services</div>
+            <a th:replace="~{dashboard/parts :: item('/dashboard/bills', 'fa-file-invoice', 'Pay a bill', 'bills')}"></a>
+        </th:block>
+
+        <th:block th:if="${role != 'RETAILER'}">
+            <div class="menu__group" th:text="${role == 'ADMIN'} ? 'Partners' : 'My network'">Partners</div>
+            <th:block th:if="${role == 'ADMIN'}"><a th:replace="~{dashboard/parts :: item('/dashboard/network?role=MASTER_DISTRIBUTOR', 'fa-user-tie', 'Master Distributors', 'MASTER_DISTRIBUTOR')}"></a></th:block>
+            <th:block th:if="${role != 'DISTRIBUTOR'}"><a th:replace="~{dashboard/parts :: item('/dashboard/network?role=DISTRIBUTOR', 'fa-sitemap', 'Distributors', 'DISTRIBUTOR')}"></a></th:block>
+            <a th:replace="~{dashboard/parts :: item('/dashboard/network?role=RETAILER', 'fa-store', 'Retailers', 'RETAILER')}"></a>
+        </th:block>
+
+        <div class="menu__group">Money</div>
+        <a th:replace="~{dashboard/parts :: item('/dashboard/payments', 'fa-exchange-alt', 'Transactions', 'payments')}"></a>
+        <a th:replace="~{dashboard/parts :: item('/dashboard/wallet', 'fa-wallet', 'Wallet', 'wallet')}"></a>
+
+        <th:block th:if="${role == 'ADMIN'}">
+            <div class="menu__group">Website</div>
+            <a th:replace="~{dashboard/parts :: item('/admin/bbps', 'fa-clipboard-list', 'Bill requests', 'bill-requests')}"></a>
+            <a th:replace="~{dashboard/parts :: item('/admin', 'fa-inbox', 'Service requests', 'service-requests')}"></a>
+        </th:block>
+
+        <div class="menu__group">Account</div>
+        <a th:replace="~{dashboard/parts :: item('/dashboard/profile', 'fa-user-cog', 'Profile', 'profile')}"></a>
+    </nav>
+    <form class="menu__foot" th:action="@{/logout}" method="post">
+        <button class="menu__item" title="Log out"><i class="fas fa-sign-out-alt"></i><span>Log out</span></button>
+    </form>
+</aside>
+<button class="menu__shade" id="menu-shade" type="button" aria-label="Close menu" tabindex="-1"></button>
+
+<div class="page">
+    <header class="top">
+        <button class="top__toggle" id="menu-toggle" type="button" aria-label="Open or close the menu" aria-controls="menu" aria-expanded="true"><i class="fas fa-bars"></i></button>
+        <form class="top__search" method="get" role="search" th:action="${role == 'RETAILER' ? '/dashboard/payments' : '/dashboard/network'}">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input class="aio-input" type="search" name="q" aria-label="Search" required
+                   th:placeholder="${role == 'RETAILER' ? 'Search a customer, mobile, biller or account' : 'Search a retailer or partner: name, mobile, ID, town, district code'}">
+        </form>
+        <div class="top__right">
+            <a class="top__balance" href="/dashboard/wallet" th:if="${role != 'ADMIN'}"><span class="small muted">Balance</span> <b class="num" id="balance" th:text="${@money.inr(me.balance)}">0</b></a>
+            <a class="top__me" href="/dashboard/profile" title="Profile">
+                <span class="top__avatar" th:text="${#strings.substring(me.ownerName, 0, 1)}">A</span>
+                <div><b th:text="${me.ownerName}">Name</b><span class="small muted" th:text="${me.role.label}">Role</span></div>
+            </a>
+        </div>
+    </header>
+    <div class="content">
+        <div class="note note--good" role="status" th:if="${notice}" th:text="${notice}"></div>
+        <div class="note note--bad" role="alert" th:if="${problem}" th:text="${problem}"></div>
+        <main th:replace="${content}"></main>
+    </div>
+</div>
+
+<dialog id="ask" aria-labelledby="ask-title">
+    <h2 id="ask-title">Please confirm</h2>
+    <p id="ask-text"></p>
+    <div class="actions">
+        <button type="button" class="btn btn--plain" id="ask-no">Go back</button>
+        <button type="button" class="btn" id="ask-yes">Confirm</button>
+    </div>
+</dialog>
+<script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

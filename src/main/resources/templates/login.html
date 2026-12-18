@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="|Partner login - ${@site.brand}|">Partner login</title>
+    <link rel="icon" type="image/png" href="/assets/images/aio/favicon-32x32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Roboto:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/dashboard.css" />
+</head>
+<body>
+<div class="login">
+    <div class="login__side">
+        <a href="/"><img th:src="${@site.logoLight}" th:alt="${@site.brand}"></a>
+        <div>
+            <h1>One login for the whole partner network</h1>
+            <ul class="login__levels">
+                <li><b>Master Distributor</b>Builds the distributor network and sends them balance</li>
+                <li><b>Distributor</b>Sets up retailers and keeps their wallets funded</li>
+                <li><b>Retailer</b>Serves customers and pays their bills at the shop</li>
+            </ul>
+        </div>
+        <div class="small" th:text="|Support: ${@site.phone}|">Support</div>
+    </div>
+    <main class="login__main">
+        <form class="login__form" th:action="@{/login}" method="post">
+            <a href="/"><img class="login__logo" th:src="${@site.logoDark}" th:alt="${@site.brand}"></a>
+            <h2>Partner login</h2>
+            <p class="muted" th:text="${withCode} ? 'Use your mobile number or member ID. Then enter the code we email you.' : 'Use your mobile number or member ID.'">Use your mobile number or member ID.</p>
+            <div class="stack">
+                <div class="note note--bad" role="alert" th:if="${param.error}">Login failed. Please check your details. After 5 wrong passwords the login is locked for 15 minutes.</div>
+                <div class="note note--bad" role="alert" th:if="${problem}" th:text="${problem}"></div>
+                <div class="note note--good" role="status" th:if="${param.logout}">You are logged out.</div>
+                <label class="aio-field"><span class="aio-field__label">Mobile number or member ID</span>
+                    <input class="aio-input" name="username" autocomplete="username" autocapitalize="none" required autofocus></label>
+                <label class="aio-field"><span class="aio-field__label">Password</span>
+                    <input class="aio-input" name="password" type="password" autocomplete="current-password" required></label>
+                <button class="btn">Log in</button>
+                <p class="small muted">Forgot your password? The person who created your account can set a new one.
+                    Not a partner yet? <a href="/partner#join">Apply here</a></p>
+            </div>
+        </form>
+    </main>
+</div>
+</body>
+</html>

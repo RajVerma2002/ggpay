@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{dashboard/layout :: page(${member == null ? 'Add ' + #strings.toLowerCase(level.label) : 'Edit ' + member.shopName}, ${level.name()}, ~{::main})}">
+<body>
+<main th:with="master=${level.name() == 'MASTER_DISTRIBUTOR'}, district=${member == null ? me.district : member.district}">
+    <div class="head">
+        <div>
+            <h1 th:text="${member == null ? 'Add ' + #strings.toLowerCase(level.label) : 'Edit ' + member.shopName}">Add member</h1>
+            <p th:if="${member == null}">You get the login details on the next page and can share them.</p>
+            <p th:if="${member != null}" th:text="|${level.label}, ${member.code}|">Role, code</p>
+        </div>
+    </div>
+    <div class="split">
+        <form method="post" class="stack" th:object="${form}"
+              th:action="${member == null ? '/dashboard/network/new' : '/dashboard/network/' + member.id + '/edit'}">
+            <section class="card">
+                <div class="card__head"><h2>Location</h2></div>
+                <div class="card__body fields">
+                    <label class="aio-field" th:if="${master}"><span class="aio-field__label">State</span>
+                        <select class="aio-input aio-select" name="state" required>
+                            <option value="">Select</option>
+                            <option th:each="s : ${states}" th:value="${s}" th:text="${s}" th:selected="${s == form.state}">State</option>
+                        </select></label>
+                    <label class="aio-field" th:if="${master}"><span class="aio-field__label">District</span>
+                        <input class="aio-input" name="district" th:value="*{district}" maxlength="60" placeholder="For example: Surat" required></label>
+                    <div class="aio-field wide" th:unless="${master}"><span class="aio-field__label">District</span>
+                        <b th:if="${district != null}" th:text="|${district.name}, ${district.state} (${district.code})|">Surat</b>
+                        <span th:if="${district == null}">Not set yet. The admin sets it on the master distributor.</span></div>
+                    <label class="aio-field"><span class="aio-field__label">Town or area</span>
+                        <input class="aio-input" name="city" th:value="*{city}" maxlength="60" required></label>
+                    <label class="aio-field"><span class="aio-field__label">PIN code</span>
+                        <input class="aio-input" name="pincode" th:value="*{pincode}" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" title="6-digit PIN code" required></label>
+                    <label class="aio-field wide"><span class="aio-field__label">Shop address</span>
+                        <input class="aio-input" name="address" th:value="*{address}" maxlength="200" placeholder="Shop number, building, street" required></label>
+                </div>
+            </section>
+            <section class="card">
+                <div class="card__head"><h2>Shop and owner</h2></div>
+                <div class="card__body fields">
+                    <label class="aio-field"><span class="aio-field__label">Shop or business name</span>
+                        <input class="aio-input" name="shopName" th:value="*{shopName}" maxlength="100" required></label>
+                    <label class="aio-field"><span class="aio-field__label">Owner's full name</span>
+                        <input class="aio-input" name="ownerName" th:value="*{ownerName}" maxlength="60" required></label>
+                    <label class="aio-field"><span class="aio-field__label">Mobile number (used to log in)</span>
+                        <input class="aio-input" name="mobile" th:value="*{mobile}" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" title="10-digit mobile number" required></label>
+                    <label class="aio-field"><span class="aio-field__label">Email (gets the login code)</span>
+                        <input class="aio-input" name="email" th:value="*{email}" type="email" maxlength="120" required></label>
+                </div>
+            </section>
+            <div class="actions">
+                <button class="btn" th:text="${member == null ? 'Add ' + #strings.toLowerCase(level.label) : 'Save details'}">Add</button>
+                <a class="btn btn--plain" th:href="${member == null ? '/dashboard/network?role=' + level.name() : '/dashboard/network/' + member.id + '?tab=profile'}">Cancel</a>
+            </div>
+        </form>
+
+        <section class="card">
+            <div class="card__head"><h2 th:text="${master ? 'About the district' : 'What happens next'}">Help</h2></div>
+            <div class="card__body">
+                <ul class="rows" th:if="${master}">
+                    <li>Every district has one master distributor.</li>
+                    <li>The district gets its own code, such as GJ001 for the first one in Gujarat.</li>
+                    <li>All distributors and retailers below belong to this district.</li>
+                </ul>
+                <ul class="rows" th:unless="${master}">
+                    <li>You get a member ID and a temporary password to share.</li>
+                    <li>The partner logs in and sets a new password.</li>
+                    <li th:text="${level.name() == 'RETAILER' ? 'You send balance, and they start paying customers'' bills.' : 'You send balance, and they add retailers.'}"></li>
+                </ul>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

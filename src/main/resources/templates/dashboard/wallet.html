@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{dashboard/layout :: page('Wallet', 'wallet', ~{::main})}">
+<body>
+<main class="stack" th:with="admin=${me.role.name() == 'ADMIN'}">
+    <div class="head">
+        <div>
+            <h1>Wallet</h1>
+            <p th:if="${admin}">Balance you gave to master distributors and took back.</p>
+            <p th:unless="${admin}">Every change of your balance, newest first.</p>
+        </div>
+    </div>
+
+    <div class="tiles tiles--3">
+        <section class="card tile tile--main">
+            <div class="tile__label" th:text="${admin} ? 'Given to master distributors' : 'Wallet balance'">Balance</div>
+            <div class="tile__value" th:text="${@money.inr(admin ? me.balance.negate() : me.balance)}">0</div>
+            <div class="tile__note" th:text="${admin} ? 'In total, less what you took back' : (${me.lowOnBalance} ? 'Low balance' : 'Ready to use')">note</div>
+        </section>
+        <section class="card tile tile--wide" th:unless="${admin}">
+            <div class="tile__label">To add balance, contact</div>
+            <div class="tile__value" th:text="${me.parent.shopName}">Parent</div>
+            <div class="tile__note"><th:block th:text="${me.parent.ownerName}">Name</th:block><th:block th:if="${me.parent.role.name() != 'ADMIN'}">, <a th:href="|tel:${me.parent.username}|" th:text="${me.parent.username}">mobile</a></th:block></div>
+        </section>
+    </div>
+
+    <section class="card">
+        <div class="card__head"><h2>Statement</h2></div>
+        <div class="empty" th:if="${entries.empty}"><b>No entries yet</b>Your first balance change will show here.</div>
+        <th:block th:unless="${entries.empty}"><div th:replace="~{dashboard/parts :: statement(${entries})}"></div></th:block>
+    </section>
+    <nav th:replace="~{dashboard/parts :: pager(${entries}, '/dashboard/wallet')}"></nav>
+</main>
+</body>
+</html>

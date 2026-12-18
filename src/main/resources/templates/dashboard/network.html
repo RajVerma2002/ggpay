@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{dashboard/layout :: page(${level == null ? 'Search' : level.plural}, ${level == null ? '' : level.name()}, ~{::main})}">
+<body>
+<main th:with="mine=${me.role.child() == level}, filtered=${q != '' or under != null or onlyActive != null}">
+    <div class="head">
+        <div>
+            <h1 th:text="${level == null ? 'Search results' : level.plural}">Members</h1>
+            <p th:if="${level == null}" th:text="|${members.totalElements} found for &quot;${q}&quot;|">0 found</p>
+            <p th:if="${level != null and level.name() == 'MASTER_DISTRIBUTOR'}">One for each district. Open a district to see its distributors and retailers.</p>
+            <p th:if="${level != null and level.name() != 'MASTER_DISTRIBUTOR'}" th:text="${mine} ? 'You create these partners and send them balance.' : 'Created by the partners below you.'">Text</p>
+        </div>
+        <a class="btn" href="/dashboard/network/new" th:if="${mine}" th:text="|Add ${#strings.toLowerCase(level.label)}|">Add member</a>
+    </div>
+
+    <form class="filters" method="get" action="/dashboard/network" th:if="${level != null}">
+        <input type="hidden" name="role" th:value="${level.name()}">
+        <label class="aio-field filters__under" th:if="${direct != null}">
+            <span class="aio-field__label" th:text="${me.role.name() == 'ADMIN'} ? 'District' : ${me.role.child().label}">District</span>
+            <select class="aio-input aio-select" name="under">
+                <option value="">All</option>
+                <option th:each="d : ${direct}" th:value="${d.id}" th:selected="${under == d.id}"
+                        th:text="${me.role.name() == 'ADMIN' and d.district != null ? d.district.name + ', ' + d.district.code : d.shopName}">Surat</option>
+            </select></label>
+        <label class="aio-field"><span class="aio-field__label">Status</span>
+            <select class="aio-input aio-select" name="active">
+                <option value="">All</option>
+                <option value="true" th:selected="${onlyActive != null and onlyActive}">Active</option>
+                <option value="false" th:selected="${onlyActive != null and !onlyActive}">Blocked</option>
+            </select></label>
+        <label class="aio-field filters__text"><span class="aio-field__label">Search</span>
+            <input class="aio-input" type="search" name="q" th:value="${q}" placeholder="Name, mobile, ID, town, PIN or district code"></label>
+        <button class="btn">Show</button>
+    </form>
+
+    <section class="card">
+        <div class="empty" th:if="${members.empty}">
+            <th:block th:if="${filtered}"><b>No match</b>Try another name, mobile number, ID, town or district code.</th:block>
+            <th:block th:unless="${filtered}"><b th:text="|No ${#strings.toLowerCase(level.plural)} yet|">None</b><span th:text="${mine} ? 'Add the first one to start building your network.' : 'They appear here when your partners add them.'"></span></th:block>
+        </div>
+        <th:block th:unless="${members.empty}"><div th:replace="~{dashboard/parts :: members(${members}, ${stats}, ${level}, ${!mine})}"></div></th:block>
+    </section>
+    <nav th:replace="~{dashboard/parts :: pager(${members}, @{/dashboard/network(role=${level}, under=${under}, active=${onlyActive}, q=${q})})}"></nav>
+</main>
+</body>
+</html>

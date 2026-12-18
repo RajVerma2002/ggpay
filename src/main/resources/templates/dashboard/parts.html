@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- Parts shared by the dashboard pages. Use them with th:replace="~{dashboard/parts :: name(...)}".
+     Put a condition (th:if) on a tag around it: on the same tag th:replace runs first. -->
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<a class="menu__item" th:fragment="item(url, icon, label, key)" th:href="${url}" th:title="${label}"
+   th:classappend="${active == key} ? 'is-active'" th:attr="aria-current=${active == key} ? 'page'"><i class="fas" th:classappend="${icon}"></i><span th:text="${label}">Item</span></a>
+
+<span class="chip" th:fragment="status(s)" th:classappend="|chip--${s}|"
+      th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(s, '_', ' ')))}">Status</span>
+
+<nav class="pager" th:fragment="pager(list, url)" th:if="${list.totalPages > 1}" aria-label="Pages"
+     th:with="sep=${#strings.contains(url, '?')} ? '&amp;' : '?'">
+    <a class="btn btn--plain btn--small" th:if="${list.hasPrevious()}" th:href="|${url}${sep}page=${list.number - 1}|">Back</a>
+    <span th:text="|Page ${list.number + 1} of ${list.totalPages}|"></span>
+    <a class="btn btn--plain btn--small" th:if="${list.hasNext()}" th:href="|${url}${sep}page=${list.number + 1}|">Next</a>
+</nav>
+
+<!-- Partners. level is their role, or null when the list has several roles (search). -->
+<div class="table-wrap" th:fragment="members(list, stats, level, showUnder)">
+    <table th:with="masters=${level != null and level.name() == 'MASTER_DISTRIBUTOR'}, retailers=${level != null and level.name() == 'RETAILER'}">
+        <thead>
+        <tr>
+            <th th:if="${masters}">District</th>
+            <th th:text="${level == null ? 'Partner' : level.label}">Partner</th>
+            <th class="wide-only roomy-only">Owner</th>
+            <th class="wide-only" th:unless="${masters}">Location</th>
+            <th class="wide-only" th:if="${showUnder}">Under</th>
+            <th class="right wide-only" th:if="${masters}">Distributors</th>
+            <th class="right wide-only" th:unless="${retailers}">Retailers</th>
+            <th class="right wide-only">Paid this month</th>
+            <th class="right">Balance</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="m : ${list}" th:with="row=${stats.get(m.id)}, link=@{/dashboard/network/{id}(id=${m.id})}">
+            <td th:if="${masters}">
+                <a th:href="${link}" th:text="${m.district == null ? 'Not set' : m.district.name}">District</a>
+                <span class="small" th:text="${m.district == null ? 'Open and edit' : m.district.code}">GJ001</span>
+            </td>
+            <td>
+                <a th:href="${link}" th:text="${m.shopName}">Shop</a>
+                <span class="small"><th:block th:if="${level == null}" th:text="|${m.role.label}, |">Role, </th:block><th:block th:text="${m.code}">code</th:block></span>
+                <span class="chip chip--BLOCKED" th:unless="${m.active}">Blocked</span>
+            </td>
+            <td class="wide-only roomy-only"><span th:text="${m.ownerName}">Owner</span><span class="small num" th:text="${m.username}">mobile</span></td>
+            <td class="wide-only" th:unless="${masters}">
+                <span th:text="${m.city + (m.pincode == null ? '' : ' ' + m.pincode)}">Town</span>
+                <span class="small" th:if="${m.district != null}" th:text="|${m.district.name}, ${m.district.code}|">District</span>
+            </td>
+            <td class="wide-only" th:if="${showUnder}"><span th:text="${m.parent.shopName}">Parent</span><span class="small" th:text="${m.parent.code}">code</span></td>
+            <td class="right num wide-only" th:if="${masters}" th:text="${row.distributors}">0</td>
+            <td class="right num wide-only" th:unless="${retailers}" th:text="${m.role.name() == 'RETAILER' ? '-' : row.retailers}">0</td>
+            <td class="right num wide-only"><span th:text="${@money.inr(row.amount)}">0</span><span class="small" th:text="|${row.payments} ${row.payments == 1 ? 'bill' : 'bills'}|">0</span></td>
+            <td class="right num"><b th:classappend="${m.lowOnBalance} ? 'low'" th:text="${@money.inr(m.balance)}">0</b></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Status, dates and search above a list of payments. "keep" is a hidden field the page needs: name and value. -->
+<form class="filters" method="get" th:fragment="filters(action, keepName, keepValue)" th:action="${action}">
+    <input type="hidden" th:if="${keepName != null}" th:name="${keepName}" th:value="${keepValue}">
+    <label class="aio-field filters__under" th:if="${direct != null and keepName == null}">
+        <span class="aio-field__label" th:text="${me.role.name() == 'ADMIN'} ? 'District' : ${me.role.child().label}">District</span>
+        <select class="aio-input aio-select" name="under">
+            <option value="">All</option>
+            <option th:each="d : ${direct}" th:value="${d.id}" th:selected="${under == d.id}"
+                    th:text="${me.role.name() == 'ADMIN' and d.district != null ? d.district.name + ', ' + d.district.code : d.shopName}">Surat</option>
+        </select></label>
+    <label class="aio-field"><span class="aio-field__label">Status</span>
+        <select class="aio-input aio-select" name="status">
+            <option value="">All</option>
+            <option th:each="s : ${paymentStatuses}" th:value="${s}" th:selected="${filter.status == s}"
+                    th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(s, '_', ' ')))}">Success</option>
+        </select></label>
+    <label class="aio-field"><span class="aio-field__label">From</span><input class="aio-input" type="date" name="from" th:value="${filter.from}"></label>
+    <label class="aio-field"><span class="aio-field__label">To</span><input class="aio-input" type="date" name="to" th:value="${filter.to}"></label>
+    <label class="aio-field filters__text"><span class="aio-field__label">Search</span>
+        <input class="aio-input" type="search" name="q" th:value="${filter.q}"
+               th:placeholder="${showCustomer} ? 'Customer, mobile, biller or account' : 'Biller, account or reference'"></label>
+    <button class="btn">Show</button>
+</form>
+
+<!-- Payments: who paid, to whom, how much -->
+<div class="table-wrap" th:fragment="payments(list, showShop)">
+    <table>
+        <thead>
+        <tr>
+            <th>Paid to</th>
+            <th class="wide-only" th:if="${showCustomer}">Customer</th>
+            <th class="wide-only" th:if="${showShop}">Retailer</th>
+            <th class="wide-only">Date</th>
+            <th>Status</th>
+            <th class="right">Amount</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${list}">
+            <td>
+                <a th:href="@{/dashboard/payments/{r}(r=${p.reference})}" th:text="${p.billerName}">Biller</a>
+                <span class="small" th:text="${p.account}">Account</span>
+                <span class="small phone-only" th:if="${showCustomer}" th:text="${p.customerName}">Customer</span>
+                <span class="small phone-only" th:text="${#temporals.format(p.createdAt, 'dd MMM, hh:mm a')}">date</span>
+            </td>
+            <td class="wide-only" th:if="${showCustomer}"><span th:text="${p.customerName}">Customer</span><span class="small num" th:text="${p.mobile}">mobile</span></td>
+            <td class="wide-only" th:if="${showShop}"><span th:text="${p.member.shopName}">Shop</span><span class="small" th:text="${p.member.code}">RT</span></td>
+            <td class="num wide-only"><span th:text="${#temporals.format(p.createdAt, 'dd MMM yyyy')}">date</span><span class="small" th:text="${#temporals.format(p.createdAt, 'hh:mm a')}">time</span></td>
+            <td><span th:replace="~{dashboard/parts :: status(${p.status.name()})}"></span></td>
+            <td class="right num"><b th:text="${@money.inr(p.amount)}">0</b></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Wallet statement -->
+<div class="table-wrap" th:fragment="statement(list)">
+    <table>
+        <thead><tr><th>Entry</th><th class="wide-only">Date and reference</th><th class="right">Amount</th><th class="right wide-only">Balance after</th></tr></thead>
+        <tbody>
+        <tr th:each="e : ${list}">
+            <td><b th:text="${e.type.label}">Type</b><span class="small" th:text="${e.note}">Note</span>
+                <span class="small phone-only" th:text="${#temporals.format(e.createdAt, 'dd MMM, hh:mm a')}">date</span></td>
+            <td class="num wide-only"><span th:text="${#temporals.format(e.createdAt, 'dd MMM yyyy, hh:mm a')}">date</span><span class="small" th:text="${e.reference}">ref</span></td>
+            <td class="right num"><b th:classappend="${e.amount.signum() > 0} ? 'in'" th:text="|${e.amount.signum() > 0 ? '+' : ''}${@money.inr(e.amount)}|">0</b></td>
+            <td class="right num wide-only" th:text="${@money.inr(e.balanceAfter)}">0</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

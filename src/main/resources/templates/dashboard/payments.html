@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{dashboard/layout :: page('Transactions', 'payments', ~{::main})}">
+<body>
+<main th:with="retailer=${me.role.name() == 'RETAILER'}">
+    <div class="head">
+        <div>
+            <h1>Transactions</h1>
+            <p th:text="${retailer} ? 'Bills you paid for customers.' : 'Bills paid by the retailers in your network.'">Bills</p>
+        </div>
+        <a class="btn" href="/dashboard/bills" th:if="${retailer}">Pay a bill</a>
+    </div>
+    <form th:replace="~{dashboard/parts :: filters('/dashboard/payments', ${null}, ${null})}"></form>
+    <p class="sum" th:unless="${payments.empty}"><b th:text="${@money.inr(paid.amount)}">0</b> <th:block th:text="|paid in ${paid.payments} ${paid.payments == 1 ? 'bill' : 'bills'}|">paid</th:block><a th:if="${filter.used or under != null}" href="/dashboard/payments">Clear filters</a></p>
+    <section class="card">
+        <div class="empty" th:if="${payments.empty}"><b>No transactions found</b><span th:text="${filter.used or under != null} ? 'Try other dates, another status or search.' : 'Paid bills show here.'"></span></div>
+        <th:block th:unless="${payments.empty}"><div th:replace="~{dashboard/parts :: payments(${payments}, ${!retailer})}"></div></th:block>
+    </section>
+    <nav th:replace="~{dashboard/parts :: pager(${payments}, @{/dashboard/payments(under=${under}, status=${filter.status}, from=${filter.from}, to=${filter.to}, q=${filter.q})})}"></nav>
+</main>
+</body>
+</html>

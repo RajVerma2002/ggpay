@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{dashboard/layout :: page('Bill payment', 'payments', ~{::main})}">
+<body>
+<main th:with="role=${me.role.name()}, s=${p.status.name()}">
+    <div class="head no-print">
+        <div>
+            <h1 th:text="${p.billerName}">Biller</h1>
+            <p th:text="${p.reference}">Reference</p>
+        </div>
+        <div class="actions">
+            <a class="btn btn--plain" href="/dashboard/payments">All transactions</a>
+            <button type="button" class="btn" data-print th:if="${s == 'SUCCESS' and showCustomer}">Print receipt</button>
+        </div>
+    </div>
+    <div class="split">
+        <section class="card">
+            <div class="card__body">
+                <div class="receipt__shop"><h2 th:text="${p.member.shopName}">Shop</h2><p th:text="|${p.member.city}, ${p.member.state}. Mobile ${p.member.username}|">City</p></div>
+                <div class="receipt__amount">
+                    <span class="muted">Amount</span>
+                    <b th:text="${@money.inr(p.amount)}">0</b>
+                    <span th:replace="~{dashboard/parts :: status(${s})}"></span>
+                </div>
+                <dl class="facts">
+                    <dt>Biller</dt><dd th:text="${p.billerName}">Biller</dd>
+                    <dt th:text="${p.accountLabel}">Account</dt><dd th:text="${p.account}">1</dd>
+                    <dt th:if="${p.nameOnBill}">Name on bill</dt><dd th:if="${p.nameOnBill}" th:text="${p.nameOnBill}">Name</dd>
+                    <dt th:if="${p.dueDate}">Due date</dt><dd th:if="${p.dueDate}" th:text="${p.dueDate}">Date</dd>
+                    <dt th:if="${showCustomer}">Customer</dt><dd th:if="${showCustomer}" th:text="|${p.customerName}, ${p.mobile}|">Customer</dd>
+                    <dt>Date</dt><dd th:text="${#temporals.format(p.updatedAt, 'dd MMM yyyy, hh:mm a')}">Date</dd>
+                    <dt>Reference</dt><dd th:text="${p.reference}">GB</dd>
+                    <dt th:if="${p.tid}">Transaction ID</dt><dd th:if="${p.tid}" th:text="${p.tid}">1</dd>
+                </dl>
+            </div>
+        </section>
+
+        <div class="stack no-print">
+            <section class="card" th:if="${(s == 'PENDING' or s == 'PROCESSING' or s == 'REFUND_PENDING') and showCustomer}">
+                <div class="card__head"><h2>Result not known yet</h2></div>
+                <div class="card__body stack">
+                    <p>The bill may already be paid. Do not pay it again. Check for the result instead.</p>
+                    <div class="actions">
+                        <form method="post" th:action="@{/dashboard/payments/{id}/check(id=${p.id})}"><button class="btn">Check status</button></form>
+                        <form method="post" th:if="${role == 'ADMIN' and s == 'PENDING'}" th:action="@{/dashboard/payments/{id}/failed(id=${p.id})}">
+                            <button class="btn btn--danger" data-ask="Mark as failed and give the money back to the retailer? Do this only after Eko support confirmed that the bill was not paid.">Mark as failed</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            <section class="card" th:if="${role != 'RETAILER'}">
+                <div class="card__head"><h2>Retailer</h2></div>
+                <div class="card__body">
+                    <dl class="facts">
+                        <dt>Shop</dt><dd><a th:href="@{/dashboard/network/{id}(id=${p.member.id})}" th:text="${p.member.shopName}">Shop</a></dd>
+                        <dt>Member ID</dt><dd th:text="${p.member.code}">RT</dd>
+                        <dt>Mobile</dt><dd th:text="${p.member.username}">9</dd>
+                        <dt th:if="${p.member.district != null}">District</dt><dd th:if="${p.member.district != null}" th:text="|${p.member.district.name} (${p.member.district.code})|">Surat</dd>
+                        <dt th:if="${role != 'DISTRIBUTOR'}">Distributor</dt><dd th:if="${role != 'DISTRIBUTOR'}"><a th:href="@{/dashboard/network/{id}(id=${p.member.parent.id})}" th:text="${p.member.parent.shopName}">Distributor</a></dd>
+                        <dt th:if="${role == 'ADMIN'}">Master Distributor</dt><dd th:if="${role == 'ADMIN'}"><a th:href="@{/dashboard/network/{id}(id=${p.member.parent.parent.id})}" th:text="${p.member.parent.parent.shopName}">Master</a></dd>
+                    </dl>
+                </div>
+            </section>
+            <section class="card">
+                <div class="card__head"><h2>Details</h2></div>
+                <div class="card__body">
+                    <p th:text="${p.message}">Message</p>
+                    <details style="margin-top: 12px" th:if="${role == 'ADMIN'}"><summary>Show all steps</summary><div class="log" th:text="${p.log}"></div></details>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>
