@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{dashboard/layout :: page('Profile', 'profile', ~{::main})}">
+<body>
+<main class="stack" th:with="admin=${me.role.name() == 'ADMIN'}">
+    <div class="note note--info" th:if="${me.mustChangePassword}">Please set your own password first. Then your dashboard opens.</div>
+    <div class="head"><div><h1>Profile</h1></div></div>
+    <div class="split">
+        <section class="card" th:unless="${admin}">
+            <div class="card__head"><h2>Change password</h2></div>
+            <form class="card__body fields" method="post" th:action="@{/dashboard/profile/password}">
+                <input type="hidden" autocomplete="username" th:value="${me.username}">
+                <label class="aio-field wide"><span class="aio-field__label" th:text="${me.mustChangePassword} ? 'Temporary password you received' : 'Current password'">Current password</span>
+                    <input class="aio-input" type="password" name="current" autocomplete="current-password" required></label>
+                <label class="aio-field"><span class="aio-field__label">New password (at least 8 characters)</span>
+                    <input class="aio-input" type="password" name="password" autocomplete="new-password" minlength="8" maxlength="64" required></label>
+                <label class="aio-field"><span class="aio-field__label">New password again</span>
+                    <input class="aio-input" type="password" name="repeat" autocomplete="new-password" minlength="8" maxlength="64" required></label>
+                <div class="wide"><button class="btn">Change password</button></div>
+            </form>
+        </section>
+        <section class="card" th:if="${admin}">
+            <div class="card__head"><h2>Password</h2></div>
+            <div class="card__body"><p>The admin password is set on the server with GGPAY_ADMIN_PASSWORD.</p></div>
+        </section>
+        <section class="card">
+            <div class="card__head"><h2>Your details</h2></div>
+            <div class="card__body">
+                <dl class="facts">
+                    <dt>Name</dt><dd th:text="${me.ownerName}">Name</dd>
+                    <dt>Business</dt><dd th:text="${me.shopName}">Shop</dd>
+                    <dt>Role</dt><dd th:text="${me.role.label}">Role</dd>
+                    <dt th:unless="${admin}">Member ID</dt><dd th:unless="${admin}" th:text="${me.code}">Code</dd>
+                    <dt>Login</dt><dd th:text="${me.username}">Login</dd>
+                    <dt th:if="${me.email}">Email</dt><dd th:if="${me.email}" th:text="${me.email}">Email</dd>
+                    <dt th:if="${me.district != null}">District</dt><dd th:if="${me.district != null}" th:text="|${me.district.name}, ${me.district.state} (${me.district.code})|">Surat</dd>
+                    <dt th:if="${me.city}">Town or area</dt><dd th:if="${me.city}" th:text="|${me.city} ${me.pincode ?: ''}|">Town</dd>
+                    <dt th:if="${me.address}">Shop address</dt><dd th:if="${me.address}" th:text="${me.address}">Address</dd>
+                    <dt th:unless="${admin}">Works under</dt><dd th:unless="${admin}" th:text="${me.parent?.shopName}">Parent</dd>
+                </dl>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

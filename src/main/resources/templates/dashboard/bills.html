@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{dashboard/layout :: page('Pay a bill', 'bills', ~{::main})}">
+<body>
+<main>
+    <div class="head">
+        <div>
+            <h1>Pay a bill</h1>
+            <p>Get the customer's bill, collect the money, then pay from your wallet.</p>
+        </div>
+    </div>
+    <div class="note note--warn" th:unless="${@eko.enabled}">Bill payment is not available right now. Please contact support.</div>
+    <div class="split" th:if="${@eko.enabled}">
+        <section class="card">
+            <!-- data-pay: bbps.js pays from the wallet here; on the public website it only sends a request -->
+            <form class="card__body fields" id="bbps-form" data-pay novalidate>
+                <label class="aio-field"><span class="aio-field__label">Bill type</span>
+                    <select class="aio-input aio-select" id="bbps-category" required><option value="">Loading...</option></select></label>
+                <label class="aio-field"><span class="aio-field__label">Biller</span>
+                    <select class="aio-input aio-select" id="bbps-biller" required disabled><option value="">Select bill type first</option></select></label>
+                <div id="bbps-fields"></div>
+                <label class="aio-field"><span class="aio-field__label">Customer name</span>
+                    <input class="aio-input" id="bbps-name" type="text" autocomplete="off" maxlength="60" placeholder="Letters only" required></label>
+                <label class="aio-field"><span class="aio-field__label">Customer mobile</span>
+                    <input class="aio-input" id="bbps-mobile" type="tel" autocomplete="off" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></label>
+                <p class="bbps-problem wide" id="bbps-problem" role="alert" hidden></p>
+                <div class="wide"><button type="submit" class="btn" id="bbps-submit" disabled><span id="bbps-submit-text">Get bill</span></button></div>
+            </form>
+            <div class="card__body bbps-bill" id="bbps-bill" tabindex="-1" hidden>
+                <h2 class="bbps-bill__title" id="bbps-bill-title">Bill</h2>
+                <dl class="bbps-bill__rows" id="bbps-bill-rows"></dl>
+                <p id="bbps-bill-note"></p>
+                <p class="bbps-problem" id="bbps-bill-problem" role="alert" style="margin-top: 14px" hidden></p>
+                <div class="bbps-bill__actions">
+                    <button type="button" class="btn" id="bbps-confirm">Pay</button>
+                    <a class="btn" id="bbps-receipt" href="#" hidden>Open receipt</a>
+                    <button type="button" class="btn btn--plain" id="bbps-back">Change details</button>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="card__head"><h2>At the counter</h2></div>
+            <div class="card__body">
+                <ul class="rows">
+                    <li>Check the name and amount with the customer.</li>
+                    <li>Take the money before you press Pay.</li>
+                    <li>If the result is pending, do not pay again. Check it in Transactions.</li>
+                    <li>If a payment fails, the amount goes back to your wallet.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+    <script src="/assets/js/bbps.js" th:if="${@eko.enabled}" defer></script>
+</main>
+</body>
+</html>

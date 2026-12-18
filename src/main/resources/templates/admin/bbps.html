@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{dashboard/layout :: page('Bill requests', 'bill-requests', ~{::main})}">
+<body>
+<main>
+    <div class="head">
+        <div>
+            <h1>Bill requests</h1>
+            <p>Bills that visitors asked you to pay on the website. Collect the money first, then pay.</p>
+        </div>
+    </div>
+    <div class="note note--warn" style="margin-bottom: 20px" th:if="${!@eko.enabled}">Bill payment is switched off because the Eko keys are not set on the server.</div>
+    <div class="note note--warn" style="margin-bottom: 20px" th:if="${@eko.enabled and !@eko.live}">Test mode: payments go to Eko's test server and no real bill is paid.</div>
+    <div class="bar">
+        <nav class="tabs" aria-label="Filter by status">
+            <a href="/admin/bbps" th:classappend="${status == null} ? 'is-active'">All</a>
+            <a th:each="s : ${statuses}" th:href="@{/admin/bbps(status=${s})}" th:classappend="${status == s} ? 'is-active'"
+               th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(s, '_', ' ')))}">Requested</a>
+        </nav>
+    </div>
+    <section class="card">
+        <div class="empty" th:if="${payments.empty}"><b>No bill requests here</b>Requests from the website show here.</div>
+        <div class="table-wrap" th:unless="${payments.empty}">
+            <table>
+                <thead><tr><th>Bill</th><th>Customer</th><th>Status</th><th class="right">Amount</th><th>Action</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${payments}" th:with="s=${p.status.name()}">
+                    <td><b th:text="${p.billerName}">Biller</b>
+                        <span class="small" th:if="${p.account}" th:text="|${p.accountLabel}: ${p.account}|"></span>
+                        <span class="small" th:if="${p.nameOnBill}" th:text="|Name on bill: ${p.nameOnBill}|"></span>
+                        <span class="small" th:text="|${p.reference}, ${#temporals.format(p.createdAt, 'dd MMM, hh:mm a')}|"></span></td>
+                    <td><span th:text="${p.customerName}">name</span><span class="small"><a th:href="|tel:${p.mobile}|" th:text="${p.mobile}">mobile</a></span></td>
+                    <td><span th:replace="~{dashboard/parts :: status(${s})}"></span>
+                        <details style="margin-top: 6px"><summary class="small">History</summary><div class="log" th:text="${p.log}"></div></details></td>
+                    <td class="right num"><b th:text="${@money.inr(p.amount)}">0</b></td>
+                    <td>
+                        <div class="actions">
+                            <form th:if="${@eko.enabled and (s == 'REQUESTED' or s == 'FAILED')}" th:action="@{/admin/bbps/{id}/pay(id=${p.id})}" method="post">
+                                <input type="hidden" name="amount" th:value="${p.amount}">
+                                <button class="btn btn--small" th:data-ask="|Pay {amount} to ${p.billerName} from your Eko wallet? Continue only if the customer has paid you.|">Pay</button>
+                            </form>
+                            <form th:if="${@eko.enabled and (s == 'PENDING' or s == 'PROCESSING' or s == 'REFUND_PENDING')}" th:action="@{/admin/bbps/{id}/check(id=${p.id})}" method="post">
+                                <button class="btn btn--plain btn--small">Check status</button>
+                            </form>
+                            <form th:if="${s == 'REQUESTED' or s == 'FAILED'}" th:action="@{/admin/bbps/{id}/cancel(id=${p.id})}" method="post">
+                                <button class="btn btn--plain btn--small" data-ask="Cancel this request? It cannot be paid after that.">Cancel</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <nav th:replace="~{dashboard/parts :: pager(${payments}, @{/admin/bbps(status=${status})})}"></nav>
+</main>
+</body>
+</html>

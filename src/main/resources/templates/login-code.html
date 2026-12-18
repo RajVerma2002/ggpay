@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title th:text="|Login code - ${@site.brand}|">Login code</title>
+    <link rel="icon" type="image/png" href="/assets/images/aio/favicon-32x32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Roboto:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/dashboard.css" />
+</head>
+<body>
+<div class="login">
+    <div class="login__side">
+        <a href="/"><img th:src="${@site.logoLight}" th:alt="${@site.brand}"></a>
+        <div>
+            <h1>One more step to keep your wallet safe</h1>
+            <p class="login__lead">We sent a 6-digit code to your registered email. Only someone who has your password and your email can log in.</p>
+        </div>
+        <div class="small" th:text="|Support: ${@site.phone}|">Support</div>
+    </div>
+    <main class="login__main">
+        <div class="login__form">
+            <a href="/"><img class="login__logo" th:src="${@site.logoDark}" th:alt="${@site.brand}"></a>
+            <h2>Enter the login code</h2>
+            <p class="muted">Sent to <b th:text="${pending.maskedEmail()}">ra****@gmail.com</b>. It works for 10 minutes.</p>
+            <div class="stack">
+                <div class="note note--bad" role="alert" th:if="${problem}" th:text="${problem}"></div>
+                <div class="note note--good" role="status" th:if="${notice}" th:text="${notice}"></div>
+                <form class="stack" method="post" th:action="@{/login/code}">
+                    <label class="aio-field"><span class="aio-field__label">6-digit code</span>
+                        <input class="aio-input code-input" name="code" inputmode="numeric" autocomplete="one-time-code"
+                               pattern="[0-9]{6}" maxlength="6" title="The 6 digits from the email" required autofocus></label>
+                    <button class="btn">Log in</button>
+                </form>
+                <form class="code-actions" method="post" th:action="@{/login/code/resend}">
+                    <span class="muted">No email? Check spam, or</span>
+                    <button class="link-button" id="resend" th:data-wait="${pending.secondsUntilResend()}">send a new code</button>
+                </form>
+                <p class="small muted"><a href="/login">Log in with another account</a></p>
+            </div>
+        </div>
+    </main>
+</div>
+<script>
+    // "send a new code" works again after one minute
+    (function () {
+        var button = document.getElementById('resend');
+        var left = Number(button.dataset.wait);
+        var label = button.textContent;
+        function tick() {
+            button.disabled = left > 0;
+            button.textContent = left > 0 ? label + ' in ' + left + ' s' : label;
+            if (left-- > 0) setTimeout(tick, 1000);
+        }
+        tick();
+    })();
+</script>
+</body>
+</html>

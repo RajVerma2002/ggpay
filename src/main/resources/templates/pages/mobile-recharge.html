@@ -107,7 +107,36 @@
                             </button></div>
                             </div>
                         </form></div>
-<div class="aio-tabs__pane " data-pane="electricity"><form class="aio-form " id="form-electricity" data-success="We have fetched your bill request. Our team will share the bill amount and payment link on your mobile." novalidate>
+<div class="aio-tabs__pane " data-pane="electricity">
+                        <form class="aio-form" id="bbps-form" th:if="${@eko.enabled}" novalidate>
+                            <div class="row gutter-y-20">
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Bill Type</span><select class="aio-input aio-select" id="bbps-category" required><option value="">Loading...</option></select></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Biller / Board</span><select class="aio-input aio-select" id="bbps-biller" required disabled><option value="">Select bill type first</option></select></label></div>
+                                <div class="col-12"><div class="row gutter-y-20" id="bbps-fields"></div></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Your Name</span><input class="aio-input" id="bbps-name" type="text" autocomplete="name" maxlength="60" placeholder="Letters only" required></label></div>
+                                <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Mobile Number</span><input class="aio-input" id="bbps-mobile" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></label></div>
+                                <div class="col-12"><p class="bbps-problem" id="bbps-problem" role="alert" hidden></p></div>
+                                <div class="col-12"><button type="submit" class="insuba-btn insuba-btn--base" id="bbps-submit" disabled>
+                                <span id="bbps-submit-text">Get Bill</span>
+                                <span class="insuba-btn__icon-box">
+                                    <span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span>
+                                </span>
+                            </button></div>
+                            </div>
+                        </form>
+                        <div class="bbps-bill" id="bbps-bill" th:if="${@eko.enabled}" tabindex="-1" hidden>
+                            <h4 class="bbps-bill__title" id="bbps-bill-title">Your Bill</h4>
+                            <dl class="bbps-bill__rows" id="bbps-bill-rows"></dl>
+                            <p class="bbps-bill__note" id="bbps-bill-note"></p>
+                            <p class="bbps-problem" id="bbps-bill-problem" role="alert" hidden></p>
+                            <div class="bbps-bill__actions">
+                                <button type="button" class="insuba-btn insuba-btn--base" id="bbps-confirm"><span>Request Payment</span>
+                                    <span class="insuba-btn__icon-box"><span class="insuba-btn__icon"><i class="fas fa-arrow-right"></i></span></span>
+                                </button>
+                                <button type="button" class="bbps-bill__back" id="bbps-back">Change details</button>
+                            </div>
+                        </div>
+                        <form class="aio-form " id="form-electricity" th:unless="${@eko.enabled}" data-success="We have fetched your bill request. Our team will share the bill amount and payment link on your mobile." novalidate>
                             <div class="row gutter-y-20">
                                 <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Bill Type</span><select class="aio-input aio-select" name="billtype" required><option value="">Select</option><option value="Electricity">Electricity</option><option value="Piped Gas">Piped Gas</option><option value="LPG Cylinder Booking">LPG Cylinder Booking</option><option value="Water">Water</option><option value="Broadband / Landline">Broadband / Landline</option><option value="Postpaid Mobile">Postpaid Mobile</option><option value="Municipal Tax">Municipal Tax</option><option value="Education Fees">Education Fees</option></select></label></div>
                                 <div class="col-md-6"><label class="aio-field"><span class="aio-field__label">Biller / Board</span><select class="aio-input aio-select" name="biller" required><option value="">Select</option><option value="BSES Rajdhani / Yamuna (Delhi)">BSES Rajdhani / Yamuna (Delhi)</option><option value="Tata Power">Tata Power</option><option value="Adani Electricity (Mumbai)">Adani Electricity (Mumbai)</option><option value="MSEDCL (Maharashtra)">MSEDCL (Maharashtra)</option><option value="UPPCL (Uttar Pradesh)">UPPCL (Uttar Pradesh)</option><option value="BESCOM (Karnataka)">BESCOM (Karnataka)</option><option value="TNPDCL (Tamil Nadu)">TNPDCL (Tamil Nadu)</option><option value="WBSEDCL (West Bengal)">WBSEDCL (West Bengal)</option><option value="PSPCL (Punjab)">PSPCL (Punjab)</option><option value="Other Biller">Other Biller</option></select></label></div>
@@ -422,5 +451,6 @@
 </div>
 <th:block th:replace="~{fragments/layout :: overlays}"></th:block>
 <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:if="${@eko.enabled}" src="/assets/js/bbps.js"></script>
 </body>
 </html>

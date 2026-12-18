@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{dashboard/layout :: page('Dashboard', 'home', ~{::main})}">
+<body>
+<main class="stack" th:with="role=${me.role.name()}">
+    <div class="head">
+        <div>
+            <h1 th:text="|Welcome, ${me.ownerName}|">Welcome</h1>
+            <p th:text="|${me.role.label}, ${me.shopName}${role == 'ADMIN' ? '' : ' (' + me.code + ')'}|">Role, shop</p>
+            <div class="facts-line" th:if="${me.district != null}"><span><b th:text="${me.district.code}">GJ001</b> <th:block th:text="|${me.district.name}, ${me.district.state}|">Surat</th:block></span></div>
+        </div>
+        <div class="actions">
+            <a class="btn" th:if="${role == 'RETAILER'}" href="/dashboard/bills">Pay a bill</a>
+            <a class="btn" th:if="${role != 'RETAILER'}" href="/dashboard/network/new" th:text="|Add ${#strings.toLowerCase(me.role.child().label)}|">Add member</a>
+        </div>
+    </div>
+
+    <div class="note note--warn" th:if="${role == 'ADMIN' and @eko.enabled and !@eko.live}">Test mode: bill payments go to Eko's test server and no real bill is paid.</div>
+    <div class="note note--warn" th:if="${role == 'ADMIN' and !@eko.enabled}">Bill payment is switched off because the Eko keys are not set on the server.</div>
+
+    <div class="tiles">
+        <section class="card tile tile--main" th:if="${role != 'ADMIN'}">
+            <div class="tile__label">Wallet balance</div>
+            <div class="tile__value" th:text="${@money.inr(me.balance)}">0</div>
+            <div class="tile__note" th:text="${me.lowOnBalance} ? 'Low balance' : 'Ready to use'">note</div>
+        </section>
+        <section class="card tile tile--main" th:if="${role == 'ADMIN'}">
+            <div class="tile__label">Balance held by partners</div>
+            <div class="tile__value" th:text="${@money.inr(networkBalance)}">0</div>
+            <div class="tile__note">Keep at least this much in your Eko wallet</div>
+        </section>
+        <section class="card tile">
+            <div class="tile__label">Bills paid today</div>
+            <div class="tile__value" th:text="${@money.inr(today.amount)}">0</div>
+            <div class="tile__note" th:text="|${today.payments} ${today.payments == 1 ? 'payment' : 'payments'}|">0 payments</div>
+        </section>
+        <section class="card tile">
+            <div class="tile__label">Bills paid this month</div>
+            <div class="tile__value" th:text="${@money.inr(month.amount)}">0</div>
+            <div class="tile__note" th:text="|${month.payments} ${month.payments == 1 ? 'payment' : 'payments'}|">0 payments</div>
+        </section>
+        <section class="card tile" th:if="${role != 'RETAILER'}">
+            <div class="tile__label">Retailers</div>
+            <div class="tile__value" th:text="${retailers}">0</div>
+            <div class="tile__note" th:switch="${role}">
+                <span th:case="'ADMIN'" th:text="|${activeRetailers} active. Distributors: ${distributors}. Master distributors: ${masters}|"></span>
+                <span th:case="'MASTER_DISTRIBUTOR'" th:text="|${activeRetailers} active. Distributors: ${distributors}|"></span>
+                <span th:case="*" th:text="|${activeRetailers} active|"></span>
+            </div>
+        </section>
+        <section class="card tile" th:if="${role == 'RETAILER'}">
+            <div class="tile__label">Waiting for result</div>
+            <div class="tile__value" th:text="${pending}">0</div>
+            <div class="tile__note"><a th:if="${pending > 0}" href="/dashboard/payments?status=PENDING">Check these payments</a><span th:if="${pending == 0}">Every payment has a result</span></div>
+        </section>
+    </div>
+
+    <section class="card" th:if="${role != 'RETAILER'}">
+        <div class="card__head">
+            <h2 th:text="${role == 'ADMIN'} ? 'Districts' : |Your ${#strings.toLowerCase(me.role.child().plural)}|">Districts</h2>
+            <a th:if="${directCount > 0}" th:href="|/dashboard/network?role=${me.role.child()}|" th:text="|View all ${directCount}|">View all</a>
+        </div>
+        <div class="empty" th:if="${#lists.isEmpty(top)}"><b th:text="|No ${#strings.toLowerCase(me.role.child().plural)} yet|">None</b><a href="/dashboard/network/new" th:text="|Add the first ${#strings.toLowerCase(me.role.child().label)}|">Add</a></div>
+        <th:block th:unless="${#lists.isEmpty(top)}"><div th:replace="~{dashboard/parts :: members(${top}, ${stats}, ${me.role.child()}, ${false})}"></div></th:block>
+    </section>
+
+    <section class="card" th:if="${role == 'RETAILER'}">
+        <div class="card__head"><h2>What does your customer need to pay?</h2></div>
+        <div class="card__body"><div class="services" id="services">Loading bill types...</div>
+            <button type="button" class="btn btn--plain btn--small" id="services-all" style="margin-top: 16px" hidden>Show all bill types</button></div>
+    </section>
+
+    <div class="split">
+        <section class="card">
+            <div class="card__head">
+                <h2>Bills paid per day</h2>
+                <span class="small muted" th:text="|${#temporals.format(chart.days[0].date, 'd MMM')} to ${#temporals.format(chart.days[13].date, 'd MMM')}|">dates</span>
+            </div>
+            <div class="empty" th:if="${chart.empty}"><b>No paid bills in these 14 days</b>Each day's total will show here.</div>
+            <div class="card__body" th:unless="${chart.empty}">
+                <div class="chart" role="group" aria-label="Amount of bills paid per day">
+                    <div class="chart__axis" aria-hidden="true"><span th:text="${@money.brief(chart.top)}">100</span><span th:text="${@money.brief(chart.top / 2)}">50</span><span>0</span></div>
+                    <div class="chart__cols">
+                        <div class="chart__col" tabindex="0" th:each="d : ${chart.days}"
+                             th:aria-label="|${#temporals.format(d.date, 'd MMM')}: ${@money.inr(d.amount)}, ${d.payments} payments|">
+                            <span class="chart__bar" th:style="|height:${d.percent}%|"></span>
+                            <span class="chart__tip" aria-hidden="true"><b th:text="${@money.inr(d.amount)}">0</b><span th:text="|${#temporals.format(d.date, 'EEE, d MMM')}, ${d.payments} ${d.payments == 1 ? 'payment' : 'payments'}|">day</span></span>
+                        </div>
+                    </div>
+                    <div class="chart__days" aria-hidden="true"><span th:each="d : ${chart.days}" th:text="${#temporals.format(d.date, 'd')}">1</span></div>
+                </div>
+                <details class="chart-table">
+                    <summary>Show as a table</summary>
+                    <table>
+                        <thead><tr><th>Day</th><th class="right">Payments</th><th class="right">Amount</th></tr></thead>
+                        <tbody><tr th:each="d : ${chart.days}"><td th:text="${#temporals.format(d.date, 'EEE, d MMM')}">day</td><td class="right num" th:text="${d.payments}">0</td><td class="right num" th:text="${@money.inr(d.amount)}">0</td></tr></tbody>
+                    </table>
+                </details>
+            </div>
+        </section>
+
+        <section class="card" th:if="${role == 'ADMIN'}">
+            <div class="card__head"><h2>Needs your attention</h2></div>
+            <div class="card__body">
+                <ul class="rows">
+                    <li><a href="/dashboard/payments?status=PENDING">Payments without a result</a><span class="count" th:classappend="${pending > 0} ? 'count--on'" th:text="${pending}">0</span></li>
+                    <li><a href="/admin/bbps?status=REQUESTED">Website bill requests</a><span class="count" th:classappend="${billRequests > 0} ? 'count--on'" th:text="${billRequests}">0</span></li>
+                    <li><a href="/admin?status=NEW">Website service requests</a><span class="count" th:classappend="${serviceRequests > 0} ? 'count--on'" th:text="${serviceRequests}">0</span></li>
+                    <li><span th:text="|Master distributors below ${@money.inr(T(com.ggpay.member.Member).LOW_BALANCE)}|"></span><span class="count" th:classappend="${!#lists.isEmpty(lowBalance)} ? 'count--on'" th:text="${#lists.size(lowBalance)}">0</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card" th:if="${role == 'MASTER_DISTRIBUTOR' or role == 'DISTRIBUTOR'}">
+            <div class="card__head"><h2 th:text="|${me.role.child().plural} low on balance|">Low balance</h2></div>
+            <div class="empty" th:if="${#lists.isEmpty(lowBalance)}"><b>Nobody is low</b>Members with less than ₹1,000 show here.</div>
+            <div class="card__body" th:unless="${#lists.isEmpty(lowBalance)}">
+                <ul class="rows">
+                    <li th:each="m : ${lowBalance}">
+                        <div><a th:href="@{/dashboard/network/{id}(id=${m.id})}" th:text="${m.shopName}">Shop</a><span class="small muted" th:text="${m.code}">code</span></div>
+                        <b class="num" th:text="${@money.inr(m.balance)}">0</b>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card" th:if="${role == 'RETAILER'}">
+            <div class="card__head"><h2>Need more balance?</h2></div>
+            <div class="card__body stack">
+                <p>Your distributor adds money to your wallet.</p>
+                <dl class="facts">
+                    <dt>Distributor</dt><dd th:text="${me.parent.shopName}">Shop</dd>
+                    <dt>Contact</dt><dd th:text="${me.parent.ownerName}">Name</dd>
+                    <dt>Mobile</dt><dd><a th:href="|tel:${me.parent.username}|" th:text="${me.parent.username}">mobile</a></dd>
+                </dl>
+            </div>
+        </section>
+    </div>
+
+    <section class="card">
+        <div class="card__head"><h2>Latest transactions</h2><a href="/dashboard/payments" th:unless="${#lists.isEmpty(recent)}">View all</a></div>
+        <div class="empty" th:if="${#lists.isEmpty(recent)}"><b>No transactions yet</b><span th:text="${role == 'RETAILER'} ? 'Pay a first bill to see it here.' : 'Bills paid by your retailers show here.'"></span></div>
+        <th:block th:unless="${#lists.isEmpty(recent)}"><div th:replace="~{dashboard/parts :: payments(${recent}, ${role != 'RETAILER'})}"></div></th:block>
+    </section>
+</main>
+</body>
+</html>
